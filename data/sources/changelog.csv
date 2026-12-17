@@ -1,0 +1,35 @@
+﻿date,param_id,name_zh,old_value,new_value,unit,old_quality,new_quality,reason,source_url
+2026-12-13,reuse_ro_opex,UF+RO回用直接运行成本,4.0,6.31,CNY/m3 product,B,B,核对原文：论文摘要写的是6.31元/吨，原值4.0是人为下调,https://opaj.napstic.cn/periodicalArticle/0120241201065150
+2026-12-13,bess_capex,"工商业储能系统含安装单价(2h,LFP,一体柜)",0.75,0.971,CNY/Wh,C,B,改用有出处的最新数据：2026年9月2小时储能EPC中标均价0.971元/Wh,https://www.huxiu.com/article/4900113.html
+2026-12-13,bess_system_bid_avg,"储能系统集采中标均价(全国,不分场景)",0.4848,0.611,CNY/Wh,B,B,原网址内容中没有0.4848；改为网页现有的2026年9月数据,https://www.huxiu.com/article/4900113.html
+2026-12-13,bess_cell_price,储能电芯均价,0.289,0.365,CNY/Wh,B,B,原网址内容中没有0.289；改为网页现有的2026年9月数据,https://www.huxiu.com/article/4900113.html
+2026-12-13,brewery_elec_per_kl,啤酒单位产品电耗,85,85,kWh/kL,C,B,找到出处：IFC基准7.5–11.5 kWh/hl，原值落在区间内,https://www.ifc.org/content/dam/ifc/doc/2000/2007-breweries-ehs-guidelines-en.pdf
+2026-12-13,brewery_heat_per_kl,啤酒单位产品热耗(蒸汽),0.8,0.85,GJ/kL,B,B,核对原文：基准为85–120 MJ/hl，原值0.8低于区间下限,https://www.ifc.org/content/dam/ifc/doc/2000/2007-breweries-ehs-guidelines-en.pdf
+2026-12-13,steam_price_park_shandong,济南燃煤工业蒸汽基准销售价,230.64,244.96,CNY/t,A,A,核对原文：济南现行基准销售价为244.96元/吨,https://www.jinan.gov.cn/col/col118356/art/2026/art_b7cdd3c66c9c4805943f0123fc33a000.html
+2026-12-13,price_ccer_2026_latest,CCER 2026年7月成交均价,86.69,82.77,CNY/tCO2,B,B,原网址只有6月数据，7月86.69元没有原文支持,https://www.yicai.com/news/103277631.html
+2026-12-13,price_eua_latest,EU ETS EUA最新拍卖出清价(2026-12-10),81.81,81.04,EUR/tCO2,B,B,网页已更新，按存档时的数值,https://greencalculus.com/data/carbon-credit-prices/
+2026-12-13,price_uka_latest,UK ETS UKA价格(2026年10月期货结算月均),63.94,63.52,GBP/tCO2,B,B,网页已更新，按存档时的数值,https://greencalculus.com/data/carbon-credit-prices/
+2026-12-13,wq_greening_bod,城市绿化用水BOD5限值,10,10,mg/L,B,C,存档网页是标准售卖页，没有限值，降级,https://www.codeofchina.com/standard/GBT18920-2020.html
+2026-12-13,wq_greening_tds,城市杂用水TDS限值,1000,1000,mg/L,B,C,存档网页是标准售卖页，没有限值，降级,https://www.codeofchina.com/standard/GBT18920-2020.html
+2026-12-13,pv_mechanism_price_jiangsu,江苏光伏机制电价,0.391,0.36,CNY/kWh,C,B,原来用燃煤基准价代替；改为2026年竞价出清价,https://news.solarbe.com/202512/12/50014505.html
+2026-12-13,vat_emc_exempt,合同能源管理增值税,0,6（改名 vat_emc_rate）,%,A,B,免税自2026-01-01停止,https://www.mof.gov.cn/jrttts/202602/t20260203_3983175.htm
+2026-12-13,boiler_elec_eff,电锅炉效率,,,,B,C,没有原文,
+2026-12-13,biogas_ch4_lhv,甲烷低位热值,,,,A,C,物性常数，没有存档原文,
+2026-12-13,pump_kwh_m3_100m,水泵电耗,,,,A,C,含假设的水泵效率,
+2026-12-13,vat_steam_heat,工业蒸汽增值税率,,,,A,B,条文没有直接写工业蒸汽,
+2026-12-13,wq_food_contact_codmn,饮用水高锰酸盐指数限值,,,,A,B,改用官方水质公示表转引,
+2026-12-13,wq_food_contact_tds,饮用水溶解性总固体限值,,,,A,B,改用官方水质公示表转引,
+2026-12-13,vat_surcharge,附加税费,,,,B,A,找到江苏省税务局答复,
+2026-12-13,coal_benchmark_price_shandong,山东燃煤发电基准价,,,,B,C,存档原文里没有这个数字,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202110/t20211012_1299461.html
+2026-12-13,coal_benchmark_price_zhejiang,浙江燃煤发电基准价,,,,B,C,存档原文里没有这个数字,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202110/t20211012_1299461.html
+2026-12-13,coal_benchmark_price_guangdong,广东燃煤发电基准价,,,,B,C,存档原文里没有这个数字,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202110/t20211012_1299461.html
+2026-12-13,gec_price_2026,绿证(GEC)单独交易均价(2026年电量),,,,B,C,存档原文里没有这个数字,https://m.gmw.cn/2026-10/29/content_1304580638.htm
+2026-12-13,sewage_fee_ind_foshan,佛山非居民污水处理费,,,,B,C,存档原文里没有这个数字,https://data.eastmoney.com/report/info/AP202607191827115628.html
+2026-12-13,water_tap_ind_ningbo,宁波市区非居民用水价格,,,,A,B,原文下载不了，未能逐字核对,https://fgw.ningbo.gov.cn/art/2016/2/19/art_1229020650_51300834.html
+2026-12-13,ng_price_ind_jiangsu,江苏非居民管道天然气价格,,,,B,C,不是原文数字，是在公开价之间的取值,http://www.jiangyan.gov.cn/api-gateway/jpaas-jsurvey-web-server/front/dczj/showJsurveys.do?formId=28621e2cdef042df9a8e8bde60d65f58
+2026-12-13,lpr_1y,一年期LPR,,,,A,B,原文下载不了，未能逐字核对,https://www.chinadailyhk.com/article/642965
+2026-12-13,lpr_5y,五年期以上LPR,,,,A,B,原文下载不了，未能逐字核对,https://www.chinadailyhk.com/article/642965
+2026-12-13,an_ch4_yield_theory,理论甲烷产率,,,,A,B,原文下载不了，未能逐字核对,https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf
+2026-12-13,an_ch4_mcf_reactor,厌氧反应器甲烷修正因子MCF,,,,A,B,原文下载不了，未能逐字核对,https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf
+2026-12-13,wwtp_ch4_mcf_aerobic,好氧处理甲烷修正因子MCF(运行良好),,,,A,B,原文下载不了，未能逐字核对,https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf
+2026-12-13,price_cea_2023_avg,全国碳市场CEA 2023年成交均价,,,,B,C,存档原文里没有这个数字,https://paper.people.com.cn/zgnybwap/html/2024-01/15/content_26038445.htm

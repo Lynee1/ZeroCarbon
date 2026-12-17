@@ -1,0 +1,131 @@
+﻿source_id,url,file,sha256,bytes,type,downloaded,status
+S001,https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202512/W020251231726284332528.pdf,S001.pdf,d43b60a3eaad9f3fe59ca37c204d3d0e1b6ea52742a092f0d856971a3f018e5a,121854,pdf,2026-12-13,已存档
+S002,https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202412/t20241226_1099413.html,S002.html,00954bf81012f0816f3bb76f7ba18c7b2c095af7bb4d625e9857bb4d959c46d7,103196,html,2026-12-13,已存档
+S003,https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202302/t20230207_1015569.html,S003.html,a8448c301680f33b6b6f7b8b560eba2aa9873ec105c4cf1d6d6675961af3b721,59563,html,2026-12-13,已存档
+S004,https://shanghai.gov.cn/cmsres/80/802a00190cce4b7281936fabad63d52b/e1eee5e2b42d45443cdc82db1a3bc465.pdf,S004.pdf,df839942ba63056b989912154f9049390491707266283639158de4e6d287d551,163931,pdf,2026-12-13,已存档
+S005,https://www.mee.gov.cn/ywdt/zbft/202510/t20251024_1130763.shtml,S005.html,d3519070973ee777cc19e4e75bba21c5ee44d58491c70415a801037812916f7d,51023,html,2026-12-13,已存档
+S006,https://www.mee.gov.cn/xxgk2018/xxgk/xxgk06/202606/W020260629673485282202.pdf,S006.pdf,6054f6166cbe2dc12b3d18726fe2e6c0add4210559968a3ac30a17623e2a317e,1538857,pdf,2026-12-13,已存档
+S007,https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html,,,0,,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S008,https://www.epa.gov/sites/default/files/2021-04/documents/us-ghg-inventory-2021-chapter-7-waste.pdf,S008.pdf,769e08555e053dd0afd2871c21b73d396b85c2babb835b83684758e3dc99a9b3,1407187,pdf,2026-12-13,已存档
+S009,https://greencalculus.com/data/waste-emission-factors/,S009.html,db5339704b92afb5f06d6e58690c54c2cab7b18199ad217930f15804a31d304b,201146,html,2026-12-13,已存档
+S010,https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_6_Ch06_Wastewater.pdf,,,0,,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S011,https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20%28August%202024%29.pdf,S011.pdf,5f0bbd46600e0b27ea4eda97932d683aaef9b6e70a88830e8b219c885aeea387,432266,pdf,2026-12-13,已存档
+S012,https://www.mee.gov.cn/ywgz/ydqhbh/syqhbh/202501/t20250105_1099975.shtml,S012.html,63a8546b1d4ddb08642718e2de5f1d6563c8b7287d7da42b25c487f0485b5695,46406,html,2026-12-13,已存档
+S013,https://paper.people.com.cn/zgnybwap/html/2024-01/15/content_26038445.htm,S013.html,91985f2d2a39f29faf33b347299410b989005185ea0de682df4d642a304c16f4,12493,html,2026-12-13,已存档
+S014,https://www.lseg.com/content/dam/data-analytics/en_us/documents/reports/lseg-china-ets-supply-demand-and-price-forecast-2026-summary.pdf,S014.pdf,df1e73b536c88a8c802f702ae1bd70d80147f4bb40dbdef06881349489d8a39d,187169,pdf,2026-12-13,已存档
+S015,https://www.mee.gov.cn/ywgz/ydqhbh/wsqtkz/202601/t20260101_1139528.shtml,S015.html,8e9bfc9130c296c08dae5eb917d9c914dc5464116e3d14957cf16ad70afbe37f,47753,html,2026-12-13,已存档
+S016,https://k.sina.cn/article_5953466437_162dab0450670bjqn3.html,S016.html,a49e9b0d858d1ec408291e68654d95046b67b4c185510c0a12c785fd52ac6ac1,37685,html,2026-12-13,已存档
+S017,https://m.21jingji.com/article/20261208/herald/5dea93ec018dbe72695f72ebd950068f.html,S017.html,7674320f67de83bf4fee73ecb24b4dac1b0fe1b4e5f9558a2cfc616a33d90419,7490,html,2026-12-13,已存档
+S018,https://www.yicai.com/news/103277631.html,S018.html,a17f40e39f1fcbcea7d5e7898bc444696bc8aa5e442d974c6a3b23b283c14e39,27544,html,2026-12-13,已存档
+S019,https://greencalculus.com/data/carbon-credit-prices/,S019.html,0e9895fce91791b511966e49c7901c92aa1a0536762c852865c74b3a1851fa36,199510,html,2026-12-13,已存档
+S020,https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en,S020.html,6f291e365fe01ef824b58c178a22182a5435945ff2e8fbbbcb7a18e1f5a7f793,104524,html,2026-12-13,已存档
+S021,https://www.caixinglobal.com/2020-12-10/stakeholders-expect-long-planned-national-carbon-market-to-be-up-and-running-by-2025-101637917.html,S021.html,2f87fb93dfe096c93dae366a86db3cbd05b43e0d727da0a6b45095cba8f83b2b,40860,html,2026-12-13,已存档
+S022,https://www.gov.cn/zhengce/zhengceku/2021-12/29/content_5665116.htm,S022.html,bd88127e0c45d0ae6fbf6eca38db7e490e49e315d14b1fc398034d865e10f634,32879,html,2026-12-13,已存档
+S023,https://paper.people.com.cn/zgnyb/pc/content/202601/19/content_30134486.html,S023.html,578744efaaee68abb94e837de55a45a8eaa875579bba1e39b516dfd38cb30e29,46724,html,2026-12-13,已存档
+S024,https://jiangsu.chinatax.gov.cn/art/2007/12/6/art_23636_3903.html,S024.html,9cf196ef2849520d32559a12f75eb6334c36a0c29d189605122f91856c8a7200,128383,html,2026-12-13,已存档
+S025,https://m.thepaper.cn/newsDetail_forward_25613846,S025.html,920883e10427f0a7df413500f3f4bd7a071a41c054f51c1118bdceaed83a2108,67650,html,2026-12-13,已存档
+S026,https://szs.mof.gov.cn/zhengcefabu/201709/t20170925_2710919.htm,S026.html,03a7731cfd1796c5f1fb497cd4cf707917a432d3dd949fed0843616a2fafd310,15816,html,2026-12-13,已存档
+S027,https://www.gov.cn/zhengce/zhengceku/2022-02/28/5676109/files/0f30bfd034414d7dab06ff12e476cf80.pdf,S027.pdf,254d22a556590a698b1035a6a7d5740825d48d0a391e41288b12f65cf9ea37e3,221586,pdf,2026-12-13,已存档
+S028,https://www.mof.gov.cn/jrttts/202602/t20260203_3983175.htm,S028.html,676bdab593ed4a00455ecee43017acad4091b8e72cbecf4b413a1c6745d4985d,89874,html,2026-12-13,已存档
+S029,https://image.cls.cn/admin/20261111/pdf/yKZxX9cotLOO/2026%E5%B9%B4%E7%AC%AC%E4%B8%89%E5%AD%A3%E5%BA%A6%E4%B8%AD%E5%9B%BD%E8%B4%A7%E5%B8%81%E6%94%BF%E7%AD%96%E6%89%A7%E8%A1%8C%E6%8A%A5%E5%91%8A.pdf,S029.pdf,ef9dfdf0ec7fb32164bd171343a7f32cb23f6e610b5edd64c7767ebfa260327b,4426332,pdf,2026-12-13,已存档
+S030,https://www.chinadailyhk.com/article/642965,S030.html,637f54eb1802c4033afaa2b27c28e1ce89827688408063be39fe4300bf68b247,224062,html,2026-12-13,已存档
+S031,https://www.hlj.gov.cn/hljzqc/c100116/202601/c00_31907495.shtml,S031.html,08465268917391d07a6b77132f52d0f723a686b081270c53cfbc1a8ca85ce797,37328,html,2026-12-13,已存档
+S032,https://www.gov.cn/gongbao/2025/issue_12406/202511/content_7048917.html,S032.html,e17f76c697f09755f6b5d49ab5734c29e2be58755bb5d60d878d0d8667d75aea,57790,html,2026-12-13,已存档
+S033,https://www.hnhx.gov.cn/portal/ztzl/eynzt/yhys/hqzc/webinfo/2025/09/phone1760356117009081.htm,S033.html,a1083b97b6f39f2fe5c8a9459596df55e96c966f9da9532305945e05c151fc19,93315,html,2026-12-13,已存档
+S034,https://news.solarbe.com/202512/12/50014505.html,S034.html,c25a59a10fc0919a3cdee9e662b367c4bc8d5f9b54215508d8bdc876276315e3,62841,html,2026-12-13,已存档
+S035,http://www.js.sgcc.com.cn/images/xxgk/gwntgdgs/djhsfbz/2026/03/30/1488128839461908480.pdf,S035.pdf,c86194c4e08cac8c077f1a835b5c0f7f0c0909575db63a8bfaa20fb82a40e6fb,278174,pdf,2026-12-13,已存档
+S036,https://www.95598.cn/omg-static//omg-static/99312281947160926130201807866391.pdf,S036.pdf,586a39e5b4160dbbb9f3ccdf3fb061eb413708b1a4b8b5ce2083bb4ee3cc5fb3,277936,pdf,2026-12-13,已存档
+S037,https://fzggw.jiangsu.gov.cn/art/2025/4/30/art_284_11557001.html,S037.html,1c132a432be6996489011282adb373fcde6be6087873493a6c4c8eeab3630c9b,76533,html,2026-12-13,已存档
+S038,https://energydc.cn/policy/shandong/2026-11/e85da6ee-d2cc-11f1-a7f9-a21bc765dd91,S038.html,cb9b06a78b698c1e34cfdf33ae6acb25a3d94aee859e3265ba6089de8cc779e0,111358,html,2026-12-13,已存档（浏览器渲染后保存）
+S039,https://energydc.cn/policy/zhejiang/2026-08/a54888d4-8ae6-11f1-8205-2a35c678ecff,S039.html,2c51cb7284d0dfc3cdf2a77431460a52334ef738dbd0087a1fcf8d396a7a3abf,108026,html,2026-12-13,已存档（浏览器渲染后保存）
+S040,https://www.shantou.gov.cn/attachment/0/150/150864/2524702.pdf,S040.pdf,5992d61e615637ad382919c388d0e2f0399450903537c065c749a98af670cbb0,185695,pdf,2026-12-13,已存档
+S041,https://www.yzwb.net/news/jiangsu/202511/t20251121_291932.html,S041.html,643bdc09ba6582836616777dea8852c2c4de4bc2c08a4ed630dea3aceb615fc5,21486,html,2026-12-13,已存档
+S042,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202110/t20211012_1299461.html,S042.html,597b68d796b7fa273afec2dc8994b4669c7d109da0be7d68a5d72b457c3c438d,29146,html,2026-12-13,已存档（浏览器渲染后保存）
+S043,http://finance.sina.com.cn/roll/2026-05-08/doc-inhxaxnz4917595.shtml,S043.html,f034117735a65ce2b6694a7bedc87286843ae67c0927548c13bee937a7cfbf3e,111124,html,2026-12-13,已存档
+S044,https://www.stcn.com/article/detail/3585610.html,S044.html,b22065ead7a1c99bd492427a14a83817ddb92996aa2514eed2d6cadeea745efb,66249,html,2026-12-13,已存档
+S045,https://finance.sina.cn/2026-11-06/detail-inixuywy8837776.d.html,S045.html,cbc99e74086655132c41dfcfe5c767e0ce899b8dbdb568414ff6a8c3adaacc5b,46564,html,2026-12-13,已存档
+S046,https://m.gmw.cn/2026-10/29/content_1304580638.htm,S046.html,ff356ebdff5ae3f48f3db026970bd45c1255fd92ca404b8b38b439b0c353bf62,7379,html,2026-12-13,已存档
+S047,https://fgw.nanjing.gov.cn/njsfzhggwyh/202410/P020241025425877060141.doc,S047.doc,8ae099b1688973a21a12cc9f7b2ccb8207eb63198af91b65fc00476c3ce27fb3,38912,doc,2026-12-13,已存档
+S048,https://www.suzhou.gov.cn/szsrmzf/wzjd/202002/43cd1258580c4ee59c1039a83b2654b9.shtml,S048.html,59b095c14cc1ae8ea035707562b52f40aad8f52ed4f52f1456f0d2a4afee67dd,148704,html,2026-12-13,已存档
+S049,https://jnwater.com.cn/html/web/xinxigongkai/qiyejingyingguanli/qiyejingyingzhuangtai/1851911871666376706.html,S049.html,e4aca3d23bf53e72ffe30d2e255aa5a5c730e420d2e207d8a5c9c6964f80b581,45585,html,2026-12-13,已存档
+S050,http://jndpc.jinan.gov.cn/col87407/art/2017/art_87407_4781201.html,S050.html,e886cbae914846a37473fb7971091438bb54341251373215e5646c0840a8a1fd,16129,html,2026-12-13,已存档
+S051,http://www.qingdao.gov.cn/zwgk/xxgk/fgw/ywfl/wjgl/202506/t20250604_9608094.shtml,,,0,,2026-12-13,下载失败：URLError <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>
+S052,https://www.gz.gov.cn/zwfw/zxfw/gysy/content/post_10244338.html,S052.html,5024dda44f0ece983940f180c3c4438efebb25664cebb66574400e16c08ebc60,76560,html,2026-12-13,已存档
+S053,https://data.eastmoney.com/report/info/AP202607191827115628.html,S053.html,7ca96ef37f0b32806721576ead267204be27188c6f015a7a2ab82e6bfb61fbb2,214969,html,2026-12-13,已存档
+S054,https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web149/site/attach/550/2312291452092565.pdf,S054.pdf,14fbb74ba6439ab9693a63f9306353051f76eb89c28f25f8cd41d72fa8f301ee,109290,pdf,2026-12-13,已存档
+S055,https://fgw.ningbo.gov.cn/art/2016/2/19/art_1229020650_51300834.html,,,0,,2026-12-13,下载失败：URLError <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>
+S056,http://www.yrdcpcn.com/c55923/20250110/i279180.phtml,S056.html,cbb6e173364020144808c2a426782af376cf03de2d369754f33b7a68027fb5e7,45803,html,2026-12-13,已存档
+S057,http://yrcc.gov.cn/xwdt/lylw/202608/t20260831_453333.html,S057.html,188895a4e1ec6fc26afbe9db7a0ac28834a86695032cd8b7656c64d9764a834e,43277,html,2026-12-13,已存档
+S058,https://file.smejs.cn/file/group1/M00/00/5E/rBIAAWdyT2yAQmhBAABuABikCpA740.doc,S058.doc,02617e7e6954d5ea60700efb9c7ed144919b260ceb37f6d91f7d0df4daac3a7e,28160,doc,2026-12-13,已存档
+S059,http://www.jiangyan.gov.cn/api-gateway/jpaas-jsurvey-web-server/front/dczj/showJsurveys.do?formId=28621e2cdef042df9a8e8bde60d65f58,S059.html,2d32001001929a41e97bef5e51e0481995376d6b47b27e7934a13eaf3f5927d9,47705,html,2026-12-13,已存档（浏览器渲染后保存）
+S060,http://fgw.gz.gov.cn/gkmlpt/content/10/10901/post_10901456.html,S060.html,feb1ba8f903c922cfdad68a83cc66991fc3423a031ab9d84f00711960bcd342f,32861,html,2026-12-13,已存档
+S061,http://www.yixing.gov.cn/doc/2025/04/18/1319194.shtml,S061.html,d788a138b98e92deb83ba575219d6817214122b717219041d9c72deab7d27346,23428,html,2026-12-13,已存档
+S062,http://www.snd.gov.cn/hqqrmzf/jgsf/202602/418d7f840b5241c9bb04fb27327bf956/files/8e1723e3ff9c4d58be1b0bcbee867da8.pdf,S062.pdf,dded8fa64d53ab205d143313c9edd7cdf2009d762fe304a2e05f878e1d452ab2,93611,pdf,2026-12-13,已存档
+S063,https://www.jinan.gov.cn/col/col118356/art/2026/art_b7cdd3c66c9c4805943f0123fc33a000.html,S063.html,47fceb060bc2242985c4e30db6e0ecac7cc982146a4f22c83296251c1f15e1de,35942,html,2026-12-13,已存档
+S064,https://list1.mysteel.com/zhishi/qhd5500dlmjgzsfx.html,S064.html,c439a387a8839206a8b4c0da58e44f54241df14679a131049b5922e399346c31,72353,html,2026-12-13,已存档
+S065,https://pdf.dfcfw.com/pdf/H3_AP202611151831731754_1.pdf,S065.pdf,b44019401fdfdc63efecdab2d02b1d5887494ab8ad89edde0a3894ea6ffd0aad,1990298,pdf,2026-12-13,已存档
+S066,https://www.icauto.com.cn/oil/price_320000_0_1.html,,,0,,2026-12-13,下载失败：HTTPError HTTP Error 504: Gateway Time-out
+S067,https://finance.sina.cn/2026-06-24/detail-inientty6255594.d.html,S067.html,54db655adf121dd4f678d7031f686b0cce46309d90caaa6e5af170d16979c143,43274,html,2026-12-13,已存档
+S068,https://pdf.dfcfw.com/pdf/H3_AP202510301771716907_1.pdf,S068.pdf,8436b43812500ff50dc475df2a17d7a0417886c6c8c174a26e8ae8e879a28930,3644650,pdf,2026-12-13,已存档
+S069,https://caifuhao.eastmoney.com/news/20260320105821474188370,S069.html,6bcf92278e000170b340fec8880f9bc364552690bf8707aa9c377433fc52e009,117469,html,2026-12-13,已存档
+S070,https://www.huxiu.com/article/4900113.html,S070.html,68f5fbd073e2e9e5f975275e2a2e431706ffb9c0e46c1d07508add92463e2ace,131738,html,2026-12-13,已存档
+S071,https://doi.org/10.1016/j.energy.2018.03.166,,,0,,2026-12-13,下载失败：网站返回拦截页
+S072,https://ens.dk/media/7778/download,S072.pdf,5ef44d3c82acc29d548332950e1253ec09f7c9eee0e2c456d321adb0f91cc30f,522936,pdf,2026-12-13,已存档
+S073,https://ideas.repec.org/a/eee/appene/v379y2025ics0306261924023456.html,S073.html,ee8f0a217bfdd1f72f9ba526bb00a04918c3722a7dcd7f9ec516dbb170044e1e,57328,html,2026-12-13,已存档
+S074,https://www.chinesestandard.net/PDF_MS.aspx/GB24500-2020,,,0,,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S075,https://innio.com/images/medias/files/2641/appsheet_biogas_ijb-323003-zh.pdf,S075.pdf,9a1e1e290777ddb0f4e092eba3a1d4701ea5c68d5f13d9f792e3c1f440fa563f,6158600,pdf,2026-12-13,已存档
+S076,https://zkxb.xjtu.edu.cn/rc-pub/front/front-article/download/163191915/lowqualitypdf/压缩式热泵回收燃气锅炉烟气余热性能的研究.pdf,S076.pdf,f6e2df323566e473662ef68972841c0708eb78c56ddfa2138e64c59a31d62ec9,2876811,pdf,2026-12-13,已存档
+S077,https://opaj.napstic.cn/periodicalArticle/0120241201065150,S077.html,ef72d6f66565caa3c84ab44f9dd4550381ed9c1d7bfb6114c845554d35a7af29,18525,html,2026-12-13,已存档
+S078,https://hgjz.cip.com.cn/CN/Y2019/V38/I10/4461,S078.html,a4470e4092bc9d4534535347392828c002543c561c37809b3100a56860a86ded,135561,html,2026-12-13,已存档
+S079,https://doaj.org/article/3e6aab42d68d4e409cfb2689656c162e,,,0,,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S080,https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf,,,0,,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S081,https://www.engineering.org.cn/engi/CN/10.1016/j.eng.2024.01.021,S081.html,1769f1585f8fc99315c0f1152482d1d03e55e2a8ffb01eb66fa952378dec1506,570705,html,2026-12-13,已存档
+S082,https://swj.beijing.gov.cn/gzhd/myzj/202401/P020240112559307134398.pdf,S082.pdf,0d0065fae8100ead9db99c13123b7d3a47bee1741161f01b526be7d319784cc4,1467334,pdf,2026-12-13,已存档
+S083,https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/202512/W020251205578218335598.pdf,S083.pdf,a9bf4b327178898dbf9910b1ae9757b85b0c55f6b6af025a626954a9094a773d,441245,pdf,2026-12-13,已存档
+S084,https://www.ifc.org/content/dam/ifc/doc/2000/2007-breweries-ehs-guidelines-en.pdf,S084.pdf,2902be2d116aad83f62714957eaecbe34f5be5e9dd1bb36f9fe64f2eb79cd17d,263016,pdf,2026-12-13,已存档
+S085,https://www.miga.org/sites/default/files/archive/Documents/Breweries.pdf,S085.pdf,542989a52b41505c39a5e7df60a5428a77963ed0f536eaa158807933771d71a2,209145,pdf,2026-12-13,已存档
+S086,https://eta-publications.lbl.gov/sites/default/files/breweries_guidebook_cn.pdf,S086.pdf,2a837ec34f9870f179607ccd676c46723e339ee95e3e36bfa0f3a62f78bf57d6,1574280,pdf,2026-12-13,已存档
+S087,https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/202512/W020251205580222885725.pdf,S087.pdf,6c928f23c5356890a5a93106ea9149d48ab78835159e14c679b34b91678ddae0,459948,pdf,2026-12-13,已存档
+S088,https://www.ifc.org/content/dam/ifc/doc/2000/2007-dairy-processing-ehs-guidelines-cn.pdf,S088.pdf,0bc211c7b9565792c687b862feeb6795f839955656efdd454beb420394678f3b,537086,pdf,2026-12-13,已存档
+S089,https://eep1987.com/download/pdf/36/2921,,,0,,2026-12-13,下载失败：HTTPError HTTP Error 404: 
+S090,https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/202512/W020251205581800287905.pdf,S090.pdf,5dde9af1658dea7f945405bb07587ceb3b5efb0be9a13aa3b8a11d4f563fa12e,557650,pdf,2026-12-13,已存档
+S091,https://www.ifc.org/content/dam/ifc/doc/2000/2007-meat-processing-ehs-guidelines-cn.pdf,S091.pdf,47ee05ef3c52a9fb2be8cbcf582664532ce79ea44f5e5722f2dbecd22497df87,567821,pdf,2026-12-13,已存档
+S092,https://www.chinesestandard.net/PDF/English_MS.aspx/GBT19923-2024,,,0,,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S093,https://www.codeofchina.com/standard/GBT18920-2020.html,S093.html,626aee81b574bfcbc53084ae15799d9682566b8f4a1e95ed865eb359fcbc559d,24443,html,2026-12-13,已存档
+S094,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/t20250708_1399055.html,S094.html,d03bef4d0de2fc4c8f2cc6fb0cb7c844f45ffc7fe26e8e413ad55ffa5a7a89a9,17119,html,2026-12-13,已存档
+S095,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/P020250708509043380772.pdf,S095.pdf,3fc25365a8e5c298f4538d020cc7eaca4edf93ebee0a12cb36e028ebc23ec842,223150,pdf,2026-12-13,已存档
+S096,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/P020250708509042889306.pdf,S096.pdf,10deb0ad22b0c50e9a04b0386edeb62699ef8a5ab6e48e781565fa458b3a3c72,112696,pdf,2026-12-13,已存档
+S097,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/P020250708509043084212.pdf,S097.pdf,5653132c323fa21d2df9a31c77eaf192f51e6c6f17f57f913c474a3ded305d7e,192780,pdf,2026-12-13,已存档
+S098,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/P020250708509043242519.pdf,S098.pdf,639be65c31c837772325a26476edc907ca01b6f09bd8c335530f44bb126232a3,160753,pdf,2026-12-13,已存档
+S099,https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html,S099.html,d54ebf1a20b3b99be5653a17567daa937251face48f6bf62b7c82c523624388a,76884,html,2026-12-13,已存档
+S100,https://jiangsu.chinatax.gov.cn/art/2024/12/25/art_23636_282.html,S100.html,5a355a258d4653257cb3e639479469ca8da0fbd1ad3595300f21f23f24892915,54099,html,2026-12-13,已存档
+S101,https://jiangsu.chinatax.gov.cn/art/2018/12/29/art_23636_1724.html,S101.html,2024ca40f5746d7dd3225f8388bbe798d28c79e43b64ae230bd20d3388a30352,73355,html,2026-12-13,已存档
+S102,https://jiangsu.chinatax.gov.cn/art/2021/9/10/art_16876_1324.html,S102.html,9f3354e6087d89d0c6e648f2f51b24f1bc376d84b7cf8a2e4b74aef87101b14e,12747,html,2026-12-13,已存档
+S103,https://www.nea.gov.cn/20251026/70d3b88f62f1401bbe47a8212e06ad8e/c.html,S103.html,a20588cc004e781654d5537ae17abf459d64f5f412dec1519b13412a1cdd5a35,71045,html,2026-12-13,已存档
+S104,https://www.tianzhu.gov.cn/zwgk/zdlygk/nyzy/202511/t20251128_88993268.html,,,0,,2026-12-13,下载失败：URLError <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>
+S105,https://www.piinfo.com.cn/news/show-12284.html,S105.html,5df4b4e8a58d0d15010cbf89d7ca22282198233d984dba4bf9be4564c635e54c,20958,html,2026-12-13,已存档
+S106,https://m.sohu.com/a/971026958_703050?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334,S106.html,a5d616ac9160fa6fd8ce97a7c78441b86d3c3a91c1156a0ab99ab4cb9c53254e,24817,html,2026-12-13,已存档
+S107,https://swj.beijing.gov.cn/bmxx/gsszxx/bjszlsjtyxzrgsshyyssz/202601/P020260116415688002588.pdf,S107.pdf,b4d687448ce83be544d8e4273f3ac8365059e3ed7437ef1b76b6d6532d793e7b,167940,pdf,2026-12-13,已存档
+S108,https://www.gov.cn/zhengce/zhengceku/2021-12/29/5665116/files/904cdf3772154eb9848e1ab3ee3e9d57.xlsx,S108.xlsx,ad438d6da53aff97de1873f65b8d47508190ff04e89760f1e044184584b6ad34,14593,xlsx,2026-12-13,已存档
+S109,https://szs.mof.gov.cn/zhengcefabu/201709/P020170925348771980372.pdf,S109.pdf,e0ff1e4b26f0085b5d4be709b2d1ec445de41165a94d6ce23f903fc3a837403c,159399,pdf,2026-12-13,已存档
+S110,https://szs.mof.gov.cn/zhengcefabu/201709/P020170925348772264255.pdf,S110.pdf,0c904a974674238a143abf2214f6954a50ec6ac0033e3bc5b5bbe4189b74913b,163986,pdf,2026-12-13,已存档
+S111,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202505/t20250530_1398138.html,S111.html,5f65a268736387a73a57c29c81c5a57c12dbff19c9f3bbed5454cb9817569e71,18996,html,2026-12-13,已存档
+S112,https://www.gov.cn/zhengce/zhengceku/202605/content_7069765.htm,S112.html,caccaaf43dd4669de80a18e4f1ff1154931fa8b2a3ef247bd840a68f4ed75e47,50015,html,2026-12-13,已存档
+S113,https://www.news.cn/politics/20260520/9adb0384a3a245efb9beed1a0862e14d/c.html,S113.html,89cb119de39b05f832d0e3690e5785e027421539a8d3dc560b89b9d2a28aee6f,19772,html,2026-12-13,已存档
+S114,https://finance.sina.com.cn/roll/2026-08-11/doc-inimwuhx4473351.shtml,S114.html,5607b89a38392226938667464548c93d4f2e98491ed3145a84b137be3d9b3962,104732,html,2026-12-13,已存档
+S115,https://news.solarbe.com/202504/30/388788.html,S115.html,f0d29d25115203bdc8b4b812603cc57aa6ceedb39b5339e0310b38283a6414f9,65527,html,2026-12-13,已存档
+S116,https://pvyuan.com/jswz/wenzhang_temp?id=1326,S116.html,7c4d7638c69c2ee95160dadb0b810a841395354a13e70c5ebb129ce8fd0c5c37,46237,html,2026-12-13,已存档
+S118,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202509/t20250912_1400444.html,S118.html,8d90b33e730eda8e3445d48472a9b7573171fa48e54a07951f6a34fbf227733a,11987,html,2026-12-13,已存档
+S119,https://www.gov.cn/gongbao/2025/issue_11946/202503/content_7015853.html,S119.html,33f810ab424b36f24ede7327ac8c9a6ec9f6eb7f9a1020ee2f5278c710955368,57409,html,2026-12-13,已存档
+S120,https://www.gov.cn/zhengce/zhengceku/202503/content_7014249.htm,S120.html,3e924d94e486592a4bad280aff1b680d6462f5e21bb7241d98e8527d47368b92,27342,html,2026-12-13,已存档
+S121,https://ghgprotocol.org/sites/default/files/standards/ghg-protocol-revised.pdf,S121.pdf,cfcda4dd20a0b0936b30e5e5c7c635c26efdfa770d29c1004f549bf082c0fe3c,3680902,pdf,2026-12-13,已存档
+S122,https://ghgprotocol.org/sites/default/files/2023-03/Scope%202%20Guidance.pdf,S122.pdf,b4f17030e5d723d5b9b65ed85592c5449dafe4f798eb845ed9db0465893c894a,3446578,pdf,2026-12-13,已存档
+S123,https://ghgprotocol.org/sites/default/files/standards/Corporate-Value-Chain-Accounting-Reporing-Standard_041613_2.pdf,S123.pdf,c748e35216aedd90fff3dc580b233f37cbaf9e6cefd211c88e92965bded54b91,6177981,pdf,2026-12-13,已存档
+S124,https://ghgprotocol.org/sites/default/files/2022-12/Chapter13.pdf,S124.pdf,6871379f3b3f3f644e20356d00b923d31c8bb9c0ed45c68911b757db38359e76,175739,pdf,2026-12-13,已存档
+S125,https://www.iso.org/standard/66453.html,,,0,,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S126,https://std.samr.gov.cn/gb/search/gbDetailed?id=2D9BC7B2DA376BF6E06397BE0A0A4ED1,S126.html,59fe75186f87a5ccd0d82093a19eaf1911e71393ecaaa036f58072325d7643dc,84602,html,2026-12-13,已存档
+S127,https://95598.cn/omg-static//omg-static/99304091088064965010201770914331.pdf,S127.pdf,2bb122c2b243568e1661a3e6dd70db8e2430efb051c66607d7bfadd075037c2e,192721,pdf,2026-12-13,已存档
+S128,https://www.ndrc.gov.cn/xxgk/zcfb/tz/201607/t20160706_963122.html,S128.html,3489bbbf99bef9641cdb3eef9ded2a87c6a35c4d3a8283549912f89efb751417,9959,html,2026-12-13,已存档
+S129,https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2016/art_17339_227497.html,,,0,,2026-12-13,下载失败：URLError <urlopen error [Errno 11001] getaddrinfo failed>
+S130,https://95598.cn/omg-static/omg-static/99310282216057061533400115200298.pdf,S130.pdf,5c079faec10fdf1a77d2879aba3d0cd4caa8a4331d2bcddba4e3c1b2566802fc,288156,pdf,2026-12-14,已存档
+S131,https://www.eia.gov/consumption/commercial/data/2018/ce/pdf/c22.pdf,S131.pdf,1769d7cce92817782cd94e7233ad4df976be98f053e39e32c8accbbf61b87282,836662,pdf,2026-12-14,已存档

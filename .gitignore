@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/
+data/private/
+~$*
+.streamlit/secrets.toml
+data/sources/files/
+data/snapshots/
+data/runs/
+data/readings/
+*.htpasswd

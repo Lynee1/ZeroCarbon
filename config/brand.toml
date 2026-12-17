@@ -1,0 +1,9 @@
+# 品牌设置：改这里就能换成客户或合作方的名称，不用动代码
+name = "园区水能碳优化平台"
+tagline = "该投什么、谁出多少、省了多少"
+company = ""                 # 出现在报告封面和侧栏；留空则不显示
+logo = ""                    # 相对项目根目录的图片路径，例如 config/logo.png；留空则用名称排成字标
+
+[project_names]              # 案例文件名（不含扩展名）对应的显示名称
+demo_food_park_jiangsu = "江苏食品饮料园区"
+demo_logistics_park_chengdu = "成都物流园"

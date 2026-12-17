@@ -1,0 +1,15 @@
+﻿source_id,url,downloaded,status
+S007,https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S010,https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_6_Ch06_Wastewater.pdf,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S051,http://www.qingdao.gov.cn/zwgk/xxgk/fgw/ywfl/wjgl/202506/t20250604_9608094.shtml,2026-12-13,下载失败：URLError <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>
+S055,https://fgw.ningbo.gov.cn/art/2016/2/19/art_1229020650_51300834.html,2026-12-13,下载失败：URLError <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>
+S066,https://www.icauto.com.cn/oil/price_320000_0_1.html,2026-12-13,下载失败：HTTPError HTTP Error 504: Gateway Time-out
+S071,https://doi.org/10.1016/j.energy.2018.03.166,2026-12-13,下载失败：网站返回拦截页
+S074,https://www.chinesestandard.net/PDF_MS.aspx/GB24500-2020,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S079,https://doaj.org/article/3e6aab42d68d4e409cfb2689656c162e,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S080,https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S089,https://eep1987.com/download/pdf/36/2921,2026-12-13,下载失败：HTTPError HTTP Error 404: 
+S092,https://www.chinesestandard.net/PDF/English_MS.aspx/GBT19923-2024,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S104,https://www.tianzhu.gov.cn/zwgk/zdlygk/nyzy/202511/t20251128_88993268.html,2026-12-13,下载失败：URLError <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>
+S125,https://www.iso.org/standard/66453.html,2026-12-13,下载失败：HTTPError HTTP Error 403: Forbidden
+S129,https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2016/art_17339_227497.html,2026-12-13,下载失败：URLError <urlopen error [Errno 11001] getaddrinfo failed>

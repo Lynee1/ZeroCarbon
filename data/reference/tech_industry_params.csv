@@ -1,0 +1,191 @@
+﻿param_id,category,name_zh,value,unit,region,year,low,high,source,url,accessed,quality,note
+pv_capex,tech_pv,工商业屋顶分布式光伏交钥匙单价(>250kW工业屋顶),3.0,CNY/Wp,China,2024,2.6,3.3,IEA PVPS 2024中国光伏应用国家调查报告 表9(工业BAPV>250kW=3.0;大型商业100-250kW=3.1),https://pdf.dfcfw.com/pdf/H3_AP202510301771716907_1.pdf,2026-12-12,B,"2024值;2025-26年组件约0.7 CNY/W,工商业EPC中标约2.6-3.6 CNY/W(广州发展1.1GW小微分布式2025),建模默认2.8-3.0"
+pv_capex_distributed_avg,tech_pv,分布式光伏平均系统价格,2.9,CNY/Wp,China,2024,,,IEA PVPS 2024中国报告 表14,https://pdf.dfcfw.com/pdf/H3_AP202510301771716907_1.pdf,2026-12-12,B,全部分布式均价(不含增值税)
+pv_module_price,tech_pv,晶硅组件典型价格,0.7,CNY/Wp,China,2024,0.62,0.98,IEA PVPS 2024中国报告 表6,https://pdf.dfcfw.com/pdf/H3_AP202510301771716907_1.pdf,2026-12-12,B,
+pv_yield_jiangsu,tech_pv,江苏屋顶光伏首年等效发电小时(单位容量年发电量),1100,kWh/kWp·yr,Jiangsu,2024,1000,1200,估算:江苏水平面辐照约1300-1450 kWh/m2·yr×PR 0.80,,2026-12-12,C,未找到中电联/能源局分省分布式利用小时官方值;苏南偏低苏北偏高;建议用PVGIS/Solargis逐时曲线替换
+pv_degradation_first_year,tech_pv,组件首年衰减率,0.01,fraction,China,2025,0.008,0.02,"CPIA路线图常用n型组件指标(首年≤1%,P型≤2%)",,2026-12-12,C,未取得CPIA原文核实
+pv_degradation_annual,tech_pv,组件逐年线性衰减率,0.004,fraction/yr,China,2025,0.004,0.0055,CPIA路线图常用n型组件指标,,2026-12-12,C,未取得CPIA原文核实
+pv_om,tech_pv,光伏年运维费用,0.04,CNY/Wp·yr,China,2025,0.03,0.06,行业经验值(约1-1.5%capex),,2026-12-12,C,含清洗、巡检、保险可取高值
+pv_lifetime,tech_pv,光伏系统寿命,25,yr,China,2025,25,30,组件质保25-30年(行业惯例),,2026-12-12,C,逆变器约10-15年需更换一次
+pv_inverter_eff,tech_pv,逆变器/系统直交流效率(已含于PR),0.98,fraction,Global,2025,0.97,0.99,组串逆变器最大效率典型值,,2026-12-12,C,
+pv_area_density,tech_pv,屋顶可装机密度,0.15,kWp/m2 roof,China,2025,0.1,0.2,"经验值(组件~0.22kW/m2,考虑排布间距/通道)",,2026-12-12,C,"彩钢瓦平铺取高值,混凝土倾角阵列取低值"
+bess_capex,tech_bess,"工商业储能系统含安装单价(2h,LFP,一体柜)",0.971,CNY/Wh,China,2025,0.611,1.06,2小时储能EPC中标均价（2026年9月，寻熵研究院统计，虎嗅转引）,https://www.huxiu.com/article/4900113.html,2026-12-13,B,多为大型项目；园区用户侧项目规模小，可能更高。同期2小时储能系统（不含工程）均价0.611元/Wh
+bess_system_bid_avg,tech_bess,"储能系统集采中标均价(全国,不分场景)",0.611,CNY/Wh,China,2026,,,2小时储能系统中标均价（2026年9月，寻熵研究院统计，虎嗅转引）,https://www.huxiu.com/article/4900113.html,2026-12-13,B,"仅设备系统价,不含EPC;用户侧需加价"
+bess_cell_price,tech_bess,储能电芯均价,0.365,CNY/Wh,China,2026,,,314Ah储能电芯大客户长协均价（2026年9月，虎嗅转引）,https://www.huxiu.com/article/4900113.html,2026-12-13,B,
+bess_rte,tech_bess,储能交流侧往返效率,0.86,fraction,China,2025,0.82,0.9,行业典型(含PCS与辅助功耗),,2026-12-12,C,电芯直流效率约0.95
+bess_cycle_life,tech_bess,储能电芯循环寿命(80%EOL),8000,cycles,China,2025,6000,12000,工信部新型储能技术发展路线图:锂电循环寿命12000次→16000次(远期);工商业产品质保多为6000-8000次,https://caifuhao.eastmoney.com/news/20260320105821474188370,2026-12-12,C,系统层面建议取6000-8000
+bess_dod,tech_bess,允许放电深度,0.9,fraction,China,2025,0.85,0.95,行业惯例,,2026-12-12,C,
+bess_om,tech_bess,储能年运维费用占比,0.02,fraction of capex/yr,China,2025,0.01,0.03,行业经验值,,2026-12-12,C,
+bess_lifetime,tech_bess,储能系统日历寿命,12,yr,China,2025,10,15,行业经验(1-2充放/日),,2026-12-12,C,
+bess_c_rate,tech_bess,工商业储能功率/容量比,0.5,kW/kWh,China,2025,0.25,0.5,主流215/261kWh柜为0.5C(2h),,2026-12-12,C,
+hp_cop_carnot_eff,tech_heatpump,工业热泵卡诺效率(实际COP/卡诺COP),0.5,fraction,Global,2018,0.4,0.6,Arpagaus et al. 2018 Energy 152:985-1010 综述,https://doi.org/10.1016/j.energy.2018.03.166,2026-12-12,B,"COP≈η·T_sink/(T_sink-T_source),温度取K"
+hp_cop_lift30,tech_heatpump,工业热泵COP(温升30K),5.2,-,Global,2018,4.5,6.0,Arpagaus 2018拟合 COP=68.455·ΔT^-0.76,https://doi.org/10.1016/j.energy.2018.03.166,2026-12-12,B,例:50→80℃;钢厂9.5MW离心热泵温升>30K时COP>6
+hp_cop_lift40,tech_heatpump,工业热泵COP(温升40K),4.15,-,Global,2018,3.6,4.8,Arpagaus 2018拟合 COP=68.455·ΔT^-0.76,https://doi.org/10.1016/j.energy.2018.03.166,2026-12-12,B,例:40→80℃
+hp_cop_lift50,tech_heatpump,"工业热泵COP(温升50K,如30→80℃或40→90℃)",3.5,-,Global,2018,3.0,4.0,Arpagaus 2018拟合;卡诺法(η=0.5)得3.5-3.6一致,https://doi.org/10.1016/j.energy.2018.03.166,2026-12-12,B,默认值
+hp_cop_lift60,tech_heatpump,"工业热泵COP(温升60K,如30→90℃)",3.05,-,Global,2018,2.6,3.5,Arpagaus 2018拟合,https://doi.org/10.1016/j.energy.2018.03.166,2026-12-12,B,
+hp_cop_lift70,tech_heatpump,工业热泵COP(温升70K),2.7,-,Global,2018,2.3,3.1,Arpagaus 2018拟合,https://doi.org/10.1016/j.energy.2018.03.166,2026-12-12,B,
+hp_cop_lift80_steam,tech_heatpump,"高温蒸汽热泵COP(温升80K,60→140℃蒸汽)",2.4,-,Denmark,2023,2.25,2.6,丹麦能源署高温热泵计算示例(含蒸汽发生后约2.25),https://ens.dk/media/7778/download,2026-12-12,B,与Arpagaus拟合(2.45)一致
+hp_capex_water,tech_heatpump,余热回收热泵(热水≤90℃)单位造价,2000,CNY/kW_th,China,2025,1200,3000,国内螺杆/离心热泵工程经验值,,2026-12-12,C,未找到公开中标单价;含机组+安装+配套换热器;规模>1MW取低值
+hp_capex_steam,tech_heatpump,高温蒸汽热泵(≥120℃蒸汽)单位造价,4000,CNY/kW_th,China,2025,3000,12000,丹麦能源署示例1.55 MEUR/MW(+0.2 MEUR/MW蒸汽发生)≈1.2-1.4万CNY/kW;国产机组明显较低,https://ens.dk/media/7778/download,2026-12-12,C,"国产国际差异大,默认取国产估计"
+hp_om,tech_heatpump,热泵年运维费用占比,0.02,fraction of capex/yr,Global,2025,0.015,0.03,经验值,,2026-12-12,C,
+hp_lifetime,tech_heatpump,工业热泵寿命,20,yr,Global,2025,15,25,经验值(DEA技术目录同量级),,2026-12-12,C,
+mvr_steam_kwh_t,tech_heatpump,MVR蒸汽再压缩(低压蒸汽/闪蒸汽升压)电耗,30,kWh/t steam,China,2025,20,60,"工程经验值(压比1.5-2,温升10-20K)",,2026-12-12,C,适用于麦汁煮沸二次蒸汽再压缩;LBNL酿造指南:煮沸锅蒸汽再压缩节省一次能源4-4.5 kWh/hl
+mvr_capex,tech_heatpump,MVR蒸汽压缩机系统造价,3000,CNY/kW_th,China,2025,2000,5000,经验值,,2026-12-12,C,
+hp_cold_cop,tech_heatpump,冷热联供热泵综合COP(乳品场景2℃供冷/120℃供热原型),2.58,-,China,2025,,,Applied Energy 2025 冷热联供高温热泵原型(乳品/酒类加工),https://ideas.repec.org/a/eee/appene/v379y2025ics0306261924023456.html,2026-12-12,B,"综合COP>2.58,较单供热高45.8%"
+boiler_gas_eff,tech_boiler,燃气蒸汽锅炉热效率(LHV),0.92,fraction,China,2025,0.9,0.95,GB 24500-2020工业锅炉能效等级(燃气锅炉);数值为经验估计,https://www.chinesestandard.net/PDF_MS.aspx/GB24500-2020,2026-12-12,C,未取得标准表格原文;冷凝式热水锅炉可达1.0+(LHV)
+boiler_gas_capex,tech_boiler,燃气蒸汽锅炉单位造价,250,CNY/kW_th,China,2025,150,400,经验值(约15-25万CNY/(t/h)·0.7MW),,2026-12-12,C,1 t/h蒸汽≈0.7 MW
+boiler_elec_eff,tech_boiler,电锅炉(电阻/电极)效率,0.98,fraction,Global,2025,0.97,0.99,物理/厂商常规值,,2026-12-12,C,常规值，没有找到可引用的原文，由B降为C
+boiler_elec_capex,tech_boiler,电蒸汽锅炉单位造价,300,CNY/kW_th,China,2025,150,600,经验值,,2026-12-12,C,电极锅炉(10kV)大容量取高值;不含配电扩容
+boiler_biogas_eff,tech_boiler,沼气锅炉热效率,0.88,fraction,China,2025,0.85,0.92,经验值,,2026-12-12,C,需沼气脱硫
+boiler_biogas_capex,tech_boiler,沼气锅炉单位造价(含燃烧器改造),300,CNY/kW_th,China,2025,200,500,经验值,,2026-12-12,C,
+boiler_om,tech_boiler,锅炉年运维费用占比,0.03,fraction of capex/yr,China,2025,0.02,0.04,经验值,,2026-12-12,C,
+boiler_lifetime,tech_boiler,锅炉寿命,20,yr,China,2025,15,25,经验值,,2026-12-12,C,
+biogas_ch4_lhv,tech_boiler,甲烷低位热值,35.8,MJ/Nm3,Global,,35.8,35.9,物性常数,,2026-12-12,C,甲烷低位热值物性常数；没有存档原文，由A降为C。沼气热值=35.8×甲烷体积分数
+chp_biogas_el_eff,tech_chp,沼气内燃机CHP发电效率,0.38,fraction,Global,2025,0.33,0.42,厂商资料(颜巴赫/MWM大功率机组约40-42%;国产机组约33-38%),https://innio.com/images/medias/files/2641/appsheet_biogas_ijb-323003-zh.pdf,2026-12-12,C,未核实具体机型数据表
+chp_biogas_th_eff,tech_chp,沼气内燃机CHP热效率(缸套水+烟气),0.42,fraction,Global,2025,0.38,0.48,厂商资料典型值,https://innio.com/images/medias/files/2641/appsheet_biogas_ijb-323003-zh.pdf,2026-12-12,C,"烟气约450℃可产蒸汽,缸套水约90℃"
+chp_biogas_capex,tech_chp,沼气发电机组+余热回收单位造价,6000,CNY/kW_e,China,2025,4000,9000,经验值(含沼气预处理脱硫脱水),,2026-12-12,C,单机越大单位造价越低(智研咨询)
+chp_om,tech_chp,沼气CHP运维费用,0.05,CNY/kWh_e,China,2025,0.03,0.08,经验值(机油、火花塞、大修),,2026-12-12,C,
+chp_lifetime,tech_chp,沼气CHP寿命,15,yr,China,2025,10,20,大修周期约6万h,,2026-12-12,C,
+chp_min_load,tech_chp,CHP最低负荷率,0.5,fraction,Global,2025,0.4,0.6,经验值,,2026-12-12,C,
+hx_plate_capex,tech_hx,板式换热器余热回收(含泵阀管道)单位造价,400,CNY/kW_th,China,2025,200,800,经验值,,2026-12-12,C,
+hx_plate_eff,tech_hx,板式换热器有效度,0.85,fraction,Global,2025,0.75,0.92,换热器设计常规值(对数温差3-5K),,2026-12-12,C,
+hx_flue_condenser_capex,tech_hx,烟气冷凝余热回收器单位造价,300,CNY/kW_th,China,2025,200,500,经验值,,2026-12-12,C,
+hx_flue_condenser_gain,tech_hx,燃气锅炉加装烟气冷凝器效率提升,0.06,fraction of fuel input,China,2025,0.04,0.1,西安交大等压缩式热泵/冷凝回收研究同量级,https://zkxb.xjtu.edu.cn/rc-pub/front/front-article/download/163191915/lowqualitypdf/压缩式热泵回收燃气锅炉烟气余热性能的研究.pdf,2026-12-12,C,取决于回水温度(<55℃方可冷凝)
+hx_wort_vapour_recovery,tech_hx,麦汁煮沸二次蒸汽冷凝回收热量,0.05,GJ/kL beer,Global,2025,0.03,0.08,估算:蒸发率4-6%×2.26 GJ/t×麦汁量约1.1 kL/kL,,2026-12-12,C,回收约95℃热水用于麦汁预热
+hx_lifetime,tech_hx,换热器寿命,20,yr,Global,2025,15,25,经验值,,2026-12-12,C,
+hx_om,tech_hx,换热器年运维占比,0.01,fraction of capex/yr,Global,2025,0.005,0.02,经验值,,2026-12-12,C,
+reuse_ro_capex,tech_reuse,UF+RO回用系统单位造价(不含前段生化),3000,CNY/(m3/d),China,2025,2000,4500,工程经验值,,2026-12-12,C,未找到公开元/(m3/d)中标数据;含土建取高值
+reuse_ro_opex,tech_reuse,UF+RO回用直接运行成本,6.31,CNY/m3 product,China,2024,2.5,6.5,"江苏某聚酯一体化循环排污水回用项目(UF+RO,回收约70%,直接运行成本6.31 CNY/t,含前处理)",https://opaj.napstic.cn/periodicalArticle/0120241201065150,2026-12-13,B,直接运行成本，含前处理；原文按水量计，未说明是进水还是产水，按产水处理。食品废水较干净时可能更低
+reuse_ro_kwh_m3,tech_reuse,UF+RO回用电耗,1.2,kWh/m3 product,China,2025,0.8,2.0,经验值(BWRO 0.6-1.0 + UF 0.1-0.2 + 泵送),,2026-12-12,C,
+reuse_ro_recovery,tech_reuse,UF+RO系统产水回收率,0.7,fraction,China,2024,0.6,0.8,江苏聚酯项目整体回收率约70%,https://opaj.napstic.cn/periodicalArticle/0120241201065150,2026-12-12,B,剩余30%为浓水(TDS约3-4倍)
+reuse_permeate_tds,tech_reuse,RO产水TDS,100,mg/L,China,2025,20,200,经验值,,2026-12-12,C,某化工回用项目产水电导≤10 μS/cm(两级RO)
+reuse_mbr_capex,tech_reuse,MBR单位造价,2500,CNY/(m3/d),China,2025,1500,3500,经验值,,2026-12-12,C,
+reuse_mbr_kwh_m3,tech_reuse,MBR电耗,0.8,kWh/m3,China,2025,0.5,1.2,经验值,,2026-12-12,C,
+reuse_advanced_capex,tech_reuse,深度处理(混凝沉淀+过滤+消毒)至再生水标准单位造价,800,CNY/(m3/d),China,2025,500,1200,经验值,,2026-12-12,C,满足GB/T 18920/19923一般杂用和冷却补水
+reuse_advanced_kwh_m3,tech_reuse,深度处理电耗,0.15,kWh/m3,China,2025,0.1,0.3,经验值,,2026-12-12,C,
+reuse_advanced_opex,tech_reuse,深度处理运行成本,0.8,CNY/m3,China,2025,0.5,1.5,经验值,,2026-12-12,C,
+reuse_mvr_kwh_t,tech_reuse,MVR蒸发RO浓水电耗,35,kWh/t water evaporated,China,2025,20,60,文献/工程经验;MVR能耗约为三效蒸发17.6%(化工进展2019),https://hgjz.cip.com.cn/CN/Y2019/V38/I10/4461,2026-12-12,C,高盐结晶段取高值;厂商低温蒸发宣称75-110 kWh/t
+reuse_mvr_capex,tech_reuse,MVR蒸发结晶单位造价,80000,CNY/(m3/d),China,2025,50000,150000,经验值,,2026-12-12,C,小规模ZLD单位投资高
+reuse_lifetime,tech_reuse,回用系统寿命(土建/设备),20,yr,China,2025,15,25,经验值,,2026-12-12,C,"RO膜3-5年,UF膜5年需更换(已含于opex)"
+reuse_om,tech_reuse,回用设施年固定运维占比,0.03,fraction of capex/yr,China,2025,0.02,0.05,经验值,,2026-12-12,C,
+an_cod_removal_ic,tech_anaerobic,IC反应器COD去除率(啤酒废水),0.84,fraction,Global,2019,0.8,0.93,"E3S Web Conf 2019 全尺度啤酒厂IC:总COD去除83.7%,溶解性COD 92.9%(进水5226 mg/L)",https://doaj.org/article/3e6aab42d68d4e409cfb2689656c162e,2026-12-12,B,
+an_cod_removal_uasb,tech_anaerobic,UASB COD去除率(食品高浓废水),0.85,fraction,China,2025,0.75,0.9,经验值,,2026-12-12,C,
+an_ch4_yield_theory,tech_anaerobic,理论甲烷产率,0.35,Nm3 CH4/kg COD removed,Global,2006,,,"化学计量(0.25 kg CH4/kg COD, IPCC 2006 Bo)",https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf,2026-12-12,B,实际约0.28-0.32(扣除污泥合成与溶解损失)
+an_biogas_yield,tech_anaerobic,沼气产率,0.45,Nm3 biogas/kg COD removed,Global,2025,0.4,0.5,理论甲烷产率/甲烷含量推算(0.30/0.65),https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf,2026-12-12,B,
+an_ch4_content,tech_anaerobic,沼气甲烷含量,0.65,fraction,Global,2025,0.6,0.75,食品废水UASB/IC工程常见值,,2026-12-12,C,
+an_olr_ic,tech_anaerobic,IC容积负荷,15,kg COD/m3·d,China,2025,10,25,经验值,,2026-12-12,C,UASB取5-10
+an_capex,tech_anaerobic,IC/UASB厌氧系统单位造价,250,CNY/(kg COD/d),China,2025,150,400,经验值(反应器约3000-5000 CNY/m3容积÷负荷),,2026-12-12,C,另可按1000-2000 CNY/(m3/d)(进水COD 3000-5000 mg/L)估算
+an_kwh_m3,tech_anaerobic,厌氧单元电耗,0.3,kWh/m3,China,2025,0.2,0.5,经验值(提升、循环、加热除外),,2026-12-12,C,"进水需维持30-37℃,可用余热"
+an_sludge_yield,tech_anaerobic,厌氧污泥产率,0.05,kg VSS/kg COD removed,Global,2025,0.03,0.1,经验值,,2026-12-12,C,
+an_lifetime,tech_anaerobic,厌氧系统寿命,25,yr,China,2025,20,30,经验值,,2026-12-12,C,
+an_ch4_mcf_reactor,tech_anaerobic,厌氧反应器甲烷修正因子MCF,0.8,fraction,Global,2006,0.8,1.0,IPCC 2006 Vol5 Ch6 表6.8(厌氧反应器),https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf,2026-12-12,B,未回收沼气时计入排放
+wwtp_kwh_m3_municipal,tech_wwtp,城镇污水处理厂吨水电耗,0.3,kWh/m3,China,2023,0.2,0.5,经验值;国内多项统计中位数约0.25-0.35,https://www.engineering.org.cn/engi/CN/10.1016/j.eng.2024.01.021,2026-12-12,C,"Engineering 2024文中仅给出人均26.1 kWh/yr,未给吨水值"
+wwtp_kwh_kgcod,tech_wwtp,好氧生化单位COD去除电耗,1.0,kWh/kg COD removed,Global,2025,0.6,1.5,经验值(曝气约0.5-1 kWh/kgO2需氧),,2026-12-12,C,工业高浓废水好氧段建议按此计
+wwtp_sludge_yield,tech_wwtp,好氧污泥产率,0.35,kg DS/kg COD removed,Global,2025,0.25,0.5,经验值,,2026-12-12,C,
+wwtp_sludge_disposal_cost,tech_wwtp,污泥(80%含水)处置费,300,CNY/t wet,China,2025,200,500,经验值,,2026-12-12,C,
+wwtp_capex_aerobic,tech_wwtp,园区工业污水处理厂(生化+深度)单位造价,4000,CNY/(m3/d),China,2025,2500,6000,经验值,,2026-12-12,C,
+wwtp_opex,tech_wwtp,园区污水处理运行成本(不含折旧),2.5,CNY/m3,China,2025,1.5,4.0,经验值,,2026-12-12,C,高浓食品废水取高值
+wwtp_ch4_mcf_aerobic,tech_wwtp,好氧处理甲烷修正因子MCF(运行良好),0.0,fraction,Global,2006,0,0.1,IPCC 2006 Vol5 Ch6 表6.8,https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_6_Ch6_Wastewater.pdf,2026-12-12,B,运行不良取0.3
+pump_kwh_m3_100m_ideal,tech_pipe,每100m扬程理论泵送能耗(η=1),0.2725,kWh/(m3·100m),Global,,,,物理:E=ρgH/3.6e6,,2026-12-12,A,
+pump_eff,tech_pipe,水泵-电机综合效率,0.7,fraction,China,2025,0.6,0.8,GB 19762清水离心泵能效同量级;经验值,,2026-12-12,C,
+pump_kwh_m3_100m,tech_pipe,每100m扬程实际泵送能耗,0.39,kWh/(m3·100m),Global,,0.34,0.45,=0.2725/η(η=0.7),,2026-12-12,C,0.2725÷水泵效率0.7；效率是假设值，由A降为C。园区内管网扬程通常20-40m(含摩阻)
+pipe_water_capex_dn150,tech_pipe,"园区给水/再生水管道造价(DN150,含开挖回填)",500,CNY/m,China,2025,300,800,经验值,,2026-12-12,C,"架空/管廊敷设可取低值;DN100约350,DN300约1000"
+pipe_water_capex_per_mm,tech_pipe,给水管道造价线性系数,3.3,CNY/(m·mm DN),China,2025,2.0,5.0,由上行推算(500/150),,2026-12-12,C,线性化供MILP使用
+pipe_steam_capex_dn100,tech_pipe,"蒸汽管道造价(DN100,架空,含保温支架)",900,CNY/m,China,2025,600,1300,经验值,,2026-12-12,C,直埋约高30-50%
+pipe_steam_capex_dn200,tech_pipe,"蒸汽管道造价(DN200,架空,含保温支架)",1800,CNY/m,China,2025,1200,2500,经验值,,2026-12-12,C,
+pipe_steam_capex_dn300,tech_pipe,"蒸汽管道造价(DN300,架空,含保温支架)",2800,CNY/m,China,2025,2000,3800,经验值,,2026-12-12,C,
+pipe_steam_heatloss_dn200,tech_pipe,"蒸汽管道散热损失(DN200,约200℃,良好保温)",150,W/m,China,2025,80,250,按GB 50264允许散热密度量级估算,,2026-12-12,C,约等于每公里0.15 MW;小流量时相对损失大
+pipe_steam_loss_frac_km,tech_pipe,蒸汽管网每公里热损失率,0.03,fraction/km,China,2025,0.01,0.08,经验值(工业园区集中供汽),,2026-12-12,C,负荷率低时显著增大
+pipe_hotwater_heatloss,tech_pipe,"热水管道(80℃,DN150)散热损失",40,W/m,China,2025,20,60,经验值,,2026-12-12,C,
+pipe_lifetime,tech_pipe,管道寿命,30,yr,China,2025,25,40,经验值,,2026-12-12,C,
+pipe_om,tech_pipe,管网年运维占比,0.01,fraction of capex/yr,China,2025,0.005,0.02,经验值,,2026-12-12,C,
+tes_hotwater_capex,tech_hx,承压/常压热水蓄热罐单位造价,80,CNY/kWh_th,China,2025,40,150,经验值,,2026-12-12,C,按ΔT=40K;大罐取低值
+tes_hotwater_loss,tech_hx,热水蓄热日损失率,0.01,fraction/day,Global,2025,0.005,0.03,经验值,,2026-12-12,C,
+tes_ice_capex,tech_hx,冰蓄冷单位造价,200,CNY/kWh_cold,China,2025,120,300,经验值,,2026-12-12,C,
+tes_lifetime,tech_hx,蓄热/蓄冷设施寿命,20,yr,Global,2025,15,25,经验值,,2026-12-12,C,
+brewery_water_per_kl_leading,bench_brewery,啤酒取水定额领跑值,2.4,m3/kL,China,2023,,,GB/T 18916.6-2023 取水定额 第6部分:啤酒(引自北京市行业用水定额汇编2024征求意见稿),https://swj.beijing.gov.cn/gzhd/myzj/202401/P020240112559307134398.pdf,2026-12-12,A,
+brewery_water_per_kl,bench_brewery,啤酒取水定额先进值(新建及改扩建),3.5,m3/kL,China,2023,2.4,5.0,GB/T 18916.6-2023(引自北京定额汇编);DB11/T 1764.13先进3.5,https://swj.beijing.gov.cn/gzhd/myzj/202401/P020240112559307134398.pdf,2026-12-12,A,建模默认
+brewery_water_per_kl_general,bench_brewery,啤酒取水定额通用值,5.0,m3/kL,China,2023,,,GB/T 18916.6-2023;上海2022地方定额通用4.3/先进2.7,https://swj.beijing.gov.cn/gzhd/myzj/202401/P020240112559307134398.pdf,2026-12-12,A,
+brewery_ww_per_kl,bench_brewery,啤酒单位产品基准排水量,4.0,m3/kL,China,2025,,,GB 19821-2025 酒类制造业水污染物排放标准 表2,https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/202512/W020251205578218335598.pdf,2026-12-12,A,工坊啤酒7.0;麦芽7.0 m3/t;实际排水约为取水的0.7-0.8
+brewery_ww_ratio,bench_brewery,啤酒废水量/取水量,0.75,fraction,China,2025,0.65,0.85,经验值,,2026-12-12,C,
+brewery_ww_cod,bench_brewery,啤酒废水COD浓度(综合进水),3000,mg/L,Global,2019,1500,5500,E3S 2019全尺度啤酒厂进水平均总COD 5226 mg/L;国内综合废水常见2000-4000,https://doaj.org/article/3e6aab42d68d4e409cfb2689656c162e,2026-12-12,B,
+brewery_cod_discharge_direct,bench_brewery,啤酒COD直接排放限值,80,mg/L,China,2025,,,GB 19821-2025 表1,https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/202512/W020251205578218335598.pdf,2026-12-12,A,"新建2026-01-01,现有2028-01-01执行"
+brewery_cod_discharge_indirect,bench_brewery,啤酒COD间接排放限值(排入园区污水厂),500,mg/L,China,2025,,,GB 19821-2025 表1,https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/202512/W020251205578218335598.pdf,2026-12-12,A,"BOD5 20/350, NH3-N 15/45, TN 20/70, TP 2.0/8.0 (直接/间接)"
+brewery_elec_per_kl,bench_brewery,啤酒单位产品电耗,85,kWh/kL,Global,2025,75,115,IFC啤酒EHS指南（2007）资源消耗基准表：电 7.5–11.5 kWh/hl,https://www.ifc.org/content/dam/ifc/doc/2000/2007-breweries-ehs-guidelines-en.pdf,2026-12-13,B,大型德国啤酒厂数据；未获得中国指标原文
+brewery_heat_per_kl,bench_brewery,啤酒单位产品热耗(蒸汽),0.85,GJ/kL,Global,2007,0.85,1.2,IFC啤酒EHS指南（2007）资源消耗基准表：热 85–120 MJ/hl,https://www.ifc.org/content/dam/ifc/doc/2000/2007-breweries-ehs-guidelines-en.pdf,2026-12-13,B,取下限，代表较新的工厂
+brewery_energy_total_ifc,bench_brewery,啤酒总比能耗(IFC),150,MJ/hl,Global,2007,100,200,IFC EHS Guidelines for Breweries 2007,https://www.ifc.org/content/dam/ifc/doc/2000/2007-breweries-ehs-guidelines-en.pdf,2026-12-12,B,
+brewery_water_ifc,bench_brewery,啤酒用水(IFC/世界银行),6,m3/m3 beer,Global,2007,4,8,MIGA/World Bank breweries guidelines,https://www.miga.org/sites/default/files/archive/Documents/Breweries.pdf,2026-12-12,B,
+brewery_wh_wort_vapour_t,bench_brewery,余热源:麦汁煮沸二次蒸汽温度,100,°C,Global,2025,98,102,工艺常识,https://eta-publications.lbl.gov/sites/default/files/breweries_guidebook_cn.pdf,2026-12-12,B,可做MVR/冷凝回收
+brewery_wh_wort_cooling_t,bench_brewery,余热源:麦汁冷却回收热水温度,80,°C,Global,2025,75,85,工艺常识,,2026-12-12,C,
+brewery_wh_refrig_cond_t,bench_brewery,余热源:制冷(氨)冷凝器温度,35,°C,Global,2025,30,40,工艺常识,,2026-12-12,C,"发酵冷却负荷大,热泵热源"
+brewery_wh_pasteur_t,bench_brewery,余热源:隧道式巴氏杀菌机回水温度,55,°C,Global,2025,45,65,工艺常识,,2026-12-12,C,
+brewery_lbnl_boil_vrc_saving,bench_brewery,煮沸锅蒸汽再压缩节省一次能源,4.25,kWh/hl,Global,2001,4,4.5,LBNL啤酒业能效指南(中文版),https://eta-publications.lbl.gov/sites/default/files/breweries_guidebook_cn.pdf,2026-12-12,B,
+dairy_water_per_t_pasteur,bench_dairy,巴氏杀菌乳取水定额先进值(新建),4.5,m3/t,China,2021,3.5,7.5,GB/T 18916.57-2021 取水定额 第57部分:乳制品(领跑3.5/新建4.5/通用7.5),https://swj.beijing.gov.cn/gzhd/myzj/202401/P020240112559307134398.pdf,2026-12-12,A,建模默认
+dairy_water_per_t_uht,bench_dairy,灭菌乳取水定额先进值(新建),3.0,m3/t,China,2021,2.4,5.5,GB/T 18916.57-2021(领跑2.4/新建3.0/通用5.5),https://swj.beijing.gov.cn/gzhd/myzj/202401/P020240112559307134398.pdf,2026-12-12,A,
+dairy_water_per_t_yog,bench_dairy,发酵乳取水定额先进值(新建),5.5,m3/t,China,2021,4.5,10,GB/T 18916.57-2021,https://swj.beijing.gov.cn/gzhd/myzj/202401/P020240112559307134398.pdf,2026-12-12,A,
+dairy_ww_per_t,bench_dairy,巴氏/灭菌乳单位产品基准排水量,5.0,m3/t,China,2025,,,GB 46817-2025 食品加工制造业水污染物排放标准 表2,https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/202512/W020251205580222885725.pdf,2026-12-12,A,发酵乳/调制乳9.0;乳粉35
+dairy_ww_cod,bench_dairy,乳品废水COD浓度,2500,mg/L,Global,2025,1000,5000,经验值,,2026-12-12,C,"CIP排放占比大,含乳脂"
+dairy_cod_discharge_direct,bench_dairy,乳制品COD直接排放限值,100,mg/L,China,2025,,,GB 46817-2025 表1,https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/202512/W020251205580222885725.pdf,2026-12-12,A,间接500;BOD5 30/350;NH3-N 15/45;TN 25/70;TP 1.0/8.0;动植物油10/100
+dairy_cod_discharge_indirect,bench_dairy,乳制品COD间接排放限值,500,mg/L,China,2025,,,GB 46817-2025 表1,https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/202512/W020251205580222885725.pdf,2026-12-12,A,
+dairy_water_ifc,bench_dairy,市售鲜奶用水(IFC行业基准),1.25,L/L milk processed,Global,2007,1.0,1.5,IFC乳制品加工EHS指南 表3,https://www.ifc.org/content/dam/ifc/doc/2000/2007-dairy-processing-ehs-guidelines-cn.pdf,2026-12-12,B,北欧数据;国内取水定额更高
+dairy_elec_per_t,bench_dairy,液体乳单位电耗,100,kWh/t,Global,2007,60,200,"IFC乳制品EHS指南:市售鲜奶能耗0.1-0.2 kWh/L(含电与热,按电量计)",https://www.ifc.org/content/dam/ifc/doc/2000/2007-dairy-processing-ehs-guidelines-cn.pdf,2026-12-12,C,IFC数据口径为总能;电耗默认按经验约60-100
+dairy_heat_per_t,bench_dairy,液体乳单位热耗(蒸汽),0.6,GJ/t,Global,2025,0.3,1.0,经验值(约0.2-0.3 t蒸汽/t),,2026-12-12,C,UHT取高值
+dairy_wh_refrig_cond_t,bench_dairy,余热源:制冷冷凝器温度,35,°C,Global,2025,30,45,工艺常识,,2026-12-12,C,"冰水负荷大,热泵热源"
+dairy_wh_pasteur_t,bench_dairy,余热源:杀菌/UHT冷却段及CIP回水温度,65,°C,Global,2025,50,80,工艺常识,,2026-12-12,C,
+dairy_wh_compressor_t,bench_dairy,余热源:空压机冷却,70,°C,Global,2025,60,85,工艺常识,,2026-12-12,C,
+bev_water_per_t,bench_beverage,碳酸饮料(一次性包装)用水定额先进值,1.7,m3/t,Beijing,2022,1.7,2.9,DB11/T 1764.12-2022 用水定额 第12部分:饮料(先进1.7/通用2.9),https://swj.beijing.gov.cn/gzhd/myzj/202401/P020240112559307134398.pdf,2026-12-12,A,包装饮用水1.6/2.5;果蔬汁/风味饮料2.9/4.0
+bev_water_per_t_juice,bench_beverage,果蔬汁/风味饮料用水定额先进值,2.9,m3/t,Beijing,2022,2.9,4.0,DB11/T 1764.12-2022,https://swj.beijing.gov.cn/gzhd/myzj/202401/P020240112559307134398.pdf,2026-12-12,A,
+bev_ww_per_t,bench_beverage,饮料单位产品排水量,0.8,m3/t,China,2025,0.5,1.5,估算=取水−产品含水(约0.9-1.0 t/t),,2026-12-12,C,"饮料制造(C152)不在GB 46817-2025覆盖范围,执行GB 8978"
+bev_ww_cod,bench_beverage,饮料废水COD浓度,1900,mg/L,China,2020,1000,3000,"杭州某饮料企业4260 t/d废水站(进水COD需控<1900,BOD/COD≈0.6)",https://eep1987.com/download/pdf/36/2921,2026-12-12,B,
+bev_elec_per_t,bench_beverage,饮料单位电耗,40,kWh/t,China,2025,25,70,经验值(制冷、吹瓶空压为主),,2026-12-12,C,
+bev_heat_per_t,bench_beverage,饮料单位热耗,0.15,GJ/t,China,2025,0.05,0.35,经验值(CIP、热灌装、暖瓶),,2026-12-12,C,热灌装果汁取高值
+bev_wh_aircomp_t,bench_beverage,余热源:高压空压机(吹瓶)冷却,75,°C,Global,2025,60,85,工艺常识,,2026-12-12,C,
+bev_wh_refrig_cond_t,bench_beverage,余热源:制冷冷凝器温度,35,°C,Global,2025,30,40,工艺常识,,2026-12-12,C,
+meat_water_per_head,bench_meat,生猪屠宰用水定额先进值,0.4,m3/head,Beijing,2022,0.4,0.5,DB11/T 1764.21-2022 用水定额 第21部分:屠宰及肉制品加工(先进0.4/通用0.5),https://swj.beijing.gov.cn/gzhd/myzj/202401/P020240112559307134398.pdf,2026-12-12,A,
+meat_ww_per_head,bench_meat,生猪屠宰单位产品基准排水量,0.6,m3/head,China,2025,,,GB 13457-2025 屠宰及肉类加工工业水污染物排放标准 表2,https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/202512/W020251205581800287905.pdf,2026-12-12,A,"牛2.5,羊0.3 m3/头;禽3 m3/百只"
+meat_water_per_t_ifc,bench_meat,猪屠宰用水(IFC),4,m3/t carcass,Global,2007,1.6,8.3,IFC肉类加工EHS指南 表3,https://www.ifc.org/content/dam/ifc/doc/2000/2007-meat-processing-ehs-guidelines-cn.pdf,2026-12-12,B,胴体约0.09 t/头
+meat_ww_cod,bench_meat,屠宰废水COD浓度,2000,mg/L,China,2025,1200,3500,"经验值(高氮高磷,含血/油脂)",,2026-12-12,C,
+meat_cod_discharge_direct,bench_meat,畜类屠宰COD直接排放限值,80,mg/L,China,2025,,,GB 13457-2025 表1(禽类70),https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/202512/W020251205581800287905.pdf,2026-12-12,A,
+meat_cod_discharge_indirect,bench_meat,屠宰COD间接排放限值,500,mg/L,China,2025,,3000,GB 13457-2025 表1(协商间接排放最高3000),https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/202512/W020251205581800287905.pdf,2026-12-12,A,BOD5 25/350; NH3-N 15/45; TN 25/70; TP 2/8; 动植物油15/100
+meat_energy_per_t_ifc,bench_meat,猪屠宰能耗(燃料+电),400,kWh/t carcass,Global,2007,110,760,IFC肉类加工EHS指南 表3,https://www.ifc.org/content/dam/ifc/doc/2000/2007-meat-processing-ehs-guidelines-cn.pdf,2026-12-12,B,
+meat_elec_per_head,bench_meat,生猪屠宰单位电耗(含冷却排酸),8,kWh/head,China,2025,5,15,经验值,,2026-12-12,C,深加工/冷库另计
+meat_heat_per_head,bench_meat,生猪屠宰单位热耗(烫毛/清洗热水),0.1,GJ/head,China,2025,0.05,0.2,经验值,,2026-12-12,C,
+meat_wh_refrig_cond_t,bench_meat,余热源:冷库/排酸间制冷冷凝器,35,°C,Global,2025,30,40,工艺常识,,2026-12-12,C,可供60℃清洗热水(热泵)
+meat_scald_t,bench_meat,用热:烫毛水温,61,°C,Global,2025,58,64,工艺常识,,2026-12-12,C,
+meat_other_water_per_t,bench_meat,肉制品加工用水定额先进值,15,m3/t,Beijing,2022,15,20,DB11/T 1764.21-2022,https://swj.beijing.gov.cn/gzhd/myzj/202401/P020240112559307134398.pdf,2026-12-12,A,
+wq_cooling_makeup_cod,water_quality,敞开式循环冷却水补充水COD限值,60,mg/L,China,2024,,,GB/T 19923(2005版数值;2024版2024-10-01实施),https://www.chinesestandard.net/PDF/English_MS.aspx/GBT19923-2024,2026-12-12,B,2024修订版限值未核对原文
+wq_cooling_makeup_tds,water_quality,敞开式循环冷却水补充水TDS限值,1000,mg/L,China,2024,,,GB/T 19923(2005版数值),https://www.chinesestandard.net/PDF/English_MS.aspx/GBT19923-2024,2026-12-12,B,"Cl-≤250, NH3-N≤10(铜换热器≤1), BOD5≤10"
+wq_boiler_makeup_cod,water_quality,锅炉补给水(再生水水源)COD限值,60,mg/L,China,2024,,,GB/T 19923(2005版),https://www.chinesestandard.net/PDF/English_MS.aspx/GBT19923-2024,2026-12-12,B,"进锅炉前须软化/除盐,满足GB/T 1576"
+wq_boiler_makeup_tds,water_quality,锅炉补给水(再生水水源)TDS限值,1000,mg/L,China,2024,,,GB/T 19923(2005版),https://www.chinesestandard.net/PDF/English_MS.aspx/GBT19923-2024,2026-12-12,B,
+wq_process_cod,water_quality,工艺与产品用水(非食品接触)COD限值,60,mg/L,China,2024,,,GB/T 19923(2005版),https://www.chinesestandard.net/PDF/English_MS.aspx/GBT19923-2024,2026-12-12,B,
+wq_process_tds,water_quality,工艺与产品用水(非食品接触)TDS限值,1000,mg/L,China,2024,,,GB/T 19923(2005版),https://www.chinesestandard.net/PDF/English_MS.aspx/GBT19923-2024,2026-12-12,B,
+wq_food_contact_codmn,water_quality,食品接触用水(产品/CIP终冲洗)耗氧量CODMn限值,3,mg/L,China,2022,,,GB 5749-2022 限值（北京市水务局水质公示表“标准限值”列转引）,https://swj.beijing.gov.cn/bmxx/gsszxx/bjszlsjtyxzrgsshyyssz/202601/P020260116415688002588.pdf,2026-12-13,B,食品生产用水须达饮用水标准;再生水不得用于食品接触
+wq_food_contact_tds,water_quality,食品接触用水TDS限值,1000,mg/L,China,2022,,,GB 5749-2022 限值（北京市水务局水质公示表“标准限值”列转引）,https://swj.beijing.gov.cn/bmxx/gsszxx/bjszlsjtyxzrgsshyyssz/202601/P020260116415688002588.pdf,2026-12-13,B,
+wq_cip_prerinse_cod,water_quality,CIP预冲洗可接受回用水COD(终冲洗水回用),100,mg/L,China,2025,50,200,企业实践经验(CIP终冲洗水回收用于下次预冲洗),,2026-12-12,C,"仅限同一工厂内CIP回收,需卫生评估"
+wq_greening_bod,water_quality,城市绿化用水BOD5限值,10,mg/L,China,2020,,,GB/T 18920-2020 城市污水再生利用 城市杂用水水质,https://www.codeofchina.com/standard/GBT18920-2020.html,2026-12-13,C,未核对原文表格
+wq_greening_tds,water_quality,城市杂用水TDS限值,1000,mg/L,China,2020,,2000,GB/T 18920-2020,https://www.codeofchina.com/standard/GBT18920-2020.html,2026-12-13,C,沿海/高盐地区放宽至2000
+wq_greening_nh3n,water_quality,绿化用水氨氮限值,8,mg/L,China,2020,,,GB/T 18920-2020,https://www.codeofchina.com/standard/GBT18920-2020.html,2026-12-12,C,冲厕等5 mg/L;待核对
+wq_greening_cod_equiv,water_quality,绿化/杂用水模型用COD上限(由BOD5≤10折算),50,mg/L,China,2020,30,60,折算(BOD/COD≈0.2-0.3),,2026-12-12,C,"GB/T 18920无COD指标,模型源-汇匹配用"
+wq_ro_permeate_cod,water_quality,RO产水COD,10,mg/L,China,2025,2,20,经验值,,2026-12-12,C,
+fin_discount_rate,finance,项目折现率(实际),0.06,fraction,China,2025,0.05,0.08,国内工商业能源项目常用资本成本,,2026-12-12,C,
+fin_om_pv,finance,光伏运维占capex比,0.015,fraction/yr,China,2025,0.01,0.02,经验值,,2026-12-12,C,
+fin_om_bess,finance,储能运维占capex比,0.02,fraction/yr,China,2025,0.01,0.03,经验值,,2026-12-12,C,
+fin_om_heatpump,finance,热泵运维占capex比,0.02,fraction/yr,Global,2025,0.015,0.03,经验值,,2026-12-12,C,
+fin_om_boiler,finance,锅炉运维占capex比,0.03,fraction/yr,China,2025,0.02,0.04,经验值,,2026-12-12,C,
+fin_om_chp,finance,沼气CHP运维占capex比,0.05,fraction/yr,China,2025,0.03,0.08,经验值,,2026-12-12,C,或按0.05 CNY/kWh_e
+fin_om_reuse,finance,回用设施固定运维占capex比,0.03,fraction/yr,China,2025,0.02,0.05,经验值,,2026-12-12,C,药剂/膜更换/电费另计
+fin_om_anaerobic,finance,厌氧设施运维占capex比,0.03,fraction/yr,China,2025,0.02,0.04,经验值,,2026-12-12,C,
+fin_om_pipe,finance,管网运维占capex比,0.01,fraction/yr,China,2025,0.005,0.02,经验值,,2026-12-12,C,
+fin_life_pv,finance,光伏寿命,25,yr,China,2025,25,30,经验值,,2026-12-12,C,
+fin_life_bess,finance,储能寿命,12,yr,China,2025,10,15,经验值,,2026-12-12,C,
+fin_life_heatpump,finance,热泵寿命,20,yr,Global,2025,15,25,经验值,,2026-12-12,C,
+fin_life_boiler,finance,锅炉寿命,20,yr,China,2025,15,25,经验值,,2026-12-12,C,
+fin_life_chp,finance,沼气CHP寿命,15,yr,China,2025,10,20,经验值,,2026-12-12,C,
+fin_life_reuse,finance,回用设施寿命,20,yr,China,2025,15,25,经验值,,2026-12-12,C,
+fin_life_anaerobic,finance,厌氧设施寿命,25,yr,China,2025,20,30,经验值,,2026-12-12,C,
+fin_life_pipe,finance,管网寿命,30,yr,China,2025,25,40,经验值,,2026-12-12,C,
+fin_life_hx,finance,换热器寿命,20,yr,Global,2025,15,25,经验值,,2026-12-12,C,
+wh_elec_ambient,bench_logistics,常温仓库单位面积用电（平均）,50.6,kWh/m2·yr,美国,2018,17.2,85,EIA CBECS 2018 表 C22（美国商业建筑用电强度）,https://www.eia.gov/consumption/commercial/data/2018/ce/pdf/c22.pdf,2026-12-14,B,原值 4.7 kWh/平方英尺；25%–75% 分位 1.6–7.9。中国没有查到统计值
+wh_elec_distribution,bench_logistics,配送、分拨中心单位面积用电（平均）,63.5,kWh/m2·yr,美国,2018,31.2,84,EIA CBECS 2018 表 C22（美国商业建筑用电强度）,https://www.eia.gov/consumption/commercial/data/2018/ce/pdf/c22.pdf,2026-12-14,B,原值 5.9 kWh/平方英尺；自动化程度高时会更高
+wh_elec_cold,bench_logistics,冷藏仓库单位面积用电（平均）,318.6,kWh/m2·yr,美国,2018,332.6,403.6,EIA CBECS 2018 表 C22（美国商业建筑用电强度）,https://www.eia.gov/consumption/commercial/data/2018/ce/pdf/c22.pdf,2026-12-14,B,原值 29.6 kWh/平方英尺；样本少，中位数 30.9
+pv_yield_sichuan,tech_pv,成都屋顶光伏首年等效发电小时,850,kWh/kWp·yr,成都,2026,750,950,估计值：资料称四川东部一般低于 900 小时，没有成都实测值,,2026-12-14,C,需要用当地电站数据替换

@@ -1,0 +1,278 @@
+﻿param_id,status,locator,note,reviewed
+ipcc_bo_cod,原文已核对,S008 第34页,,2026-12-13
+ipcc_bo_bod,原文已核对,S008 第26页,,2026-12-13
+mcf_aerobic_wellmanaged,原文已核对,S009,管理良好的好氧处理 MCF 为 0,2026-12-13
+vat_refund_reclaimed_water,原文已核对,S027 第4页,退税 70%,2026-12-13
+vat_refund_biogas_heat,原文已核对,S027 第4页,退税 90%,2026-12-13
+vat_refund_waste_heat,原文已核对,S027 第5页，2.22 项,退税 100%,2026-12-13
+vat_sewage_service,原文已核对,S099 第十条（三）,税率 6%；退税 70% 见 S027 5.2 项,2026-12-13
+vat_emc_rate,原文已核对,S099 第十条（三）,免税到期见 S028 第六条,2026-12-13
+vat_electricity,原文已核对,S099 第十条（一）,13%,2026-12-13
+vat_equipment,原文已核对,S099 第十条（一）,13%,2026-12-13
+vat_natural_gas,原文已核对,S099 第十条（二）,9%,2026-12-13
+vat_water,原文已核对,S099 第十条（二）,9%,2026-12-13
+vat_construction,原文已核对,S099 第十条（二）,9%,2026-12-13
+vat_steam_heat,原文已核对,S099 第十条（二）,法条写的是暖气、热水，没有写工业蒸汽,2026-12-13
+vat_surcharge,原文已核对,S102,7%+3%+2%,2026-12-13
+pv_capex,原文已核对,S068 第13页，表9,,2026-12-13
+pv_capex_distributed_avg,原文已核对,S068 第37页，表14,不含增值税,2026-12-13
+brewery_ww_per_kl,原文已核对,S083 第7页，表2,,2026-12-13
+brewery_water_per_kl,原文已核对,S082 第11页,,2026-12-13
+brewery_water_per_kl_leading,原文已核对,S082 第11页,,2026-12-13
+brewery_water_per_kl_general,原文已核对,S082 第11页,,2026-12-13
+bev_water_per_t,原文已核对,S082 第11页,,2026-12-13
+bev_water_per_t_juice,原文已核对,S082 第11页,,2026-12-13
+meat_water_per_head,原文已核对,S082 第8页,,2026-12-13
+meat_other_water_per_t,原文已核对,S082 第8页,,2026-12-13
+brewery_elec_per_kl,原文已核对,S084 第2、10页,原文为区间，取区间内的值,2026-12-13
+brewery_heat_per_kl,原文已核对,S084 第2、10页,原文为区间，取区间内的值,2026-12-13
+brewery_energy_total_ifc,原文已核对,S084 第2、10页,原文为区间，取区间内的值,2026-12-13
+brewery_water_ifc,原文已核对,S085 第1页,原文区间 4–8，取中值,2026-12-13
+brewery_lbnl_boil_vrc_saving,原文已核对,S086 第25页,原文 4–4.5，取中值,2026-12-13
+dairy_water_ifc,原文已核对,S088 第9页,原文只有区间，取中值,2026-12-13
+meat_water_per_t_ifc,原文已核对,S091 第11页,原文区间 1.6–8.3,2026-12-13
+meat_energy_per_t_ifc,原文已核对,S091 第11页,原文区间 110–760,2026-12-13
+steam_price_park_shandong,原文已核对,S063,,2026-12-13
+hp_cold_cop,原文已核对,S073,原文为“大于 2.58”,2026-12-13
+cit_holiday_energy_saving,原文已核对,S024 第88条,三免三减半,2026-12-13
+equipment_tax_credit_energy_saving,原文已核对,S024 第100条,,2026-12-13
+zc_coal_per_kwh,原文已核对,S103 统计表,网页把 305.4 拆成“30 5.4”,2026-12-13
+green_power_premium_jiangsu,原文已核对,S105 网页正文,转载稿，交易中心原公告未取得,2026-12-13
+hp_capex_steam,取值有出入,S072 第4页,原文折合 1.2–1.4 万元/kW；4000 是对国产机组的估计,2026-12-13
+ng_price_ind_jiangsu,取值有出入,S059 网页正文,原文为 4.04 元（2026 年二季度）；3.8 是取南京 3.27 与姜堰 4.04 之间的值,2026-12-13
+price_cea_2023_close,由原文换算,S012,97.49÷1.2275,2026-12-13
+price_cea_2026_ytd_avg,由原文换算,S016,成交额÷成交量,2026-12-13
+chp_biogas_el_eff,原文无此数,S075 第8页,原文折算约 42%；0.38 取自厂商常见范围,2026-12-13
+ef_ng_co2_per_gj,由原文换算,S006 第19页,单位热值含碳量×氧化率×44/12（×热值）,2026-12-13
+ef_ng_co2,由原文换算,S006 第19页,单位热值含碳量×氧化率×44/12（×热值）,2026-12-13
+ef_diesel_co2_per_gj,由原文换算,S006 第19页,单位热值含碳量×氧化率×44/12（×热值）,2026-12-13
+ef_diesel_co2,由原文换算,S006 第19页,单位热值含碳量×氧化率×44/12（×热值）,2026-12-13
+ef_lpg_co2_per_gj,由原文换算,S006 第19页,单位热值含碳量×氧化率×44/12（×热值）,2026-12-13
+ef_lpg_co2,由原文换算,S006 第19页,单位热值含碳量×氧化率×44/12（×热值）,2026-12-13
+elec_tou_shandong_flat,原文已核对,S038,原文小数位更多，取四位,2026-12-13
+elec_tou_shandong_sharp,原文已核对,S038,原文小数位更多，取四位,2026-12-13
+elec_tou_shandong_valley,原文已核对,S038,原文小数位更多，取四位,2026-12-13
+elec_tou_shandong_deep_valley,原文已核对,S038,原文小数位更多，取四位,2026-12-13
+elec_tou_zhejiang_flat,原文已核对,S039,原文小数位更多，取四位,2026-12-13
+elec_tou_zhejiang_peak,原文已核对,S039,原文小数位更多，取四位,2026-12-13
+elec_tou_zhejiang_sharp,原文已核对,S039,原文小数位更多，取四位,2026-12-13
+elec_tou_zhejiang_valley,原文已核对,S039,原文小数位更多，取四位,2026-12-13
+elec_tou_guangdong_flat,原文已核对,S040 第1页,原文小数位更多，取四位,2026-12-13
+elec_tou_guangdong_peak,原文已核对,S040 第1页,原文小数位更多，取四位,2026-12-13
+elec_tou_guangdong_sharp,原文已核对,S040 第1页,原文小数位更多，取四位,2026-12-13
+elec_tou_guangdong_valley,原文已核对,S040 第1页,原文小数位更多，取四位,2026-12-13
+water_tap_ind_nanjing,原文已核对,Word 正文,,2026-12-13
+sewage_fee_ind_nanjing,原文已核对,Word 正文,,2026-12-13
+water_resource_tax_jiangsu_surface,原文已核对,Word 正文,,2026-12-13
+bess_cycle_life,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+hx_flue_condenser_gain,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+reuse_mvr_kwh_t,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+wwtp_kwh_m3_municipal,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+dairy_elec_per_t,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+ef_n2o_effluent_eutrophic,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+water_tap_ind_foshan,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+sewage_fee_ind_foshan,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+gec_price_2026,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+coal_benchmark_price_shandong,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+coal_benchmark_price_zhejiang,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+coal_benchmark_price_guangdong,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+wq_greening_bod,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+wq_greening_tds,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+wq_greening_nh3n,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+wq_greening_cod_equiv,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+ef_grid_cn_national_2023,原文已核对,,,2026-12-13
+ef_grid_cn_national_excl_green_2023,原文已核对,,,2026-12-13
+ef_grid_cn_fossil_2023,原文已核对,,,2026-12-13
+ef_grid_cn_national_2022,原文已核对,,,2026-12-13
+ef_grid_cn_national_excl_green_2022,原文已核对,,,2026-12-13
+ef_grid_cn_fossil_2022,原文已核对,,,2026-12-13
+ef_grid_region_huabei_2023,原文已核对,,,2026-12-13
+ef_grid_region_dongbei_2023,原文已核对,,,2026-12-13
+ef_grid_region_huadong_2023,原文已核对,,,2026-12-13
+ef_grid_region_huazhong_2023,原文已核对,,,2026-12-13
+ef_grid_region_xibei_2023,原文已核对,,,2026-12-13
+ef_grid_region_nanfang_2023,原文已核对,,,2026-12-13
+ef_grid_region_xinan_2023,原文已核对,,,2026-12-13
+ef_grid_region_huabei_2022,原文已核对,,,2026-12-13
+ef_grid_region_dongbei_2022,原文已核对,,,2026-12-13
+ef_grid_region_huadong_2022,原文已核对,,,2026-12-13
+ef_grid_region_huazhong_2022,原文已核对,,,2026-12-13
+ef_grid_region_xibei_2022,原文已核对,,,2026-12-13
+ef_grid_region_nanfang_2022,原文已核对,,,2026-12-13
+ef_grid_region_xinan_2022,原文已核对,,,2026-12-13
+ef_grid_jiangsu_2023,原文已核对,,,2026-12-13
+ef_grid_shandong_2023,原文已核对,,,2026-12-13
+ef_grid_guangdong_2023,原文已核对,,,2026-12-13
+ef_grid_zhejiang_2023,原文已核对,,,2026-12-13
+ef_grid_henan_2023,原文已核对,,,2026-12-13
+ef_grid_sichuan_2023,原文已核对,,,2026-12-13
+ef_grid_shanghai_2023,原文已核对,,,2026-12-13
+ef_grid_anhui_2023,原文已核对,,,2026-12-13
+ef_grid_hebei_2023,原文已核对,,,2026-12-13
+ef_grid_hubei_2023,原文已核对,,,2026-12-13
+ef_grid_fujian_2023,原文已核对,,,2026-12-13
+ef_grid_beijing_2023,原文已核对,,,2026-12-13
+ef_grid_jiangsu_2022,原文已核对,,,2026-12-13
+ef_grid_shandong_2022,原文已核对,,,2026-12-13
+ef_grid_guangdong_2022,原文已核对,,,2026-12-13
+ef_grid_zhejiang_2022,原文已核对,,,2026-12-13
+ef_grid_henan_2022,原文已核对,,,2026-12-13
+ef_grid_sichuan_2022,原文已核对,,,2026-12-13
+ef_grid_cets_2022,原文已核对,,,2026-12-13
+ef_grid_shanghai_local_default,原文已核对,,,2026-12-13
+ef_elec_footprint_cn_2024,原文已核对,,,2026-12-13
+ef_elec_footprint_cn_2023,原文已核对,,,2026-12-13
+ef_grid_default,原文已核对,,,2026-12-13
+ncv_ng,原文已核对,,,2026-12-13
+cc_ng,原文已核对,,,2026-12-13
+of_ng,原文已核对,,,2026-12-13
+ncv_diesel,原文已核对,,,2026-12-13
+cc_diesel,原文已核对,,,2026-12-13
+of_diesel,原文已核对,,,2026-12-13
+ncv_lpg,原文已核对,,,2026-12-13
+cc_lpg,原文已核对,,,2026-12-13
+of_lpg,原文已核对,,,2026-12-13
+ncv_lng,原文已核对,,,2026-12-13
+ef_steam_purchased,原文已核对,,,2026-12-13
+ef_steam_purchased_shanghai,原文已核对,,,2026-12-13
+mcf_aerobic_overloaded,原文已核对,,,2026-12-13
+mcf_anaerobic_reactor,原文已核对,,,2026-12-13
+mcf_anaerobic_digester_sludge,原文已核对,,,2026-12-13
+mcf_lagoon_shallow,原文已核对,,,2026-12-13
+mcf_lagoon_deep,原文已核对,,,2026-12-13
+mcf_discharge_river_2006,原文已核对,,,2026-12-13
+ef_n2o_wwtp_2019,原文已核对,,,2026-12-13
+ef_n2o_effluent,原文已核对,,,2026-12-13
+biogas_ch4_fraction,原文已核对,,,2026-12-13
+biogas_leakage_fraction,原文已核对,,,2026-12-13
+gwp_ch4_ar4,原文已核对,,,2026-12-13
+gwp_n2o_ar4,原文已核对,,,2026-12-13
+gwp_ch4_ar5,原文已核对,,,2026-12-13
+gwp_n2o_ar5,原文已核对,,,2026-12-13
+gwp_ch4_ar6,原文已核对,,,2026-12-13
+gwp_ch4_fossil_ar6,原文已核对,,,2026-12-13
+gwp_n2o_ar6,原文已核对,,,2026-12-13
+price_cea_2024_close,原文已核对,,,2026-12-13
+price_cea_2024_avg,原文已核对,,,2026-12-13
+price_cea_2025_close,原文已核对,,,2026-12-13
+price_cea_2025_avg,原文已核对,,,2026-12-13
+price_cea_latest,原文已核对,,,2026-12-13
+price_ccer_2025_avg,原文已核对,,,2026-12-13
+price_ccer_2026_latest,原文已核对,,,2026-12-13
+price_eua_latest,原文已核对,,,2026-12-13
+price_eua_2025_avg,原文已核对,,,2026-12-13
+price_cbam_2026_q1,原文已核对,,,2026-12-13
+price_cbam_2026_q2,原文已核对,,,2026-12-13
+price_cbam_latest,原文已核对,,,2026-12-13
+price_uka_latest,原文已核对,,,2026-12-13
+forecast_cea_lseg_2026,原文已核对,,,2026-12-13
+forecast_cea_lseg_2027,原文已核对,,,2026-12-13
+forecast_cea_lseg_2028,原文已核对,,,2026-12-13
+forecast_cea_lseg_2029,原文已核对,,,2026-12-13
+forecast_cea_lseg_2030,原文已核对,,,2026-12-13
+forecast_cea_lseg_2035,原文已核对,,,2026-12-13
+forecast_cea_ccpsurvey_2030,原文已核对,,,2026-12-13
+cit_rate,原文已核对,,,2026-12-13
+tax_depreciation_years,原文已核对,,,2026-12-13
+one_off_deduction_cap,原文已核对,,,2026-12-13
+loan_rate_enterprise,原文已核对,,,2026-12-13
+loan_interest_subsidy,原文已核对,,,2026-12-13
+grant_ndrc_energy_saving,原文已核对,,,2026-12-13
+grant_equipment_renewal,原文已核对,,,2026-12-13
+pv_mechanism_price_jiangsu,原文已核对,,,2026-12-13
+elec_agency_purchase_jiangsu,原文已核对,,,2026-12-13
+elec_tou_jiangsu_flat,原文已核对,,,2026-12-13
+elec_tou_jiangsu_peak,原文已核对,,,2026-12-13
+elec_tou_jiangsu_valley,原文已核对,,,2026-12-13
+elec_tou_jiangsu_sharp,原文已核对,,,2026-12-13
+elec_peak_float_jiangsu_2part,原文已核对,,,2026-12-13
+elec_valley_float_jiangsu,原文已核对,,,2026-12-13
+elec_demand_charge_jiangsu,原文已核对,,,2026-12-13
+elec_capacity_charge_jiangsu,原文已核对,,,2026-12-13
+elec_tou_jiangsu_single_flat,原文已核对,,,2026-12-13
+elec_td_tariff_jiangsu_1_10kv,原文已核对,,,2026-12-13
+elec_agency_purchase_shandong,原文已核对,,,2026-12-13
+elec_tou_shandong_peak,原文已核对,,,2026-12-13
+elec_demand_charge_shandong,原文已核对,,,2026-12-13
+elec_capacity_charge_shandong,原文已核对,,,2026-12-13
+elec_agency_purchase_zhejiang,原文已核对,,,2026-12-13
+elec_demand_charge_zhejiang,原文已核对,,,2026-12-13
+elec_capacity_charge_zhejiang,原文已核对,,,2026-12-13
+elec_agency_purchase_guangdong,原文已核对,,,2026-12-13
+elec_demand_charge_guangdong,原文已核对,,,2026-12-13
+elec_capacity_charge_guangdong,原文已核对,,,2026-12-13
+coal_benchmark_price_jiangsu,原文已核对,,,2026-12-13
+pv_mechanism_price_zhejiang,原文已核对,,,2026-12-13
+pv_mechanism_price_shandong,原文已核对,,,2026-12-13
+pv_mechanism_price_guangdong,原文已核对,,,2026-12-13
+water_tap_ind_suzhou,原文已核对,,,2026-12-13
+sewage_fee_ind_suzhou,原文已核对,,,2026-12-13
+water_tap_ind_jinan,原文已核对,,,2026-12-13
+sewage_fee_ind_jinan,原文已核对,,,2026-12-13
+water_tap_ind_guangzhou,原文已核对,,,2026-12-13
+water_tap_ind_hangzhou,原文已核对,,,2026-12-13
+sewage_fee_ind_hangzhou,原文已核对,,,2026-12-13
+sewage_fee_ind_ningbo,原文已核对,,,2026-12-13
+water_reclaimed_shandong,原文已核对,,,2026-12-13
+water_resource_tax_embedded_jinan,原文已核对,,,2026-12-13
+ng_price_ind_guangdong,原文已核对,,,2026-12-13
+steam_price_park_jiangsu,原文已核对,,,2026-12-13
+steam_price_gas_jiangsu,原文已核对,,,2026-12-13
+coal_price_q5500,原文已核对,,,2026-12-13
+coal_price_q5500_contract,原文已核对,,,2026-12-13
+wage_mfg_nonprivate_jiangsu,原文已核对,,,2026-12-13
+pv_module_price,原文已核对,,,2026-12-13
+bess_capex,原文已核对,,,2026-12-13
+bess_system_bid_avg,原文已核对,,,2026-12-13
+bess_cell_price,原文已核对,,,2026-12-13
+hp_cop_lift80_steam,原文已核对,,,2026-12-13
+chp_biogas_th_eff,原文已核对,,,2026-12-13
+reuse_ro_opex,原文已核对,,,2026-12-13
+reuse_ro_recovery,原文已核对,,,2026-12-13
+brewery_cod_discharge_direct,原文已核对,,,2026-12-13
+brewery_cod_discharge_indirect,原文已核对,,,2026-12-13
+brewery_wh_wort_vapour_t,原文已核对,,,2026-12-13
+dairy_water_per_t_pasteur,原文已核对,,,2026-12-13
+dairy_water_per_t_uht,原文已核对,,,2026-12-13
+dairy_water_per_t_yog,原文已核对,,,2026-12-13
+dairy_ww_per_t,原文已核对,,,2026-12-13
+dairy_cod_discharge_direct,原文已核对,,,2026-12-13
+dairy_cod_discharge_indirect,原文已核对,,,2026-12-13
+meat_ww_per_head,原文已核对,,,2026-12-13
+meat_cod_discharge_direct,原文已核对,,,2026-12-13
+meat_cod_discharge_indirect,原文已核对,,,2026-12-13
+wq_food_contact_codmn,原文已核对,,,2026-12-13
+wq_food_contact_tds,原文已核对,,,2026-12-13
+zc_ef_grid,原文已核对,,,2026-12-13
+zc_ef_heat,原文已核对,,,2026-12-13
+zc_target_small,原文已核对,,,2026-12-13
+zc_target_large,原文已核对,,,2026-12-13
+zc_direct_green_share,原文已核对,,,2026-12-13
+zc_target_clean,原文已核对,,,2026-12-13
+zc_target_solid,原文已核对,,,2026-12-13
+zc_target_heat,原文已核对,,,2026-12-13
+zc_target_water,原文已核对,,,2026-12-13
+gwp_hfc125_ar6,原文已核对,,,2026-12-13
+gwp_hfc143a_ar6,原文已核对,,,2026-12-13
+gwp_sf6_ar6,原文已核对,,,2026-12-13
+brewery_grain_waste,原文已核对,,,2026-12-13
+meat_byproduct,原文已核对,,,2026-12-13
+direct_min_self_use,原文已核对,S112 二（一）项目规划,,2026-12-13
+direct_min_load_share,原文已核对,S112 二（一）项目规划,,2026-12-13
+direct_max_export,原文已核对,S112 三（六）就近消纳要求,,2026-12-13
+pv_small_limit,原文已核对,S119 第四条,,2026-12-13
+pv_market_price_jiangsu,原文已核对,S105 网页正文,转载稿，原文 320.28 元/兆瓦时,2026-12-13
+loan_rate_default,原文已核对,S030,五年期以上 LPR,2026-12-13
+lpr_1y,原文已核对,S030,新华社转载,2026-12-13
+lpr_5y,原文已核对,S030,新华社转载,2026-12-13
+price_cea_2023_avg,原文无此数,,存档原文里没有找到这个数字,2026-12-13
+cit_holiday_pv_filed,原文已核对,S023,原文讲的是口径有争议；0 表示默认不计入,2026-12-13
+pf_standard,原文已核对,S127 第1页,,2026-12-14
+pf_step_low,原文已核对,S127 表一,,2026-12-14
+pf_max_bonus,原文已核对,S127 表一,,2026-12-14
+demand_floor,原文已核对,S128 一（二）,,2026-12-14
+elec_demand_charge_sichuan,原文已核对,S130 表1,,2026-12-14
+elec_capacity_charge_sichuan,原文已核对,S130 表1,,2026-12-14
+wh_elec_ambient,由原文换算,S131 表C22,原单位 kWh/平方英尺 ×10.764,2026-12-14
+wh_elec_distribution,由原文换算,S131 表C22,原单位 kWh/平方英尺 ×10.764,2026-12-14
+wh_elec_cold,由原文换算,S131 表C22,原单位 kWh/平方英尺 ×10.764,2026-12-14

@@ -1,0 +1,32 @@
+﻿param_id,category,name_zh,value,unit,region,year,low,high,source,url,accessed,quality,note
+zc_ef_grid,zero_carbon,零碳园区核算用外购电排放因子（非绿电）,0.8325,tCO2/MWh,全国,2026,,,零碳园区碳排放核算方法（试行），发改环资〔2025〕910号附件4,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/P020250708509043380772.pdf,2026-12-13,A,全国化石能源电力排放因子；直供非化石电、绿证绿电交易电量为0
+zc_ef_heat,zero_carbon,零碳园区核算用外购化石热力排放因子缺省值,0.11,tCO2/GJ,全国,2026,,,零碳园区碳排放核算方法（试行），发改环资〔2025〕910号附件4,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/P020250708509043380772.pdf,2026-12-13,A,
+zc_target_small,zero_carbon,单位能耗碳排放目标（20万–100万吨标准煤园区）,0.2,tCO2/tce,全国,2026,,,国家级零碳园区建设指标体系（试行），发改环资〔2025〕910号附件3,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/P020250708509043242519.pdf,2026-12-13,A,核心指标，达不到原则上不得申请验收
+zc_target_large,zero_carbon,单位能耗碳排放目标（100万吨标准煤及以上园区）,0.3,tCO2/tce,全国,2026,,,国家级零碳园区建设指标体系（试行），发改环资〔2025〕910号附件3,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/P020250708509043242519.pdf,2026-12-13,A,
+zc_direct_green_share,zero_carbon,园区用电中绿电直接供应比例要求,50.0,%,全国,2026,,,零碳园区碳排放核算方法（试行），发改环资〔2025〕910号附件4,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/P020250708509043380772.pdf,2026-12-13,A,原则上不低于50%
+zc_target_clean,zero_carbon,清洁能源消费占比目标,90.0,%,全国,2026,,,国家级零碳园区建设指标体系（试行），发改环资〔2025〕910号附件3,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/P020250708509043242519.pdf,2026-12-13,A,引导指标；附件未给出清洁能源的定义
+zc_target_solid,zero_carbon,工业固体废弃物综合利用率目标,80.0,%,全国,2026,,,国家级零碳园区建设指标体系（试行），发改环资〔2025〕910号附件3,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/P020250708509043242519.pdf,2026-12-13,A,引导指标
+zc_target_heat,zero_carbon,余热/余冷/余压综合利用率目标,50.0,%,全国,2026,,,国家级零碳园区建设指标体系（试行），发改环资〔2025〕910号附件3,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/P020250708509043242519.pdf,2026-12-13,A,引导指标
+zc_target_water,zero_carbon,工业用水重复利用率目标,80.0,%,全国,2026,,,国家级零碳园区建设指标体系（试行），发改环资〔2025〕910号附件3,https://www.ndrc.gov.cn/xxgk/zcfb/tz/202507/P020250708509043242519.pdf,2026-12-13,A,引导指标
+zc_coal_per_kwh,zero_carbon,电力等价折标系数（全国供电煤耗率，2025年1–9月）,305.4,gce/kWh,全国,2026,,,国家能源局2025年1–9月全国电力工业统计数据,https://www.nea.gov.cn/20251026/70d3b88f62f1401bbe47a8212e06ad8e/c.html,2026-12-13,B,官方要求电力按等价值计算，但没有给出系数；这里用全国供电煤耗率
+tce_gj,zero_carbon,标准煤热值,29.3076,GJ/tce,全国,2026,,,7000 kcal/kg 换算,,2026-12-13,C,定义值；没有存档原文
+green_power_premium_jiangsu,zero_carbon,江苏2026年度绿电交易环境均价,21.71,CNY/MWh,江苏,2026,16.65,28.48,江苏电力交易中心2026年度交易结果（电力信息网转载）,https://www.piinfo.com.cn/news/show-12284.html,2026-12-13,B,低值为光伏，高值为风电
+gwp_hfc125_ar6,zero_carbon,HFC-125 全球增温潜势GWP100(AR6),3740.0,tCO2e/t,全国,2026,,,GHG Protocol GWP Values 2024-08,https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20%28August%202024%29.pdf,2026-12-13,A,
+gwp_hfc143a_ar6,zero_carbon,HFC-143a 全球增温潜势GWP100(AR6),5810.0,tCO2e/t,全国,2026,,,GHG Protocol GWP Values 2024-08,https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20%28August%202024%29.pdf,2026-12-13,A,
+gwp_sf6_ar6,zero_carbon,SF6 全球增温潜势GWP100(AR6),24300.0,tCO2e/t,全国,2026,,,GHG Protocol GWP Values 2024-08,https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20%28August%202024%29.pdf,2026-12-13,A,
+brewery_grain_waste,zero_carbon,啤酒糟产生量,16.0,kg/桶麦汁,全国,2026,,,LBNL 啤酒厂节能指南（中文版）引UNEP 1996,https://eta-publications.lbl.gov/sites/default/files/breweries_guidebook_cn.pdf,2026-12-13,B,1桶=1.173百升，约136 kg/kL
+meat_byproduct,zero_carbon,生猪屠宰可化制副产品,20.8,kg/头,全国,2026,,,IFC肉类加工EHS指南 表2（引北欧部长会议2001）,https://www.ifc.org/content/dam/ifc/doc/2000/2007-meat-processing-ehs-guidelines-cn.pdf,2026-12-13,B,
+direct_min_self_use,surplus_power,多用户绿电直连：自发自用占可用发电量下限,60,%,全国,2026,,,关于有序推动多用户绿电直连发展有关事项的通知，发改能源〔2026〕688号,https://www.gov.cn/zhengce/zhengceku/202605/content_7069765.htm,2026-12-13,A,与发改能源〔2025〕650号、发改价格〔2025〕1192号一致
+direct_min_load_share,surplus_power,多用户绿电直连：自发自用占总用电量下限,30,%,全国,2026,,,关于有序推动多用户绿电直连发展有关事项的通知，发改能源〔2026〕688号,https://www.gov.cn/zhengce/zhengceku/202605/content_7069765.htm,2026-12-13,A,2030年前不低于35%
+direct_max_export,surplus_power,多用户绿电直连：年上网电量占可用发电量上限,20,%,全国,2026,,,关于有序推动多用户绿电直连发展有关事项的通知，发改能源〔2026〕688号,https://www.gov.cn/zhengce/zhengceku/202605/content_7069765.htm,2026-12-13,A,原则上限，具体比例由各省定
+pv_small_limit,surplus_power,一般工商业分布式光伏单个项目容量上限,6,MW,全国,2026,,,分布式光伏发电开发建设管理办法，国能发新能规〔2025〕7号第四条、第十三条,https://www.gov.cn/gongbao/2025/issue_11946/202503/content_7015853.html,2026-12-13,A,按交流侧容量计；超过的按大型工商业管理，原则上全部自发自用，现货市场连续运行地区可余电上网
+pv_market_price_jiangsu,surplus_power,江苏2026年度光伏市场交易均价,0.32028,CNY/kWh,江苏,2026,,,江苏电力交易中心2026年度交易结果（电力信息网转载）,https://www.piinfo.com.cn/news/show-12284.html,2026-12-13,B,原文320.28元/兆瓦时；同比降21.4%
+pf_standard,power_bill,功率因数标准值（160kVA以上高压供电工业用户）,0.90,-,全国,2026,,,功率因数调整电费办法，（83）水电财字第215号,https://95598.cn/omg-static//omg-static/99304091088064965010201770914331.pdf,2026-12-14,A,
+pf_step_low,power_bill,功率因数每低于标准0.01加收电费,0.5,%,全国,2026,,,功率因数调整电费办法，（83）水电财字第215号 表一,https://95598.cn/omg-static//omg-static/99304091088064965010201770914331.pdf,2026-12-14,A,0.70以下每0.01加收1%，0.64及以下每0.01加收2%
+pf_max_bonus,power_bill,功率因数达到0.95以上时减收电费,0.75,%,全国,2026,,,功率因数调整电费办法，（83）水电财字第215号 表一,https://95598.cn/omg-static//omg-static/99304091088064965010201770914331.pdf,2026-12-14,A,0.91–0.94 每0.01减收0.15%
+demand_floor,power_bill,合同最大需量下限（占变压器和高压电机容量）,40,%,全国,2026,,,关于完善两部制电价用户基本电价执行方式的通知，发改办价格〔2016〕1583号,https://www.ndrc.gov.cn/xxgk/zcfb/tz/201607/t20160706_963122.html,2026-12-14,A,按容量或按需量可按季变更
+comp_capex,power_bill,低压无功补偿（电容柜）含安装造价,200,CNY/kvar,全国,2026,80,800,估计值：厂商文章中电容80–120、SVG 600–800元/kvar，取含安装的电容柜,,2026-12-14,C,负荷波动大或有谐波时要用SVG，造价更高
+pv_extra_premium,power_bill,车棚、空地光伏比屋顶贵的比例,30,%,全国,2026,10,80,估计值：没有查到单独的车棚报价,,2026-12-14,C,需要按实际方案询价
+ev_energy_ratio,logistics,电动货车耗电与柴油车耗能之比,0.35,-,全国,2026,0.28,0.45,估计值：柴油车和电动车从油箱（电池）到车轮的效率约 35%–40% 和 85%–90%，电车可回收制动能量,,2026-12-14,C,没有计充电损耗的实测值，需要用车队数据替换
+diesel_gj_per_l,logistics,柴油单位体积热量,0.0358,GJ/L,全国,2026,,,由低位发热量 42.652 GJ/t × 假设密度 0.84 kg/L 换算,,2026-12-14,C,
+diesel_price,logistics,柴油零售价,7.65,CNY/L,全国,2026,7.6,8.01,同 diesel_price_jiangsu（江苏，2026-11）,,2026-12-14,C,其他省要换当地油价

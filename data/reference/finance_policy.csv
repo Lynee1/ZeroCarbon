@@ -1,0 +1,30 @@
+﻿param_id,category,name_zh,value,unit,region,year,low,high,source,url,accessed,quality,note
+cit_rate,finance,企业所得税税率,25.0,%,全国,2026,15,25,中华人民共和国企业所得税法第四条、第二十八条,https://jiangsu.chinatax.gov.cn/art/2018/12/29/art_23636_1724.html,2026-12-13,A,高新技术企业 15%
+cit_holiday_energy_saving,finance,环保节能节水项目所得税三免三减半,6.0,年,全国,2026,,,企业所得税法实施条例第88条；目录为财政部等公告2021年第36号（2021年版）,https://www.gov.cn/zhengce/zhengceku/2021-12/29/content_5665116.htm,2026-12-13,A,第1–3年免征、第4–6年减半，从取得第一笔收入的年度起算（条例原文见 https://jiangsu.chinatax.gov.cn/art/2007/12/6/art_23636_3903.html）。2021年版目录包括工业废水处理、热泵技术改造（能效二级以上）、余热余压利用、再生水利用（不低于15万m3/年）；沼气条目只针对畜禽养殖；目录中没有光伏和储能。
+cit_holiday_pv_filed,finance,备案制分布式光伏适用三免三减半（1=适用，0=不计入）,0.0,-,全国,2026,0,1,中国能源报2026-01-19；格隆汇2026-07转述,https://paper.people.com.cn/zgnyb/pc/content/202601/19/content_30134486.html,2026-12-13,C,公共基础设施目录要求项目经'核准'，分布式光伏为备案制，各地税务机关口径不一，已有补税案例；2026年7月有媒体称新增项目将取消该优惠，未查到正式文件。测算默认不计入，需向主管税务机关书面确认。只看到搜索摘要，未读到全文。
+tax_depreciation_years,finance,机器设备最低折旧年限,10.0,年,全国,2026,,,企业所得税法实施条例第60条,https://jiangsu.chinatax.gov.cn/art/2007/12/6/art_23636_3903.html,2026-12-13,A,飞机、火车、轮船、机器、机械和其他生产设备
+one_off_deduction_cap,finance,设备一次性税前扣除单价上限,500.0,万元/台套,全国,2026,,,财政部 税务总局公告2023年第37号（上海税务解读转引原文）,https://m.thepaper.cn/newsDetail_forward_25613846,2026-12-13,A,2024-01-01 至 2027-12-31 新购进、单位价值不超过500万元的设备器具（房屋建筑物除外）可一次性扣除
+equipment_tax_credit_energy_saving,finance,专用设备投资额抵免所得税,10.0,%投资额,全国,2026,,,企业所得税法实施条例第100条；财税〔2017〕71号目录,https://szs.mof.gov.cn/zhengcefabu/201709/t20170925_2710919.htm,2026-12-13,A,不足抵免可结转5个纳税年度。2017年版目录列有热交换器、工业锅炉（天然气锅炉不限规模）、优于1级能效的水（地）源热泵等；没有光伏、储能、蒸汽管网、厌氧反应器。
+vat_electricity,finance,电力增值税税率,13.0,%,全国,2026,,,中华人民共和国增值税法第十条（2026-01-01起施行）（一）货物,https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html,2026-12-13,A,
+vat_natural_gas,finance,天然气增值税税率,9.0,%,全国,2026,,,中华人民共和国增值税法第十条（2026-01-01起施行）（二）2,https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html,2026-12-13,A,
+vat_water,finance,自来水增值税税率,9.0,%,全国,2026,3,9,中华人民共和国增值税法第十条（2026-01-01起施行）（二）2,https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html,2026-12-13,A,自来水厂可选 3% 简易计税，此时用水企业可抵扣的进项更少
+vat_steam_heat,finance,蒸汽/热力增值税税率,9.0,%,全国,2026,,,中华人民共和国增值税法第十条（2026-01-01起施行）（二）2,https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html,2026-12-13,B,条文列的是“暖气、热水”，没有直接写工业蒸汽；工业蒸汽按9%为通行口径，需税务师确认
+vat_sewage_service,finance,污水处理服务增值税税率,6.0,%,全国,2026,,,财政部 税务总局公告2021年第40号目录5.2,https://www.gov.cn/zhengce/zhengceku/2022-02/28/5676109/files/0f30bfd034414d7dab06ff12e476cf80.pdf,2026-12-13,A,即征即退70%，也可选择免税（36个月内不得变更）
+vat_equipment,finance,设备增值税税率,13.0,%,全国,2026,,,中华人民共和国增值税法第十条（2026-01-01起施行）（一）货物,https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html,2026-12-13,A,投资的进项税，可抵扣
+vat_construction,finance,建筑安装增值税税率,9.0,%,全国,2026,,,中华人民共和国增值税法第十条（2026-01-01起施行）（二）建筑服务,https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html,2026-12-13,A,管网工程的进项税，可抵扣
+vat_emc_rate,finance,合同能源管理服务增值税税率,6.0,%,全国,2026,0,13,财政部 税务总局公告2026年第10号（未延续免税）,https://www.mof.gov.cn/jrttts/202602/t20260203_3983175.htm,2026-12-13,B,公告第六条：除文中列明的外，2025-12-31前文件规定的国内环节增值税优惠同时停止执行；全文没有合同能源管理条款，故财税〔2016〕36号的免税自2026-01-01起停止。按服务6%为多家二手解读的口径；光伏售电部分应按13%。
+vat_refund_reclaimed_water,finance,销售自产再生水增值税即征即退比例,70.0,%,全国,2026,,,财政部 税务总局公告2021年第40号目录2.15,https://www.gov.cn/zhengce/zhengceku/2022-02/28/5676109/files/0f30bfd034414d7dab06ff12e476cf80.pdf,2026-12-13,A,公告2026年第10号明确继续实施。须销售自产产品；园区内自用不产生退税
+vat_refund_biogas_heat,finance,有机废水沼气生产燃料/热力增值税即征即退比例,90.0,%,全国,2026,,,财政部 税务总局公告2021年第40号目录2.17,https://www.gov.cn/zhengce/zhengceku/2022-02/28/5676109/files/0f30bfd034414d7dab06ff12e476cf80.pdf,2026-12-13,A,公告2026年第10号明确继续实施。须对外销售
+vat_refund_waste_heat,finance,工业余热生产电力/热力增值税即征即退比例,100.0,%,全国,2026,,,财政部 税务总局公告2021年第40号目录2.22,https://www.gov.cn/zhengce/zhengceku/2022-02/28/5676109/files/0f30bfd034414d7dab06ff12e476cf80.pdf,2026-12-13,A,原料100%来自余热余压；须对外销售
+vat_surcharge,finance,附加税费（占应缴增值税）,12.0,%,全国,2026,6,12,江苏省税务局留言答复（城建税法第四条；苏政办发〔2003〕130号；苏政发〔2011〕3号）,https://jiangsu.chinatax.gov.cn/art/2021/9/10/art_16876_1324.html,2026-12-13,A,市区7%+3%+2%；县城、镇5%，其他地区1%。2026-08有合并为地方附加税的征求意见稿，尚未生效
+loan_rate_enterprise,finance,新发放企业贷款加权平均利率（2026年9月）,2.96,%,全国,2026,,,中国人民银行《2026年第三季度中国货币政策执行报告》,https://image.cls.cn/admin/20261111/pdf/yKZxX9cotLOO/2026%E5%B9%B4%E7%AC%AC%E4%B8%89%E5%AD%A3%E5%BA%A6%E4%B8%AD%E5%9B%BD%E8%B4%A7%E5%B8%81%E6%94%BF%E7%AD%96%E6%89%A7%E8%A1%8C%E6%8A%A5%E5%91%8A.pdf,2026-12-13,A,首次低于3%；全国平均，项目贷款和中小企业通常更高
+loan_rate_default,finance,项目贷款利率（测算默认）,3.5,%,全国,2026,2.96,4.5,取五年期以上LPR（2026-11-20公布）,https://www.chinadailyhk.com/article/642965,2026-12-13,B,用LPR作基准，实际以银行报价为准
+loan_debt_ratio,finance,贷款占投资比例,0.7,-,全国,2026,0,0.8,项目融资常见比例（假设）,,2026-12-13,C,
+loan_years,finance,贷款期限,8.0,年,全国,2026,5,15,假设,,2026-12-13,C,等额本金
+loan_interest_subsidy,finance,设备更新贷款中央财政贴息,1.5,百分点,全国,2026,,,财金〔2026〕2号,https://www.hlj.gov.cn/hljzqc/c100116/202601/c00_31907495.shtml,2026-12-13,A,贴息不超过2年；政策实施至2026-12-31，'后续可视情延长'。支持领域包括工业、用能设备。测算默认不计入
+grant_ndrc_energy_saving,finance,节能降碳中央预算内投资补助比例,20.0,%核定总投资,全国,2026,,,发改环资规〔2025〕1228号第八条,https://www.gov.cn/gongbao/2025/issue_12406/202511/content_7048917.html,2026-12-13,A,支持园区节能降碳改造、园区循环化改造、零碳园区；不支持已完工项目；不得重复申请其他中央资金。需竞争申报，测算默认不计入
+grant_equipment_renewal,finance,超长期特别国债工业设备更新补助上限,15.0,%核定固定资产投资,全国,2026,,,滑县政府政策解读（县级网站转述中央口径）,https://www.hnhx.gov.cn/portal/ztzl/eynzt/yhys/hqzc/webinfo/2025/09/phone1760356117009081.htm,2026-12-13,B,该解读要求固定资产投资不低于2000万元；测算默认不计入
+saving_degradation,finance,年节约额衰减率,0.5,%/年,全国,2026,0,1,按光伏组件年衰减0.4%上浮（假设）,,2026-12-13,C,
+equity_hurdle,finance,资本金要求收益率,8.0,%,全国,2026,8,12,节能服务公司常见要求（假设）,,2026-12-13,C,
+finance_years,finance,自投测算期,20.0,年,全国,2026,15,25,热泵、沼气锅炉寿命,,2026-12-13,C,储能第12年更换一次
+pv_mechanism_price_jiangsu,green_energy,江苏增量新能源机制电价（光伏，2025-06至2026-12并网）,0.36,CNY/kWh,江苏,2026,0.25,0.391,国网新能源云2025-12-11公示（索比光伏网转载）,https://news.solarbe.com/202512/12/50014505.html,2026-12-13,B,竞价出清价，执行期10年；单个项目申报电量不超过上网电量的90%。2027年及以后并网项目的价格未查到

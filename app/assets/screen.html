@@ -113,7 +113,7 @@ function setStage(i){stage=i;stageAt=performance.now();from={...anim};const s=D.
   document.querySelectorAll("#steps button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
   let n=s.note;if(i===1)n=`投资 ${fmt(s.capex)} 万元，年净节约 ${fmt(-s.cost)} 万元（已扣投资年金）`;
   const yr=v=>(v>=0?"多花 ":"少花 ")+fmt(Math.abs(v))+" 万元";if(i>1)n+=s.cost_high!=null?`；热泵按低价每年${yr(s.cost)}，按高价${yr(s.cost_high)}`:`，每年约${yr(s.cost)}`;
-  $("#note").textContent=i?n:"现状：各单位各自用能，还没有做节能投资";
+  $("#note").textContent=i?n:(D.sites.some(s=>s.pv0)?"现状：已有部分光伏，还没有做节能投资":"现状：各单位各自用能，还没有做节能投资");
   const ok=s.x<=D.target+1e-6;$("#bar i").style.width=100*s.x/maxX+"%";$("#bar i").style.background=ok?C.green:"#f0f6fa";
   $("#gap").textContent=ok?"已达到核心指标":`还差 ${(s.x-D.target).toFixed(2)}`;
   $("#inds").innerHTML=D.indicators.map(k=>{const v=k.v[i],ok=v!=null&&v>=k.target;
@@ -171,8 +171,14 @@ function line(a,b,c,lw){g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.
 const sprites={};function dot(p,c,r,a=1){if(!sprites[c]){const s=document.createElement("canvas");s.width=s.height=64;const q=s.getContext("2d"),f=q.createRadialGradient(32,32,0,32,32,32);f.addColorStop(0,"#fff");f.addColorStop(.18,rgba(c,1));f.addColorStop(.5,rgba(c,.28));f.addColorStop(1,rgba(c,0));q.fillStyle=f;q.fillRect(0,0,64,64);sprites[c]=s}
   g.globalAlpha=a;const q=r*U/4;g.drawImage(sprites[c],p[0]-q,p[1]-q,2*q,2*q);g.globalAlpha=1}
 /* 建筑由体块组成：[x,y,宽,深,高,是否屋顶光伏] 或圆罐 {x,y,r,h} */
+/* 按建筑类型和栋数生成多栋建筑：类型 -> [高度, 屋顶能否装光伏] */
+const KINDS={warehouse:[.55,1],cold:[.85,1],sorting:[.7,1],charging:[.35,1],office:[1.5,1],tower:[2.5,0],dorm:[1.5,1],teach:[1.1,1],lab:[1.3,1],library:[1.4,1],canteen:[.6,1],gym:[.9,1],energy:[.8,1],hotel:[2.7,0],retail:[.7,1],conf:[.95,1],heat:[.6,1]};
+function cluster(s){const [h,pv]=KINDS[s.kind],n=Math.max(1,s.n||1),a=Math.sqrt(Math.max(s.roof,8e3)/1e4)*1.02,Wd=Math.min(3.4,a*(n>1?1.7:1.2)),cols=Math.ceil(Math.sqrt(n*1.4)),rows=Math.ceil(n/cols),cw=Wd/cols,cd=Wd*.8/rows,box=[],tank=[];
+  for(let k=0;k<n;k++){const c=k%cols,r=Math.floor(k/cols);box.push([(c-(cols-1)/2)*cw,(r-(rows-1)/2)*cd,cw*.78,cd*.72,h*(.92+.08*((k*5)%3)),pv])}
+  if(s.kind==="energy"||s.kind==="heat")tank.push({x:Wd*.58,y:0,r:.2,h:1.3});return{box,tank}}
 function parts(s,i){if(s.plain){const p=s.wwtp?{box:[[0,0,.4,.3,.25]]}:parts({...s,plain:0},i);return{box:p.box,tank:[]}}
   if(s.wwtp)return{box:[[1.1,-.9,1,.7,.5]],tank:[{x:-.9,y:-.5,r:.62,h:.22},{x:-.9,y:.95,r:.62,h:.22},{x:.55,y:.55,r:.5,h:1.5,an:1}]};
+  if(KINDS[s.kind])return cluster(s);
   const a=Math.sqrt(Math.max(s.roof,8e3)/1e4)*1.02;
   return [{box:[[0,0,a*1.25,a*.8,.75,1],[a*.95,-a*.55,.5,.5,1.5]],tank:[{x:-a*.85,y:-a*.75,r:.22,h:1.35},{x:-a*.4,y:-a*.75,r:.22,h:1.35},{x:a*.05,y:-a*.75,r:.22,h:1.35}]},
     {box:[[0,0,a*.95,a*.95,.95,1],[-a*.9,.2,.45,.7,.6]],tank:[{x:a*.85,y:-.35,r:.26,h:1.15},{x:a*.85,y:.4,r:.26,h:1.15}]},
@@ -194,8 +200,9 @@ function box(b,m){let [x,y,w,d,h,pv]=m;x+=b.p[0];y+=b.p[1];w/=2;d/=2;
     for(let q=0;q<nw;q++){const t0=(q+.25)/nw,t1=(q+.72)/nw,at=(t,z)=>pr(c[i][0]+(c[j][0]-c[i][0])*t,c[i][1]+(c[j][1]-c[i][1])*t,z);
       poly([at(t0,h*.42),at(t1,h*.42),at(t1,h*.7),at(t0,h*.7)],`rgba(${190+50*night|0},${215-5*night|0},${225-70*night|0},${.1+.5*night*((q*7+i*3)%5?1:.2)})`)}}
   poly(hi,`rgba(30,58,74,.98)`,hot?"#fff":"rgba(130,230,255,.95)",1.5);
-  if(pv&&k1>.02&&b.s.pv){const nx=Math.round(w*5),ny=Math.round(d*4),S=sun();
-    for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){if((i+j)/(nx+ny)>k1)continue;const a=x-w+.1+(2*w-.2)*i/nx,e=x-w+.1+(2*w-.2)*(i+.86)/nx,o=y-d+.1+(2*d-.2)*j/ny,u=y-d+.1+(2*d-.2)*(j+.8)/ny,z=h+.03;
+  const cov=Math.min(1,((b.s.pv0||0)+k1*(b.s.pv||0))/Math.max(1,b.s.roof*.15));
+  if(pv&&cov>.02&&(b.s.pv||b.s.pv0)){const nx=Math.round(w*5),ny=Math.round(d*4),S=sun();
+    for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){if((i+j)/(nx+ny)>cov)continue;const a=x-w+.1+(2*w-.2)*i/nx,e=x-w+.1+(2*w-.2)*(i+.86)/nx,o=y-d+.1+(2*d-.2)*j/ny,u=y-d+.1+(2*d-.2)*(j+.8)/ny,z=h+.03;
       const gl=Math.max(0,Math.sin(i*.55+j*.35-T*.9))**8*S;
       poly([pr(a,o,z),pr(e,o,z),pr(e,u,z+.07),pr(a,u,z+.07)],`rgba(${24+190*gl|0},${66+120*gl|0},${132-20*gl|0},.96)`,"rgba(120,180,235,.45)",.6)}}}
 function tank(b,m){const x=m.x+b.p[0],y=m.y+b.p[1],h=m.h*(m.an?Math.max(.08,k1):1),n=20,ring=z=>Array.from({length:n},(_,i)=>pr(x+m.r*Math.cos(i/n*6.283),y+m.r*Math.sin(i/n*6.283),z));
@@ -241,7 +248,7 @@ function scene(){cam();g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H);
   /* 排放 */const tot=puffs.length*anim.co2/D.stages[0].co2;let n=0;
   const share=B.map(b=>b.s.wwtp?.04:(b.s.grid[stage?1:0]*(stage>1?0:.8325)+b.s.gas[stage?1:0]*21.65)),ss=share.reduce((a,b)=>a+b,0)||1;
   B.forEach((b,i)=>{const m=Math.round(tot*share[i]/ss);smoke(b,n,Math.min(puffs.length,n+m));n+=m});
-  /* 光伏电流 */g.globalCompositeOperation="lighter";if(k1>.6&&s>.03)B.forEach(b=>{if(!b.s.pv)return;const v=at(b.s.id,"光伏自用",hour)/b.s.pv;for(let i=0;i<9;i++){const t=(i/9+T*.16)%1;dot(pr(b.p[0]+((i*.37)%1-.5)*1.6,b.p[1]+((i*.61)%1-.5),2.5-1.6*t),"#ffc24d",1.7,Math.sin(Math.PI*t)*Math.min(1,v*2))}});
+  /* 光伏电流 */g.globalCompositeOperation="lighter";if(k1>.6&&s>.03)B.forEach(b=>{if(!(b.s.pv||b.s.pv0))return;const v=at(b.s.id,"光伏自用",hour)/((b.s.pv||0)+(b.s.pv0||0));for(let i=0;i<9;i++){const t=(i/9+T*.16)%1;dot(pr(b.p[0]+((i*.37)%1-.5)*1.6,b.p[1]+((i*.61)%1-.5),2.5-1.6*t),"#ffc24d",1.7,Math.sin(Math.PI*t)*Math.min(1,v*2))}});
   g.globalCompositeOperation="source-over";
   /* 标签 */g.textAlign="center";labels=[];
   B.forEach(b=>{const q=pr(b.p[0],b.p[1],0),y=q[1]+(b.s.wwtp?4.6:5.6)*U;g.font=`600 ${1.15*U}px "Microsoft YaHei UI","Microsoft YaHei",sans-serif`;

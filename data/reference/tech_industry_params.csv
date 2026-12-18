@@ -189,3 +189,5 @@ wh_elec_ambient,bench_logistics,常温仓库单位面积用电（平均）,50.6,
 wh_elec_distribution,bench_logistics,配送、分拨中心单位面积用电（平均）,63.5,kWh/m2·yr,美国,2018,31.2,84,EIA CBECS 2018 表 C22（美国商业建筑用电强度）,https://www.eia.gov/consumption/commercial/data/2018/ce/pdf/c22.pdf,2026-12-14,B,原值 5.9 kWh/平方英尺；自动化程度高时会更高
 wh_elec_cold,bench_logistics,冷藏仓库单位面积用电（平均）,318.6,kWh/m2·yr,美国,2018,332.6,403.6,EIA CBECS 2018 表 C22（美国商业建筑用电强度）,https://www.eia.gov/consumption/commercial/data/2018/ce/pdf/c22.pdf,2026-12-14,B,原值 29.6 kWh/平方英尺；样本少，中位数 30.9
 pv_yield_sichuan,tech_pv,成都屋顶光伏首年等效发电小时,850,kWh/kWp·yr,成都,2026,750,950,估计值：资料称四川东部一般低于 900 小时，没有成都实测值,,2026-12-14,C,需要用当地电站数据替换
+pv_yield_beijing,tech_pv,北京屋顶光伏首年等效发电小时,1300,kWh/kWp·yr,北京,2026,1200,1450,估计值：北京市新能源电价改革方案按 1450 小时计机制电量，屋顶实发低一些,,2026-12-17,C,需要用当地电站数据替换
+pv_yield_hubei,tech_pv,武汉屋顶光伏首年等效发电小时,1000,kWh/kWp·yr,武汉,2026,900,1100,估计值：没有查到武汉数据,,2026-12-17,C,需要用当地电站数据替换

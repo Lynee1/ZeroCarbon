@@ -22,6 +22,9 @@ GUIDE = [
     ("sites", "control：谁控制这家的用能，填 运营方 / 租户 / 独立企业 / 未确认。独立企业指自有厂房、不向园区租房的企业。"),
     ("sites", "transformer_kVA：变压器总容量；power_factor：电费单上的月平均功率因数。两项都用于电费优化，不填则按假设值计算。"),
     ("sites", "pv_existing_kWp：已经装好的光伏，kWp。不再计投资，并占用一部分屋顶。此时 elec_MWh 要填总用电（购电 + 光伏自用）。"),
+    ("sites", "flex：填 ev 表示充电站（可按到离场时间调整充电），填 cold 表示冷库（可提前制冷）；其余留空。充电功率、冷库参数写在 tech 表的 ev、cold 行，车辆在站时段写在 profiles 表的 ev_avail。"),
+    ("sites", "kind：建筑类型，界面按它画外形（warehouse 仓库、cold 冷库、sorting 分拣、charging 充电站、office 办公、tower 写字楼、teach 教学楼、lab 实验楼、library 图书馆、dorm 宿舍、canteen 食堂、gym 体育馆、energy 能源站、hotel 酒店、retail 商业、conf 会议中心、heat 换热站，工厂留空）；n_buildings：这一项包含几栋楼。"),
+    ("meta", "设施信息：facility_type 填 工厂与园区 / 校园 / 政府机关（决定首页放在哪个标签）；city、climate、people、floor_area_m2 用来算人均和单位面积指标；anchor_ 开头的是你手里的年度总量（用电、折标煤、排放），数据检查会拿它核对模型。"),
     ("annual", "全年量。elec_MWh 用电；steam_GJ 蒸汽用热；lt_heat_GJ 低于 100°C 的热水用热；lt_supply_T_C 热水供水温度。"),
     ("annual", "用水按用途分三档：water_P_m3 产品/工艺水（只能用自来水）；water_U_m3 公用水（锅炉补水、CIP，可用再生水）；water_L_m3 低品质用水（冷却补水、冲洗、绿化，可用其他企业的清净排水）。"),
     ("annual", "ww_m3 排入园区污水厂的水量；ww_cod_mgL 平均 COD；clean_effluent_m3 其中较干净可回用的部分（冷却排污、末道漂洗、冷凝水）。"),
@@ -38,7 +41,7 @@ GUIDE = [
 def main() -> Path:
     demo = ROOT / "data" / "cases" / "demo_food_park_jiangsu.xlsx"
     case = Case.from_excel(demo)
-    sites = pd.DataFrame(columns=SHEETS["sites"] + ["control", "transformer_kVA", "power_factor", "pv_existing_kWp"])
+    sites = pd.DataFrame(columns=SHEETS["sites"] + ["control", "transformer_kVA", "power_factor", "pv_existing_kWp", "flex", "kind", "n_buildings"])
     annual = pd.DataFrame(columns=SHEETS["annual"])
     prof = case.profiles[case.profiles["site_id"] == "_park"]
     out = ROOT / "data" / "templates" / "园区数据填报模板.xlsx"
@@ -56,6 +59,8 @@ def main() -> Path:
         acc = it[["item_id"]].assign(status="待填").reindex(columns=COLUMNS)
         acc["note"] = (it["name_zh"] + "；" + it["method"] + "；需要：" + it["data_needed"]).values
         acc.to_excel(w, sheet_name="accounting", index=False)
+        pd.DataFrame({"key": ["facility_type", "city", "climate", "people", "floor_area_m2", "anchor_use_MWh", "anchor_tce", "anchor_co2e_t", "note"],
+                      "value": ["工厂与园区", "", "", "", "", "", "", "", ""]}).to_excel(w, sheet_name="meta", index=False)
     print(f"已生成 {out}")
     return out
 

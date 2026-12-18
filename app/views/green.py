@@ -22,7 +22,8 @@ if c[2].button("开始计算", type="primary", width="stretch", key="gr_run"):
     out = ui.run_with_progress(ui.compute_green, direct, extra, certs, trade, cert)
     if out is not None:
         ui.store("green", out, key)
-d = ui.stored("green", key)
+d, key = ui.latest("green", key)
+direct, extra, certs, trade, cert = key
 if d is None:
     st.info("分别计算不设目标，以及绿电 50%、70%、90%、100% 的最低成本搭配，约 1 分钟。")
 else:

@@ -1,4 +1,11 @@
 ﻿param_id,name_zh,value,unit,quality,table,source_id,file,locator,excerpt,status,note
+dr_price_jiangsu,江苏削峰约定响应补贴（2–4 小时档，竞价最高价）,3.6,CNY/kWh,B,demand_response.csv,,,,,原文未存档,
+dr_price_zhejiang,浙江约定型需求响应电量补贴,4.0,CNY/kWh,B,demand_response.csv,,,,,原文未存档,
+dr_price_guangdong,广东灵活避峰需求响应价格（日前邀约出清价下限）,1.5,CNY/kWh,B,demand_response.csv,,,,,原文未存档,
+dr_price_wuhan,武汉虚拟电厂精准响应补贴,3.0,CNY/kWh,B,demand_response.csv,,,,,原文未存档,
+dr_price_shenzhen,深圳实时精准响应补贴,5.0,CNY/kWh,C,demand_response.csv,,,,,原文未存档,
+dr_price_shanghai,上海虚拟电厂快速响应单价,6.0,CNY/kWh,C,demand_response.csv,,,,,原文未存档,
+dr_price_default,需求响应补贴通用情景值（没有查到本地价格时用）,2.0,CNY/kWh,C,demand_response.csv,,,,,估算，无原文,
 ef_grid_cn_national_2023,2023年全国电力平均二氧化碳排放因子,0.5306,tCO2/MWh,A,emission_factors_carbon_prices.csv,S001,S001.pdf,第1页,件 2023 年电力二氧化碳排放因子 表1 2023 年全国电力平均二氧化碳排放因子 因子（kgCO2/kWh） 全国 0.5306 表2 2023 年区域电力平均二氧化碳,原文已核对,
 ef_grid_cn_national_excl_green_2023,2023年全国电力平均二氧化碳排放因子(不包括市场化交易的非化石能源电量),0.6096,tCO2/MWh,A,emission_factors_carbon_prices.csv,S001,S001.pdf,第2页,表4 2023 年全国电力平均二氧化碳排放因子（不包括市场化交易的非化石能源电量） 因子（kgCO2/kWh） 全国 0.6096 表5 2023 年全国化石能源电力二氧,原文已核对,
 ef_grid_cn_fossil_2023,2023年全国化石能源电力二氧化碳排放因子,0.8273,tCO2/MWh,A,emission_factors_carbon_prices.csv,S001,S001.pdf,第2页,2/kWh） 全国 0.6096 表5 2023 年全国化石能源电力二氧化碳排放因子 因子（kgCO2/kWh） 全国 0.8273,原文已核对,
@@ -115,6 +122,7 @@ forecast_cea_lseg_2029,全国碳市场CEA价格预测2029年(LSEG基准情景),1
 forecast_cea_lseg_2030,全国碳市场CEA价格预测2030年(LSEG基准情景),160.5,CNY/tCO2,B,emission_factors_carbon_prices.csv,S014,S014.pdf,第2页,026 2027 2028 2029 2030 2035 Baseline 86.7 93.3 105.6 126.5 160.5 270.5 Conservative,原文已核对,
 forecast_cea_lseg_2035,全国碳市场CEA价格预测2035年(LSEG基准情景),270.5,CNY/tCO2,B,emission_factors_carbon_prices.csv,S014,S014.pdf,第2页,27 2028 2029 2030 2035 Baseline 86.7 93.3 105.6 126.5 160.5 270.5 Conservative [NEW],原文已核对,
 forecast_cea_ccpsurvey_2030,中国碳价调查(2020)对2030年全国碳价预期,93.0,CNY/tCO2,C,emission_factors_carbon_prices.csv,S021,S021.html,网页正文,"nd 49 yuan ($7.50) per ton of carbon emissions this year to 93 yuan by 2030, and 1",原文已核对,
+ef_grid_liaoning_2023,2023年辽宁省级电力平均二氧化碳排放因子,0.4878,tCO2/MWh,A,emission_factors_carbon_prices.csv,,,S001 第1页,,原文已核对,辽宁 0.4878（已存档的生态环境部公告附件）
 cit_rate,企业所得税税率,25.0,%,A,finance_policy.csv,S101,S101.html,网页正文,所但取得的所得与其所设机构、场所没有实际联系的，应当就其来源于中国境内的所得缴纳企业所得税。 第四条 企业所得税的税率为25%。 非居民企业取得本法第三条第三款规定,原文已核对,
 cit_holiday_energy_saving,环保节能节水项目所得税三免三减半,6.0,年,A,finance_policy.csv,S022,S022.html,S024 第88条,,原文已核对,三免三减半
 cit_holiday_pv_filed,备案制分布式光伏适用三免三减半（1=适用，0=不计入）,0.0,-,C,finance_policy.csv,S023,S023.html,S023,,原文已核对,原文讲的是口径有争议；0 表示默认不计入
@@ -240,6 +248,40 @@ pv_mechanism_price_sichuan,四川光伏竞价机制电价（2025–2026年度）
 pv_market_price_sichuan,四川光伏余电市场价（保守值）,0.2,CNY/kWh,C,prices_costs.csv,,,,,估算，无原文,
 ng_price_ind_sichuan,成都非居民管道天然气价格,4.23,CNY/m3,B,prices_costs.csv,,,,,原文未存档,
 water_total_nonres_chengdu,成都非居民综合水价（含污水处理费1.40）,4.43,CNY/m3,C,prices_costs.csv,,,,,原文未存档,
+elec_tou_beijing_peak,北京两部制1-10千伏peak电价（2026年12月）,0.909927,CNY/kWh,B,prices_costs.csv,,,,,原文未存档,
+elec_tou_beijing_flat,北京两部制1-10千伏flat电价（2026年12月）,0.674264,CNY/kWh,B,prices_costs.csv,,,,,原文未存档,
+elec_tou_beijing_valley,北京两部制1-10千伏valley电价（2026年12月）,0.438601,CNY/kWh,B,prices_costs.csv,,,,,原文未存档,
+elec_tou_beijing_sharp,北京两部制1-10千伏sharp电价（2026年12月）,1.0356,CNY/kWh,C,prices_costs.csv,,,,,原文未存档,
+elec_tou_hubei_sharp,湖北两部制1-10(20)千伏sharp电价（2026年12月）,1.052119,CNY/kWh,B,prices_costs.csv,,,,,原文未存档,
+elec_tou_hubei_peak,湖北两部制1-10(20)千伏peak电价（2026年12月）,0.847818,CNY/kWh,B,prices_costs.csv,,,,,原文未存档,
+elec_tou_hubei_flat,湖北两部制1-10(20)千伏flat电价（2026年12月）,0.651528,CNY/kWh,B,prices_costs.csv,,,,,原文未存档,
+elec_tou_hubei_valley,湖北两部制1-10(20)千伏valley电价（2026年12月）,0.431203,CNY/kWh,B,prices_costs.csv,,,,,原文未存档,
+pv_mechanism_price_beijing,北京光伏机制电价（2026年度）,0.3598,CNY/kWh,B,prices_costs.csv,,,,,原文未存档,
+elec_demand_charge_beijing,北京需量电价（估计）,40.0,CNY/kW·month,C,prices_costs.csv,,,,,估算，无原文,
+elec_capacity_charge_beijing,北京容量电价（估计）,26.0,CNY/kVA·month,C,prices_costs.csv,,,,,估算，无原文,
+elec_demand_charge_hubei,湖北需量电价（估计）,40.0,CNY/kW·month,C,prices_costs.csv,,,,,估算，无原文,
+elec_capacity_charge_hubei,湖北容量电价（估计）,26.0,CNY/kVA·month,C,prices_costs.csv,,,,,估算，无原文,
+ng_price_ind_beijing,北京工商业管道天然气价格（城六区，2025年3月）,2.87,CNY/m3,C,prices_costs.csv,,,,,原文未存档,
+ng_price_ind_hubei,武汉非居民天然气价格（估计）,3.8,CNY/m3,C,prices_costs.csv,,,,,估算，无原文,
+water_total_nonres_beijing,北京非居民综合水价（含污水处理费1.9，自2027年1月起）,8.9,CNY/m3,C,prices_costs.csv,,,,,原文未存档,
+water_total_nonres_hubei,武汉非居民综合水价（估计）,4.0,CNY/m3,C,prices_costs.csv,,,,,估算，无原文,
+pv_market_price_beijing,北京光伏余电市场价（估计）,0.3,CNY/kWh,C,prices_costs.csv,,,,,估算，无原文,
+pv_market_price_hubei,湖北光伏余电市场价（估计）,0.3,CNY/kWh,C,prices_costs.csv,,,,,估算，无原文,
+elec_tou_anhui_peak,安徽两部制1-10千伏peak电价（2026年5月，到户价）,1.0032,CNY/kWh,A,prices_costs.csv,,,国网安徽 2026 年 5 月电价表（95598.cn 官方 PDF）,,原文已核对,2026-12-17 在线读取核对；原文 PDF 未存档（存档需下载文件，待用户同意）
+elec_tou_anhui_flat,安徽两部制1-10千伏flat电价（2026年5月，到户价）,0.6419,CNY/kWh,A,prices_costs.csv,,,国网安徽 2026 年 5 月电价表（95598.cn 官方 PDF）,,原文已核对,2026-12-17 在线读取核对；原文 PDF 未存档（存档需下载文件，待用户同意）
+elec_tou_anhui_valley,安徽两部制1-10千伏valley电价（2026年5月，到户价）,0.3402,CNY/kWh,A,prices_costs.csv,,,国网安徽 2026 年 5 月电价表（95598.cn 官方 PDF）,,原文已核对,2026-12-17 在线读取核对；原文 PDF 未存档（存档需下载文件，待用户同意）
+elec_tou_anhui_sharp,安徽两部制尖峰电价（高峰价×1.2，推算）,1.20384,CNY/kWh,C,prices_costs.csv,,,,,估算，无原文,
+elec_demand_charge_anhui,安徽最大需量电价（2026年5月）,48.0,CNY/kW·month,A,prices_costs.csv,,,国网安徽 2026 年 5 月电价表（95598.cn 官方 PDF）,,原文已核对,2026-12-17 在线读取核对；原文 PDF 未存档（存档需下载文件，待用户同意）
+elec_capacity_charge_anhui,安徽变压器容量电价（2026年5月）,30.0,CNY/kVA·month,A,prices_costs.csv,,,国网安徽 2026 年 5 月电价表（95598.cn 官方 PDF）,,原文已核对,2026-12-17 在线读取核对；原文 PDF 未存档（存档需下载文件，待用户同意）
+water_total_nonres_anqing,安庆非居民水价（2025-11-01 起）,2.78,CNY/m3,B,prices_costs.csv,,,,,原文未存档,
+elec_tou_liaoning_peak,辽宁两部制1-10(20)千伏peak电价（2026年12月）,0.7003,CNY/kWh,B,prices_costs.csv,,,,,原文未存档,
+elec_tou_liaoning_flat,辽宁两部制1-10(20)千伏flat电价（2026年12月）,0.5497,CNY/kWh,B,prices_costs.csv,,,,,原文未存档,
+elec_tou_liaoning_valley,辽宁两部制1-10(20)千伏valley电价（2026年12月）,0.3992,CNY/kWh,B,prices_costs.csv,,,,,原文未存档,
+elec_tou_liaoning_sharp,辽宁两部制尖峰电价（高峰价×1.25，推算）,0.875375,CNY/kWh,C,prices_costs.csv,,,,,原文未存档,
+elec_demand_charge_liaoning,辽宁需量电价（估计）,40.0,CNY/kW·month,C,prices_costs.csv,,,,,估算，无原文,
+elec_capacity_charge_liaoning,辽宁容量电价（估计）,26.0,CNY/kVA·month,C,prices_costs.csv,,,,,估算，无原文,
+water_total_nonres_yingkou,营口非居民综合水价（自来水 3.0 估计 + 污水处理费 1.4）,4.4,CNY/m3,C,prices_costs.csv,,,,,原文未存档,
+pv_yield_liaoning,营口理工学院屋顶光伏实际年发电量折算（3 MW，约 360 万 kWh）,1200.0,kWh/kWp,B,prices_costs.csv,,,,,计算得出,
 pv_capex,工商业屋顶分布式光伏交钥匙单价(>250kW工业屋顶),3.0,CNY/Wp,B,tech_industry_params.csv,S068,S068.pdf,S068 第13页，表9,,原文已核对,
 pv_capex_distributed_avg,分布式光伏平均系统价格,2.9,CNY/Wp,B,tech_industry_params.csv,S068,S068.pdf,S068 第37页，表14,,原文已核对,不含增值税
 pv_module_price,晶硅组件典型价格,0.7,CNY/Wp,B,tech_industry_params.csv,S068,S068.pdf,第13页,f a 标准模块 晶体硅 最高价格 标准模块 晶体硅 一个典型的价格 标准模块 晶体硅 0.62元/W 0.98元/W 0.70元/W 分类/尺寸 典型应用和简要详情,原文已核对,
@@ -430,6 +472,8 @@ wh_elec_ambient,常温仓库单位面积用电（平均）,50.6,kWh/m2·yr,B,tec
 wh_elec_distribution,配送、分拨中心单位面积用电（平均）,63.5,kWh/m2·yr,B,tech_industry_params.csv,S131,S131.pdf,S131 表C22,,由原文换算,原单位 kWh/平方英尺 ×10.764
 wh_elec_cold,冷藏仓库单位面积用电（平均）,318.6,kWh/m2·yr,B,tech_industry_params.csv,S131,S131.pdf,S131 表C22,,由原文换算,原单位 kWh/平方英尺 ×10.764
 pv_yield_sichuan,成都屋顶光伏首年等效发电小时,850.0,kWh/kWp·yr,C,tech_industry_params.csv,,,,,估算，无原文,
+pv_yield_beijing,北京屋顶光伏首年等效发电小时,1300.0,kWh/kWp·yr,C,tech_industry_params.csv,,,,,估算，无原文,
+pv_yield_hubei,武汉屋顶光伏首年等效发电小时,1000.0,kWh/kWp·yr,C,tech_industry_params.csv,,,,,估算，无原文,
 zc_ef_grid,零碳园区核算用外购电排放因子（非绿电）,0.8325,tCO2/MWh,A,zero_carbon.csv,S095,S095.pdf,第4页,力、绿证绿电交易获取的可再生能源电力，电力排放因子计为 0；除此之外的电力，电力排放因子按照全国化石能源电力排放因 子（0.8325kgCO2/kWh）计算。园区用电应优先,原文已核对,
 zc_ef_heat,零碳园区核算用外购化石热力排放因子缺省值,0.11,tCO2/GJ,A,zero_carbon.csv,S095,S095.pdf,第5页,种类对应的热力排放因子。若园区受入送出的热力为 化石能源热力，则该部分热力排放因子可采用实测值或热力碳排放 因子缺省值（0.11 tCO2/GJ）；若园区受入送出的热力,原文已核对,
 zc_target_small,单位能耗碳排放目标（20万–100万吨标准煤园区）,0.2,tCO2/tce,A,zero_carbon.csv,S098,S098.pdf,第1页,附件3 国家级零碳园区建设指标体系（试行） 指标类型 指标名称 目标要求 核心指标 单位能耗碳排放 ≤0.2 吨/吨标准煤 （年综合能源消费量20~,原文已核对,
@@ -461,3 +505,6 @@ pv_extra_premium,车棚、空地光伏比屋顶贵的比例,30.0,%,C,zero_carbon
 ev_energy_ratio,电动货车耗电与柴油车耗能之比,0.35,-,C,zero_carbon.csv,,,,,估算，无原文,
 diesel_gj_per_l,柴油单位体积热量,0.0358,GJ/L,C,zero_carbon.csv,,,,,估算，无原文,
 diesel_price,柴油零售价,7.65,CNY/L,C,zero_carbon.csv,,,,,估算，无原文,
+ev_demand_exempt_until,集中式充换电设施免收需量（容量）电费的截止年份,2030.0,年,A,zero_carbon.csv,S132,S132.html,第六部分（十八）,,原文已核对,2030年前对实行两部制电价的集中式充换电设施用电免收需量（容量）电费
+bldg_hp_cop,建筑供暖用空气源热泵的全年能效比,3.0,-,C,zero_carbon.csv,,,,,估算，无原文,
+bldg_hp_hours,建筑供暖热泵年满负荷小时,2000.0,h/年,C,zero_carbon.csv,,,,,估算，无原文,

@@ -95,3 +95,37 @@ pv_mechanism_price_sichuan,electricity,四川光伏竞价机制电价（2025–2
 pv_market_price_sichuan,electricity,四川光伏余电市场价（保守值）,0.2,CNY/kWh,四川,2026,,,估计值：没有查到四川光伏市场成交均价，取机制电价竞价下限,,2026-12-14,C,需要用当地结算单替换
 ng_price_ind_sichuan,fuel_heat,成都非居民管道天然气价格,4.23,CNY/m3,成都,2025,3.78,4.23,成都燃气集团 非居民用气销售价格联动调整方案（2025-04-11 起）,https://www.cdgas.com/information/notice/1003188/index.html,2026-12-14,B,2026 年是否调整没有核实
 water_total_nonres_chengdu,water,成都非居民综合水价（含污水处理费1.40）,4.43,CNY/m3,成都,2025,,,百度知道回答，没有找到政府文件,https://zhidao.baidu.com/question/661049335198132165.html,2026-12-14,C,需要核实
+elec_tou_beijing_peak,electricity,北京两部制1-10千伏peak电价（2026年12月）,0.909927,CNY/kWh,北京,2026,,,能耀科技整理的 2026 年 12 月代理购电价格（未见公告原文）；时段与价比见 北京市发展和改革委员会 京发改规〔2023〕11号,https://www.nengy.net/data-price.html,2026-12-17,B,高峰上浮 60%，只有代理购电部分浮动
+elec_tou_beijing_flat,electricity,北京两部制1-10千伏flat电价（2026年12月）,0.674264,CNY/kWh,北京,2026,,,能耀科技整理的 2026 年 12 月代理购电价格（未见公告原文）；时段与价比见 北京市发展和改革委员会 京发改规〔2023〕11号,https://www.nengy.net/data-price.html,2026-12-17,B,
+elec_tou_beijing_valley,electricity,北京两部制1-10千伏valley电价（2026年12月）,0.438601,CNY/kWh,北京,2026,,,能耀科技整理的 2026 年 12 月代理购电价格（未见公告原文）；时段与价比见 北京市发展和改革委员会 京发改规〔2023〕11号,https://www.nengy.net/data-price.html,2026-12-17,B,低谷下浮 60%
+elec_tou_beijing_sharp,electricity,北京两部制1-10千伏sharp电价（2026年12月）,1.0356,CNY/kWh,北京,2026,,,能耀科技整理的 2026 年 12 月代理购电价格（未见公告原文）；时段与价比见 北京市发展和改革委员会 京发改规〔2023〕11号,https://www.nengy.net/data-price.html,2026-12-17,C,推算：高峰的浮动部分再上浮 20%，页面没有列出北京尖峰
+elec_tou_hubei_sharp,electricity,湖北两部制1-10(20)千伏sharp电价（2026年12月）,1.052119,CNY/kWh,湖北,2026,,,能耀科技整理的 2026 年 12 月代理购电价格（未见公告原文）；时段见 湖北省发展和改革委员会 鄂发改价管〔2024〕77号（转载）,https://www.nengy.net/data-price.html,2026-12-17,B,7、8月和12、1月的尖峰、低谷浮动比例不同，这里用平常月份的值
+elec_tou_hubei_peak,electricity,湖北两部制1-10(20)千伏peak电价（2026年12月）,0.847818,CNY/kWh,湖北,2026,,,能耀科技整理的 2026 年 12 月代理购电价格（未见公告原文）；时段见 湖北省发展和改革委员会 鄂发改价管〔2024〕77号（转载）,https://www.nengy.net/data-price.html,2026-12-17,B,7、8月和12、1月的尖峰、低谷浮动比例不同，这里用平常月份的值
+elec_tou_hubei_flat,electricity,湖北两部制1-10(20)千伏flat电价（2026年12月）,0.651528,CNY/kWh,湖北,2026,,,能耀科技整理的 2026 年 12 月代理购电价格（未见公告原文）；时段见 湖北省发展和改革委员会 鄂发改价管〔2024〕77号（转载）,https://www.nengy.net/data-price.html,2026-12-17,B,7、8月和12、1月的尖峰、低谷浮动比例不同，这里用平常月份的值
+elec_tou_hubei_valley,electricity,湖北两部制1-10(20)千伏valley电价（2026年12月）,0.431203,CNY/kWh,湖北,2026,,,能耀科技整理的 2026 年 12 月代理购电价格（未见公告原文）；时段见 湖北省发展和改革委员会 鄂发改价管〔2024〕77号（转载）,https://www.nengy.net/data-price.html,2026-12-17,B,7、8月和12、1月的尖峰、低谷浮动比例不同，这里用平常月份的值
+pv_mechanism_price_beijing,electricity,北京光伏机制电价（2026年度）,0.3598,CNY/kWh,北京,2026,,,京发改〔2025〕2052号，能耀科技整理,https://www.nengy.net/data-price.html,2026-12-17,B,
+elec_demand_charge_beijing,electricity,北京需量电价（估计）,40,CNY/kW·month,北京,2026,30,52,估计值：北京和湖北的公告没有查到，取已核实的四川 35、江苏 51.2 的中间值,,2026-12-17,C,需要用当地电费单替换
+elec_capacity_charge_beijing,electricity,北京容量电价（估计）,26,CNY/kVA·month,北京,2026,20,33,估计值：取四川 22、江苏 32 的中间值,,2026-12-17,C,需要用当地电费单替换
+elec_demand_charge_hubei,electricity,湖北需量电价（估计）,40,CNY/kW·month,湖北,2026,30,52,估计值：同北京,,2026-12-17,C,需要用当地电费单替换
+elec_capacity_charge_hubei,electricity,湖北容量电价（估计）,26,CNY/kVA·month,湖北,2026,20,33,估计值：同北京,,2026-12-17,C,需要用当地电费单替换
+ng_price_ind_beijing,fuel_heat,北京工商业管道天然气价格（城六区，2025年3月）,2.87,CNY/m3,北京,2026,2.63,2.87,京发改〔2024〕1652号，北京本地宝整理,https://m.bj.bendibao.com/zffw/367478.html,2026-12-17,C,2026 年是否调整没有核实
+ng_price_ind_hubei,fuel_heat,武汉非居民天然气价格（估计）,3.8,CNY/m3,武汉,2026,3.0,4.5,估计值：没有查到武汉价格,,2026-12-17,C,需要用当地燃气账单替换
+water_total_nonres_beijing,water,北京非居民综合水价（含污水处理费1.9，自2027年1月起）,8.9,CNY/m3,北京,2026,6,8.9,北京市发展改革委、财政局、水务局通知（2026年9月），搜索结果转引，没有读到原文,https://www.beijing.gov.cn/zhengce/gfxwj/202206/W020220609308035100161.pdf,2026-12-17,C,调价前的现行价格没有查到，这里取调价后的值
+water_total_nonres_hubei,water,武汉非居民综合水价（估计）,4.0,CNY/m3,武汉,2026,3.0,5.5,估计值：没有查到武汉价格,,2026-12-17,C,需要用当地水费单替换
+pv_market_price_beijing,electricity,北京光伏余电市场价（估计）,0.3,CNY/kWh,北京,2026,0.25,0.36,估计值：北京机制电价 0.3598 是上限,,2026-12-17,C,
+pv_market_price_hubei,electricity,湖北光伏余电市场价（估计）,0.3,CNY/kWh,湖北,2026,0.25,0.38,估计值：湖北 2026 年度光伏机制电价还在竞价,,2026-12-17,C,
+elec_tou_anhui_peak,electricity,安徽两部制1-10千伏peak电价（2026年5月，到户价）,1.0032,CNY/kWh,安徽,2026,,,国网安徽省电力有限公司 2026 年 5 月电价表（95598.cn 官方 PDF）,https://www.95598.cn/omg-static//omg-static/99304272167121337245300199,2026-12-17,A,5 月属春秋季（高峰价上浮 74%）；夏冬季上浮 84.3%，高峰价约高 7%；12 月第三方汇总价 1.1227（B）
+elec_tou_anhui_flat,electricity,安徽两部制1-10千伏flat电价（2026年5月，到户价）,0.6419,CNY/kWh,安徽,2026,,,国网安徽省电力有限公司 2026 年 5 月电价表（95598.cn 官方 PDF）,https://www.95598.cn/omg-static//omg-static/99304272167121337245300199,2026-12-17,A,
+elec_tou_anhui_valley,electricity,安徽两部制1-10千伏valley电价（2026年5月，到户价）,0.3402,CNY/kWh,安徽,2026,,,国网安徽省电力有限公司 2026 年 5 月电价表（95598.cn 官方 PDF）,https://www.95598.cn/omg-static//omg-static/99304272167121337245300199,2026-12-17,A,另有深谷 0.3029（仅节假日 11–15 点，试行），未单列
+elec_tou_anhui_sharp,electricity,安徽两部制尖峰电价（高峰价×1.2，推算）,1.20384,CNY/kWh,安徽,2026,,,皖发改价格〔2025〕302号：尖峰在高峰价基础上上浮 20%，仅 315 kVA 及以上两部制工业用户；本价格由 A 级高峰价推算,,2026-12-17,C,校园、机关不适用，仅为让价格表完整
+elec_demand_charge_anhui,electricity,安徽最大需量电价（2026年5月）,48.0,CNY/kW·month,安徽,2026,,,国网安徽省电力有限公司 2026 年 5 月电价表（95598.cn 官方 PDF）,https://www.95598.cn/omg-static//omg-static/99304272167121337245300199,2026-12-17,A,
+elec_capacity_charge_anhui,electricity,安徽变压器容量电价（2026年5月）,30.0,CNY/kVA·month,安徽,2026,,,国网安徽省电力有限公司 2026 年 5 月电价表（95598.cn 官方 PDF）,https://www.95598.cn/omg-static//omg-static/99304272167121337245300199,2026-12-17,A,
+water_total_nonres_anqing,water,安庆非居民水价（2025-11-01 起）,2.78,CNY/m3,安庆,2026,,,安发改价费〔2025〕219号，安庆师范大学通知转述（未读到文号原文）,https://www.aqnu.edu.cn/info/1061/1787821.htm,2026-12-17,B,没有说明是否含污水处理费（2016 年污水处理费 1.40，C）；这里按 2.78 取，可能偏低
+elec_tou_liaoning_peak,electricity,辽宁两部制1-10(20)千伏peak电价（2026年12月）,0.7003,CNY/kWh,辽宁,2026,,,能耀科技整理的 2026 年 12 月代理购电价格（未见公告原文）；时段见澎湃政务转载的辽宁省 2023 版分时政策（未读到文号）,https://www.nengy.net/data-price.html,2026-12-17,B,
+elec_tou_liaoning_flat,electricity,辽宁两部制1-10(20)千伏flat电价（2026年12月）,0.5497,CNY/kWh,辽宁,2026,,,同上,https://www.nengy.net/data-price.html,2026-12-17,B,
+elec_tou_liaoning_valley,electricity,辽宁两部制1-10(20)千伏valley电价（2026年12月）,0.3992,CNY/kWh,辽宁,2026,,,同上,https://www.nengy.net/data-price.html,2026-12-17,B,
+elec_tou_liaoning_sharp,electricity,辽宁两部制尖峰电价（高峰价×1.25，推算）,0.875375,CNY/kWh,辽宁,2026,,,辽宁分时政策：尖峰在高峰价基础上上浮 25%（澎湃政务转载）；本价格由 B 级高峰价推算,https://www.nengy.net/data-price.html,2026-12-17,C,
+elec_demand_charge_liaoning,electricity,辽宁需量电价（估计）,40.0,CNY/kW·month,辽宁,2026,30,52,估计值：没有读到辽宁公告，取已核实的四川 35、江苏 51.2 的中间值,,2026-12-17,C,需要用当地电费单替换
+elec_capacity_charge_liaoning,electricity,辽宁容量电价（估计）,26.0,CNY/kVA·month,辽宁,2026,20,33,估计值：同上,,2026-12-17,C,需要用当地电费单替换
+water_total_nonres_yingkou,water,营口非居民综合水价（自来水 3.0 估计 + 污水处理费 1.4）,4.4,CNY/m3,营口,2026,3.5,5.5,污水处理费 1.4：营发改收费〔2015〕552号（营口市住建局 2025-03-31 公示页，A）；自来水价没有查到，3.0 为估计,https://zjj.yingkou.gov.cn/govxxgk/zjj/2025-03-31/e6a0bc2f-26b5-49af-8,2026-12-17,C,需要用学校水费单替换
+pv_yield_liaoning,electricity,营口理工学院屋顶光伏实际年发电量折算（3 MW，约 360 万 kWh）,1200,kWh/kWp,辽宁,2021,1000,1300,《以科技为先导 努力建设节约型校园》（节约型公共机构示范案例）：3 MW 屋顶电站年发电约 360 万 kWh，折算得 1200；装机和发电量都来自该文,,2026-12-17,B,只有一个项目的实测折算，不代表辽宁平均

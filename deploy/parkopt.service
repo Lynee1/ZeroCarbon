@@ -1,0 +1,14 @@
+[Unit]
+Description=Park WEC platform (Streamlit)
+After=network.target
+
+[Service]
+User=parkopt
+WorkingDirectory=/opt/parkopt
+ExecStart=/opt/parkopt/.venv/bin/python -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --server.enableCORS false --server.enableXsrfProtection true
+Restart=always
+RestartSec=5
+MemoryMax=6G
+
+[Install]
+WantedBy=multi-user.target

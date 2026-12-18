@@ -17,17 +17,21 @@ ui.style()
 
 V = APP / "views"
 page = st.navigation({
-    "": [st.Page(V / "overview.py", title="项目总览", icon=":material/dashboard:", default=True)],
+    "总览": [st.Page(V / "portfolio.py", title="设施总览", icon=":material/domain:", default=True),
+           st.Page(V / "overview.py", title="项目总览", icon=":material/dashboard:")],
     "诊断": [st.Page(V / "baseline.py", title="用能用水现状", icon=":material/monitoring:")],
     "零碳园区": [
         st.Page(V / "zerocarbon.py", title="零碳园区核算", icon=":material/verified:"),
         st.Page(V / "boundaries.py", title="碳排放归谁", icon=":material/account_tree:"),
         st.Page(V / "screen.py", title="数字大屏", icon=":material/tv:"),
+        st.Page(V / "drill.py", title="楼栋下钻", icon=":material/location_city:"),
     ],
     "方案": [
         st.Page(V / "plan.py", title="投资方案", icon=":material/construction:"),
         st.Page(V / "finance.py", title="投资收益测算", icon=":material/payments:"),
         st.Page(V / "bill.py", title="电费怎么省", icon=":material/electric_bolt:"),
+        st.Page(V / "flex.py", title="充电与冷库", icon=":material/ev_station:"),
+        st.Page(V / "response.py", title="可调资源与响应", icon=":material/bolt:"),
         st.Page(V / "green.py", title="绿电怎么配", icon=":material/energy_savings_leaf:"),
         st.Page(V / "surplus.py", title="余电怎么用", icon=":material/battery_charging_full:"),
         st.Page(V / "pathway.py", title="减碳节水路径", icon=":material/trending_down:"),
@@ -37,7 +41,8 @@ page = st.navigation({
         st.Page(V / "sharing.py", title="成本分摊", icon=":material/handshake:"),
         st.Page(V / "settlement.py", title="收益结算", icon=":material/receipt_long:"),
     ],
-    "设置": [st.Page(V / "data.py", title="数据管理", icon=":material/database:")],
+    "设置": [st.Page(V / "data.py", title="数据管理", icon=":material/database:"),
+           st.Page(V / "evidence.py", title="证据链", icon=":material/fact_check:")],
 }, expanded=True)
 
 with st.sidebar:
@@ -68,6 +73,7 @@ except Exception as e:  # 用户文件可能有任何格式问题，统一给出
 st.session_state["_case"], st.session_state["_key"] = case, (digest, cp)
 st.session_state["_project"] = ui.display_name(case.name)
 st.session_state["_demo"] = up is None and path.parent.name == "cases"
+st.session_state["_persist"] = up is None            # 上传的数据不写服务器磁盘，结果也只留在本次会话
 if blocking and page.title != "数据管理":
     st.error("数据有问题，修正后才能计算：\n\n" + "\n".join(f"- {m}" for m in blocking))
     st.stop()

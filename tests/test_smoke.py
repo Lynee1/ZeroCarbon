@@ -273,8 +273,8 @@ def test_sensitivity(case):
     assert t["+30%"] > t["-30%"]                               # 气价越高，节能越值钱
 
 
-TITLES = {"bill": "电费怎么省", "green": "绿电怎么配", "boundaries": "碳排放归谁", "surplus": "余电怎么用", "zerocarbon": "零碳园区核算", "screen": "数字大屏", "overview": "项目总览", "baseline": "用能用水现状", "plan": "投资方案", "finance": "投资收益测算", "pathway": "减碳节水路径",
-          "robustness": "风险与敏感性", "sharing": "成本分摊", "settlement": "收益结算", "data": "数据管理"}
+TITLES = {"portfolio": "设施总览", "flex": "充电与冷库", "bill": "电费怎么省", "green": "绿电怎么配", "boundaries": "碳排放归谁", "surplus": "余电怎么用", "zerocarbon": "零碳园区核算", "screen": "数字大屏", "overview": "项目总览", "baseline": "用能用水现状", "plan": "投资方案", "finance": "投资收益测算", "pathway": "减碳节水路径",
+          "robustness": "风险与敏感性", "sharing": "成本分摊", "settlement": "收益结算", "data": "数据管理", "evidence": "证据链", "drill": "楼栋下钻", "response": "可调资源与响应"}
 
 
 def _app():
@@ -296,7 +296,7 @@ def test_page(view):
 def test_calculation_pages(view, button):
     at = _app()
     at.switch_page(f"views/{view}.py").run()
-    at.button(key=button).click().run()
+    at.button(key=button).click().run(timeout=1200)          # 成本分摊要解 31 个组合，单次约 20 秒，默认 3 秒/400 秒上限不够
     assert not at.exception, at.exception
     assert not at.error, [e.value for e in at.error]
     assert len(at.dataframe) >= 1
@@ -352,3 +352,264 @@ def test_two_users_at_once():
             "def go(c):\n    for o in SCENARIOS.values(): ok.append(run(c,opt=o)['ok'])\n"
             "ts=[threading.Thread(target=go,args=(c,)) for c in cs]\n[t.start() for t in ts];[t.join() for t in ts]\nassert len(ok)==8 and all(ok)")
     assert subprocess.run([sys.executable, "-c", code], cwd=ROOT, timeout=300).returncode == 0
+
+
+def test_ev_and_cold_flexibility():
+    """默认关闭时结果不变；打开后每天电量守恒，充电不超功率，冷库多制的冷量不为负，免基本电费使充电站基本电费为 0。"""
+    from dataclasses import replace
+    from parkopt.power import OFF
+    c = Case.from_excel(LOGISTICS)
+    b = replace(list(SCENARIOS.values())[0], basic="best")
+    r0 = run(c, opt=b)
+    assert run(c, opt=replace(b, ev=False, cold=False))["cost"] == pytest.approx(r0["cost"], rel=1e-9)
+    on = replace(list(SCENARIOS.values())[1], basic="best", ev=True, cold=True, ev_flex=0.6, cold_buffer_h=2.0)
+    r, r1 = run(c, opt=on), run(c, opt=replace(on, ev=False, cold=False))
+    assert r["cost"] <= r1["cost"] * 1.002
+    d = r["dispatch"]
+    ev = d[d["site"] == "charging"].groupby("day_type")[["移入", "移出"]].sum()
+    assert ev["移入"].to_numpy() == pytest.approx(ev["移出"].to_numpy(), abs=1e-3)
+    de = c.hourly("charging", "elec_MWh")
+    x = d[d["site"] == "charging"]
+    assert all(de[(a, h)] + i - o <= 1500 + 1e-6 for a, h, i, o in zip(x["day_type"], x["hour"], x["移入"], x["移出"]))
+    cd = d[d["site"] == "cold"].groupby("day_type")[["移入", "移出"]].sum()
+    assert (cd["移入"] - cd["移出"]).min() >= -1e-6                     # 冷库有散失，多制的冷不会凭空变多
+    ex = run(c, opt=replace(on, ev_exempt=True))
+    assert ex["basic"]["charging"]["费用"] == 0 and ex["cost"] <= r["cost"] * 1.002
+
+
+def test_flex_page_needs_logistics_case():
+    """充电与冷库页：食品园没有标注，只提示；物流园能算出结果。"""
+    at = _app()
+    at.switch_page("views/flex.py").run()
+    assert not at.exception
+    assert not [b for b in at.button if b.key == "fx_run"] and at.info
+    box = at.selectbox(key="case_file")
+    at = box.select([o for o in box.options if "物流" in o][0]).run()
+    at.switch_page("views/flex.py").run()
+    at.button(key="fx_run").click().run()
+    assert not at.exception and not at.error, (at.exception, [e.value for e in at.error])
+    assert len(at.dataframe) >= 1
+
+
+# ---------------- 设施类型、校园和机关示范、检查与存档 ----------------
+CASES = {n: DEMO.with_name(f"{n}.xlsx") for n in ("demo_food_park_jiangsu", "demo_logistics_park_chengdu", "demo_campus_wuhan", "demo_gov_beijing",
+                                                         "real_hangzhou_digital_energy_port", "real_anqing_normal_university", "real_yingkou_institute_of_technology", "real_goldwind_yizhuang_park", "real_qingdao_university_hospital")}
+
+
+@pytest.mark.parametrize("name", CASES)
+def test_quick_stats_match_account(name):
+    """首页不用求解器算出的碳排放和折标煤，要和核算页（先求解现状）完全一致。"""
+    from parkopt.portfolio import quick_stats
+    from parkopt.zerocarbon import account
+    c = Case.from_excel(CASES[name])
+    q, a = quick_stats(c), account(c, run(c, opt=SCENARIOS["S0 现状（不投资）"]))
+    assert q["碳排放 t"] == pytest.approx(a["co2"], rel=1e-6) and q["折标煤 tce"] == pytest.approx(a["tce"], rel=1e-6)
+
+
+@pytest.mark.parametrize("name,kind", [("demo_campus_wuhan", "校园"), ("demo_gov_beijing", "政府机关")])
+def test_new_cases_match_source(name, kind):
+    """校园和机关示范：用电、位置法排放和综合能耗要与 Park Monitor 资料的总量一致。"""
+    c = Case.from_excel(CASES[name])
+    assert c.facility_type == kind and c.floor_area() > 1e5
+    r = run(c, opt=SCENARIOS["S0 现状（不投资）"])
+    acc = c.accounting
+    extra = sum(float(x) for x in acc.loc[acc["status"] == "已填", "co2_t"].fillna(0))
+    assert r["use_MWh"] == pytest.approx(c.meta["anchor_use_MWh"], rel=1e-6)
+    assert r["emis"] + extra == pytest.approx(c.meta["anchor_co2e_t"], rel=2e-3)
+    from parkopt.zerocarbon import account
+    assert account(c, r)["tce"] == pytest.approx(c.meta["anchor_tce"], rel=0.05)
+
+
+def test_audit_catches_wrong_data():
+    """故意把一栋楼的用电改大 5%：检查必须报“不通过”，否则检查本身没用。"""
+    from parkopt.audit import FAIL, data_checks, mechanism
+    c = Case.from_excel(CASES["demo_campus_wuhan"])
+    r0 = run(c, opt=SCENARIOS["S0 现状（不投资）"])
+    assert not [x for x in data_checks(c, r0) if x["结果"] == FAIL]
+    c.annual.loc[c.annual["site_id"] == "teach", "elec_MWh"] *= 1.05
+    bad = [x["检查"] for x in data_checks(c, run(c, opt=SCENARIOS["S0 现状（不投资）"])) if x["结果"] == FAIL]
+    assert any("用电" in x for x in bad), bad
+
+
+def test_snapshot_helpers():
+    """存档脚本：案例引用的参数都能在参考库里找到，并带回原文编号和校验码。"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import update_workflow as uw
+    up, su = uw.used_params([CASES["demo_gov_beijing"], CASES["demo_campus_wuhan"]])
+    assert {"elec_tou_beijing_peak", "ef_grid_beijing_2023"} <= set(up["param_id"]) and len(su) > 5
+    assert (su["校验码一致"] != "否").all()
+
+
+def test_portfolio_page_and_open():
+    at = _app()
+    assert at.title[0].value == "设施总览" and len(at.metric) == 4
+    at.session_state["pf_type"] = "校园"
+    at.run()
+    box = at.selectbox(key="pf_pick")
+    assert len(box.options) >= 2 and all("校园" in o or "大学" in o or "学院" in o for o in box.options)     # 武汉示范 + 真实锚点的高校
+    box.select([o for o in box.options if "武汉" in o][0]).run()
+    at.button(key="pf_open").click().run()
+    assert str(at.session_state["case_file"]).endswith("demo_campus_wuhan.xlsx")
+
+
+# ---------------- 预处理与结果磁盘库 ----------------
+def test_store_roundtrip_and_invalidation(tmp_path, monkeypatch):
+    from parkopt import store
+    monkeypatch.setattr(store, "DIR", tmp_path)
+    assert store.load("abc" * 8, None, "bill") is None
+    store.save("abc" * 8, None, "bill", (0.1, "demand"), {"x": 1}, "pre")
+    v, params, at, kind = store.load("abc" * 8, None, "bill")
+    assert (v, params, kind) == ({"x": 1}, (0.1, "demand"), "pre")
+    store.save("abc" * 8, None, "bill", (0.2, "demand"), {"x": 2}, "last")           # 最近一次求解覆盖显示，预处理结果还在
+    assert store.load("abc" * 8, None, "bill")[0] == {"x": 2}
+    assert store.load("abc" * 8, 50.0, "bill") is None                                # 碳价不同：不是同一个问题
+    monkeypatch.setattr(store, "code_version", lambda: "changed")
+    assert store.load("abc" * 8, None, "bill") is None                                # 模型或参考数据变了：旧结果作废
+    monkeypatch.undo()
+    monkeypatch.setattr(store, "DIR", tmp_path)
+    (tmp_path / ("abc" * 8)[:16] / "bill.last.pkl.gz").write_bytes(b"broken")          # 损坏的文件当没有，不崩溃
+    assert store.load("abc" * 8, None, "bill")[3] == "pre"
+
+
+def test_page_defaults_match_precompute():
+    """页面控件的初始值必须和预处理用的默认参数一致，否则预算好的结果打开不了。"""
+    from parkopt import precompute as PC
+    for view, keys, name in [("bill", ("bl_shift", "bl_now"), "bill"),
+                             ("green", ("gr_direct", "gr_extra", "gr_cert", "gr_trade", "gr_price"), "green"),
+                             ("pathway", ("path_metric", "path_n"), "pareto")]:
+        at = _app()
+        at.switch_page(f"views/{view}.py").run()
+        want = PC.defaults(at.session_state["_case"])[name]                  # 用应用当前打开的案例
+        assert tuple(at.session_state[k] for k in keys) == want, view
+    at = _app()
+    at.switch_page("views/surplus.py").run()
+    assert (tuple(sorted(at.session_state["sp_scale"])), at.session_state["sp_price"]) == PC.defaults(at.session_state["_case"])["surplus"]
+
+
+def test_precomputed_scenarios_skip_solving(tmp_path, monkeypatch):
+    """预处理过的案例，页面打开不再现场求解。"""
+    import streamlit as st
+    from parkopt import precompute as PC, store
+    monkeypatch.setattr(store, "DIR", tmp_path)
+    PC.precompute(DEMO, only=["scenarios"], log=lambda *_: None)
+    assert store.load(store.file_digest(DEMO), None, "scenarios")[3] == "pre"
+    st.cache_data.clear()
+    def boom(*a, **k):
+        raise RuntimeError("不应现场求解")
+    monkeypatch.setattr(PC, "scenarios", boom)
+    at = _app()
+    at.selectbox(key="case_file").set_value(DEMO).run()                       # 选中预处理过的案例
+    at.switch_page("views/plan.py").run()
+    assert not at.exception, at.exception
+    assert len(at.dataframe) >= 1                                            # 页面真的出了内容
+    # 没预处理过的案例才会现场求解（反向验证，防止测试空转）
+    st.cache_data.clear()
+    other = ROOT / "data" / "cases" / "demo_logistics_park_chengdu.xlsx"
+    at = _app()
+    at.selectbox(key="case_file").set_value(other).run()
+    at.switch_page("views/plan.py").run()
+    assert at.exception
+
+
+# ---------------- 真实锚点案例 ----------------
+REAL = {  # 案例 → (资料里的总用电 MWh, 资料里已有光伏 kWp 合计, 设施类型)
+    "real_hangzhou_digital_energy_port": (5727.0 / 0.129, 5750.0, "工业园区"),
+    "real_anqing_normal_university": (24015.48, 125.0, "校园"),
+    "real_yingkou_institute_of_technology": (2847.458, 3000.0, "校园"),
+    "real_goldwind_yizhuang_park": (15000.0, 65.0, "工业园区"),
+    "real_qingdao_university_hospital": (75014.897, 0.0, "医院"),
+}
+
+
+@pytest.mark.parametrize("name", REAL)
+def test_real_cases_match_published_totals(name):
+    """真实锚点案例：总用电和已有光伏要与公开资料一致；审计没有“不通过”；有来源说明。"""
+    from parkopt.audit import FAIL, audit_case
+    use, pv, kind = REAL[name]
+    c = Case.from_excel(CASES[name])
+    assert c.annual["elec_MWh"].sum() == pytest.approx(use, rel=1e-6)
+    assert float(c.sites["pv_existing_kWp"].sum()) == pytest.approx(pv, rel=1e-6)
+    assert c.facility_type == kind and "真实锚点" in str(c.meta.get("note", ""))
+    assert not [r for r in audit_case(CASES[name])["rows"] if r["结果"] == FAIL]
+
+
+def test_qingdao_fuel_matches_published():
+    """青岛大学附属医院：天然气 1,469,293 m³ 如数进优化（×0.0389 GJ/Nm3 ×0.9），外购热力 64,317 GJ + 蒸汽折算进核算。"""
+    c = Case.from_excel(CASES["real_qingdao_university_hospital"])
+    assert c.annual[["steam_GJ", "lt_heat_GJ"]].to_numpy().sum() == pytest.approx(1_469_293 * 0.0389 * 0.9, rel=1e-3)
+    h = c.accounting.set_index("item_id").loc["heat_in"]
+    assert h["activity"] == pytest.approx(64_317 + 4327 * 29.3076, rel=1e-3) and h["unit"] == "GJ"
+
+
+def test_anqing_fuel_matches_published():
+    """安庆师范的天然气 161,595 m³ 要如数进到核算里（按 38.9 MJ/Nm3 折 6,286 GJ）。"""
+    c = Case.from_excel(CASES["real_anqing_normal_university"])
+    assert c.annual[["steam_GJ", "lt_heat_GJ"]].to_numpy().sum() == pytest.approx(161_595 * 0.0389 * 0.9, rel=1e-3)
+
+
+def test_evidence_ledger_and_pack():
+    """证据链：每个参数都有分级；带 [参考库编号] 的能追到原文链接；证据包的整包哈希能复算。"""
+    import hashlib, json
+    from parkopt import evidence as EV
+    from parkopt.case import Case
+    case = Case.from_excel(ROOT / "data" / "cases" / "real_anqing_normal_university.xlsx")
+    df = EV.ledger(case)
+    assert set(df["分级"]) <= set(EV.GRADE.values()) and len(df) > 50
+    linked = df[(df["参考库编号"] != "") & df["可信度"].isin(["A", "B"])]
+    assert len(linked) > 5 and (linked["原文链接"] != "").all(), "A/B 级参数必须带原文链接（C 级是假设，可以没有）"
+    dep = EV.dependencies(df)
+    assert (dep["依赖参数"] > 0).all() and (dep["已核实"] + dep["可信二手"] + dep["假设"] == dep["依赖参数"]).all()
+    blob = json.loads(EV.pack("t", "ab" * 32, None, "v1", [], df, {"invest": 1.0}))
+    h = blob.pop("pack_sha256")
+    raw = json.dumps(blob, ensure_ascii=False, sort_keys=True, default=str).encode()
+    assert hashlib.sha256(raw).hexdigest() == h
+
+
+SCEN = {"scenario_mall_guangzhou": "商业综合体", "scenario_hotel_chengdu": "酒店", "scenario_datacenter_nanjing": "数据中心", "scenario_container_port_ningbo": "港口"}
+
+
+@pytest.mark.parametrize("name", SCEN)
+def test_scenario_cases_are_labelled_and_pass_audit(name):
+    """情景模拟案例：必须写明“情景模拟、不是真实对象”，不能带资料锚点；审计没有“不通过”；类型能在总览里分组。"""
+    from parkopt.audit import FAIL, audit_case
+    from parkopt.portfolio import TYPES
+    p = DEMO.with_name(f"{name}.xlsx")
+    c = Case.from_excel(p)
+    assert c.facility_type == SCEN[name] and c.facility_type in TYPES
+    assert "情景模拟" in str(c.meta["note"]) and "不是真实对象" in str(c.meta["note"])
+    assert not any(k.startswith("anchor_") for k in c.meta), "情景案例不能冒充资料锚点"
+    assert (c.sites["quality"].astype(str) == "C").all()
+    assert not [r for r in audit_case(p)["rows"] if r["结果"] == FAIL]
+
+
+def test_drill_matches_model_totals(case, two):
+    """楼栋下钻：每栋楼拆开后的购电、碳排放合计要等于模型总数；月度合计等于年度；日历 365 天。"""
+    from parkopt import drill as D
+    for r in two:
+        t = D.site_totals(case, r)
+        assert t["购电 MWh"].sum() == pytest.approx(r["ledger"]["购电 MWh"].sum(), rel=1e-6)
+        assert t["范围2 t"].sum() == pytest.approx(t["购电 MWh"].sum() * case.info("ef_grid_tCO2_per_MWh"), rel=1e-6)
+        assert 0 < t["碳排放 t"].sum() <= r["emis"] * (1 + 1e-9)          # 污水厂和甲烷不属于楼栋，所以楼栋合计不超过模型总排放
+    s = case.enterprises[0]
+    df = D.daily(case, two[0], s, "购电 kWh")
+    assert len(df) == 365 and D.monthly(df).sum() == pytest.approx(df["v"].sum())
+    ann = D.site_totals(case, two[0]).set_index("site").at[s, "购电 MWh"] * 1000
+    assert df["v"].sum() == pytest.approx(ann, rel=1e-6)
+
+
+def test_response_simulation_is_bounded(case, two):
+    """紧急响应：指令不超过目标、不超过各楼可调容量和电网购电量；净收益 = 补贴 + 少付 − 补回。"""
+    from parkopt import response as RS
+    plan = two[1]
+    adj = RS.adjustable(case, plan)
+    assert (adj["可调 kW"] >= 0).all() and (adj["额定 kW"] > 0).all()
+    day = plan["dispatch"].groupby(["day_type", "hour"])["购电"].sum().groupby("day_type").max().idxmax()
+    x = RS.simulate(case, plan, adj, day, 18, 2, 10 ** 9, 3.0)       # 目标大得做不到：只能调出可调的上限，剩下的记为缺口
+    c = x["commands"]
+    assert x["delivered_kw"] == pytest.approx(c["指令 kW"].sum()) and x["short_kw"] > 0
+    cap = adj.set_index("site")["可调 kW"]
+    assert all(c.groupby("楼栋")["指令 kW"].sum()[s] <= cap[s] + 1e-6 for s in c["楼栋"].unique())
+    assert (c["净收益 元"] - (c["补贴 元"] + c["少付电费 元"] - c["补回电费 元"])).abs().max() < 1e-6
+    small = RS.simulate(case, plan, adj, day, 18, 2, 50.0, 3.0)
+    assert small["short_kw"] == 0 and small["delivered_kw"] == pytest.approx(50.0)
+    assert (small["plan"].iloc[18:20] <= small["baseline"].iloc[18:20] + 1e-9).all()

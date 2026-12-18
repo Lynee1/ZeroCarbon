@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import io
 import sys
+import time
 import tomllib
 from dataclasses import replace
 from html import escape
@@ -17,13 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from parkopt import Case, SCENARIOS, run  # noqa: E402
+from parkopt import Case, SCENARIOS, precompute as PC, run, store as DISK  # noqa: E402
 from parkopt.finance import FinanceInputs  # noqa: E402
-from parkopt.allocation import allocate  # noqa: E402
-from parkopt.pareto import pareto  # noqa: E402
-from parkopt.sensitivity import sweep, tornado  # noqa: E402
-from parkopt.power import green_mix, optimize_bill  # noqa: E402
-from parkopt.surplus import compare  # noqa: E402
+from parkopt.sensitivity import sweep  # noqa: E402
+from parkopt.portfolio import quick_stats  # noqa: E402
 
 BRAND = tomllib.loads((ROOT / "config" / "brand.toml").read_text(encoding="utf-8"))
 TEMPLATE = ROOT / "data" / "templates" / "园区数据填报模板.xlsx"
@@ -47,6 +45,40 @@ def case_files() -> list[Path]:
 @st.cache_resource(max_entries=8, ttl=3600, show_spinner="读取案例…")
 def _load(digest: str, _data: bytes, name: str) -> Case:
     return Case.from_excel(io.BytesIO(_data), name=name)
+
+
+@st.cache_data(show_spinner="读取全部项目…", max_entries=4, ttl=3600)
+def _portfolio(sig: tuple):
+    out = []
+    for p in case_files():
+        try:
+            out.append({"path": p, "stats": quick_stats(Case.from_excel(p))})
+        except Exception:
+            continue                                   # 打不开的文件在“数据管理”页提示，这里跳过
+    return out
+
+
+def portfolio_rows() -> list:
+    return _portfolio(tuple((str(p), p.stat().st_mtime_ns) for p in case_files()))
+
+
+def open_project(path: str) -> None:
+    """首页点“进入这个项目”：切换侧栏的项目选择（回调里改状态，下一次运行生效）。"""
+    st.session_state["case_file"] = Path(path)
+    st.session_state["_opened"] = True
+
+
+@st.cache_data(show_spinner="正在求解现状和全部措施，约 20 秒…", max_entries=8, ttl=3600)
+def _two(path: str, mtime: int):
+    case = Case.from_excel(path)
+    hit = DISK.load(DISK.file_digest(path), None, "scenarios")        # 预处理好的结果，直接用
+    if hit:
+        return case, hit[0][S0], hit[0][S3]
+    return case, run(case, opt=SCENARIOS[S0]), run(case, opt=SCENARIOS[S3])
+
+
+def two_scenarios(path: str):
+    return _two(path, Path(path).stat().st_mtime_ns)
 
 
 def load_case(data: bytes, name: str) -> tuple[Case, str]:
@@ -88,13 +120,24 @@ def rename_sites(df: pd.DataFrame, case: Case, cols=("企业", "位置", "联盟
 
 # ---------------- 计算（按案例内容缓存） ----------------
 @st.cache_data(show_spinner="正在求解四个投资情景，约 10–20 秒…", max_entries=16, ttl=24 * 3600)
-def _scenarios(_case, key):
-    return {n: run(_case, opt=replace(o, carbon_price=key[1])) for n, o in SCENARIOS.items()}
+def _scenarios(_case, key, persist):
+    if persist and (hit := DISK.load(key[0], key[1], "scenarios")):      # 预处理或上次算好的，不再求解
+        return hit[0]
+    t = time.time()
+    res = PC.scenarios(_case, key[1])
+    if persist:
+        DISK.save(key[0], key[1], "scenarios", (), res, "last", time.time() - t)
+    return res
+
+
+def persist() -> bool:
+    """上传的数据不落服务器磁盘；示范案例和本机案例的结果可以存。"""
+    return bool(st.session_state.get("_persist", False))
 
 
 def scenarios() -> dict:
     case, key = ctx()
-    res = _scenarios(case, key)
+    res = _scenarios(case, key, persist())
     bad = [SHORT[n] for n, r in res.items() if not r["ok"]]
     if bad:
         st.error(f"以下情景没有求出可行方案：{'、'.join(bad)}。请先到“数据管理”页检查案例数据。")
@@ -107,17 +150,15 @@ def full_options():
 
 
 def compute_pareto(n: int, metric: str):
-    return pareto(ctx()[0], n, base=full_options(), metric=metric)
+    return PC.pareto_task(ctx()[0], ctx()[1][1], n, metric)
 
 
 def compute_allocation(progress):
-    names = zh_names(ctx()[0])
-    return allocate(ctx()[0], full_options(),
-                    progress=lambda f, S: progress(f, "正在计算：" + "、".join(names.get(s, s) for s in S)))
+    return PC.alloc(ctx()[0], ctx()[1][1], progress, zh_names(ctx()[0]))
 
 
 def compute_tornado(pct: float, progress):
-    return tornado(ctx()[0], full_options(), pct, progress=lambda f, t: progress(f, f"正在计算：{t}"))
+    return PC.tor(ctx()[0], ctx()[1][1], pct, progress)
 
 
 def compute_sweep(factor: str, mults: list[float], progress):
@@ -125,25 +166,56 @@ def compute_sweep(factor: str, mults: list[float], progress):
 
 
 def compute_surplus(scales: list[float], price: float, progress):
-    return compare(ctx()[0], scales, price, full_options(), progress)
+    return PC.surplus(ctx()[0], ctx()[1][1], scales, price, progress)
 
 
 def compute_bill(shift: float, now: str, progress):
-    return optimize_bill(ctx()[0], shift, now, full_options(), progress)
+    return PC.bill(ctx()[0], ctx()[1][1], shift, now, progress)
+
+
+def compute_flex(flex: float, buffer_h: float, progress):
+    return PC.flex(ctx()[0], ctx()[1][1], flex, buffer_h, progress)
 
 
 def compute_green(direct: float, extra: float, certs: bool, trade: float, cert: float, progress):
-    return green_mix(ctx()[0], direct=direct, pv_extra=extra, certs=certs, trade=trade, cert=cert, base=full_options(), progress=progress)
+    return PC.green(ctx()[0], ctx()[1][1], direct, extra, certs, trade, cert, progress)
+
+
+PERSIST = {"tornado", "sweep", "alloc", "pareto", "bill", "green", "surplus", "flex"}   # 这些结果存磁盘，刷新页面、换人打开都还在
+
+
+def _find(name: str):
+    """先看本次会话，再看磁盘库。返回 (值, 当时的参数, 算于何时) 或 None。"""
+    key = ctx()[1]
+    hit = st.session_state.get("_results", {}).get(name)
+    if hit and hit[0][0] == key:
+        return hit[1], hit[0][1], hit[2] if len(hit) > 2 else None
+    if persist() and name in PERSIST and (d := DISK.load(key[0], key[1], name)):
+        return d[0], d[1], d[2]
+    return None
 
 
 def stored(name: str, params: tuple = ()):
-    """取本次会话里算过的结果；案例、碳价或参数变了就视为没算过。"""
-    hit = st.session_state.get("_results", {}).get(name)
-    return hit[1] if hit and hit[0] == (ctx()[1], params) else None
+    """参数完全一致的结果；没有就返回 None。"""
+    f = _find(name)
+    return f[0] if f and f[1] == params else None
 
 
-def store(name: str, value, params: tuple = ()):
-    st.session_state.setdefault("_results", {})[name] = ((ctx()[1], params), value)
+def latest(name: str, params: tuple = ()):
+    """最近一次求解的结果：参数不同也照样显示，并提示“这不是按当前设置算的”。返回 (结果, 它用的参数)。"""
+    f = _find(name)
+    if f is None:
+        return None, params
+    if f[1] != params:
+        st.caption(f"当前显示的是{'（' + f[2] + '）' if f[2] else ''}上次求解的结果，参数和上面的设置不同。要按现在的设置计算，请点按钮。")
+    return f[0], f[1]
+
+
+def store(name: str, value, params: tuple = (), secs: float = 0.0):
+    now = time.strftime("%Y-%m-%d %H:%M")
+    st.session_state.setdefault("_results", {})[name] = ((ctx()[1], params), value, now)
+    if persist() and name in PERSIST:
+        DISK.save(ctx()[1][0], ctx()[1][1], name, params, value, "last", secs)
 
 
 def run_with_progress(fn, *args):
@@ -235,7 +307,7 @@ def table(df: pd.DataFrame, digits: int = 1, **kw):
     st.dataframe(df.round(digits), hide_index=True, width="stretch", column_config=cfg, placeholder="—", **kw)
 
 
-def chart(fig: go.Figure, height: int = 340, legend: bool = True, unit: str = "", key: str | None = None):
+def chart(fig: go.Figure, height: int = 340, legend: bool = True, unit: str = "", key: str | None = None, select: bool = False):
     """统一样式。unit 写在图左上角，代替旋转的纵轴标题。"""
     fig.update_layout(
         height=height, margin=dict(l=8, r=16, t=44, b=8), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
@@ -250,7 +322,7 @@ def chart(fig: go.Figure, height: int = 340, legend: bool = True, unit: str = ""
     if unit:
         fig.add_annotation(text=unit, x=0, y=1.02, xref="paper", yref="paper", xanchor="left", yanchor="bottom",
                            showarrow=False, font=dict(color=INK2, size=12))
-    st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False}, key=key)
+    return st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False}, key=key, on_select="rerun" if select else "ignore", selection_mode="points")
 
 
 def bar(x, y, name="", color=BLUE, horizontal=False, text=None, digits=0) -> go.Bar:

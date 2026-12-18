@@ -92,6 +92,29 @@ def optimize_bill(case, shift: float = 0.1, now: str = "demand", base: Options |
             "joint": joint, "overlap": free + inv - joint, "bills": {n: bills(case, res[n]) for n in (names[0], names[3], names[4])}}
 
 
+def flex_compare(case, ev_flex: float = 0.6, buffer_h: float = 2.0, base: Options | None = None, progress=None) -> dict:
+    """充电站和冷库的灵活性：都在投资优化里算，再逐项打开，看各自多省多少。
+
+    基本电费都用“按容量和按最高功率里选便宜的”，因为充电站的功率受变压器限制。
+    """
+    b = replace(base or Options(), basic="best", ev_flex=ev_flex, cold_buffer_h=buffer_h)
+    plans = [("现状，不投资", replace(b, **OFF)), ("只做投资", b), ("再加充电站优化", replace(b, ev=True)), ("再加冷库蓄冷", replace(b, cold=True)),
+             ("充电站和冷库都做", replace(b, ev=True, cold=True)), ("再加免基本电费", replace(b, ev=True, cold=True, ev_exempt=True))]
+    res = {}
+    for i, (n, o) in enumerate(plans):
+        if progress:
+            progress(i / len(plans), n)
+        res[n] = _must(run(case, opt=o), n)
+    names, c = [n for n, _ in plans], {n: r["cost"] / 1e4 for n, r in res.items()}
+    table = pd.DataFrame([{"方案": n, "年总成本 万元": c[n], "比只做投资多省 万元": c[names[1]] - c[n], "电费 万元": r["costs"]["电费"] / 1e4, "总投资 万元": r["capex"] / 1e4,
+                           "储能 MWh": (r["capacities"].loc[r["capacities"]["技术"] == "储能", "容量"].sum() if len(r["capacities"]) else 0.0) / 1000,
+                           "挪动电量 MWh": r["shifted_MWh"], "碳排放 t": r["emis"]} for n, r in res.items()])
+    kinds = case.sites["flex"].astype(str) if "flex" in case.sites else pd.Series("", index=case.sites.index)
+    sites = {k: case.sites.loc[kinds == k, "site_id"].astype(str).tolist() for k in ("ev", "cold")}
+    return {"table": table, "results": res, "sites": sites, "saving_ev": c[names[1]] - c[names[2]], "saving_cold": c[names[1]] - c[names[3]],
+            "saving_both": c[names[1]] - c[names[4]], "saving_exempt": c[names[4]] - c[names[5]]}
+
+
 def green_mix(case, shares=(0.5, 0.7, 0.9, 1.0), direct: float = 0.5, pv_extra: float = 1.0, certs: bool = True, trade: float | None = None,
               cert: float | None = None, base: Options | None = None, progress=None) -> pd.DataFrame:
     """第一行是不设目标的最低成本方案，其余每行一个绿电比例。达不到的行标“做不到”。"""

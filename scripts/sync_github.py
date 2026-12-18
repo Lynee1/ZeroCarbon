@@ -16,7 +16,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parents[1]
 DST = SRC.parent / "park-wec-opt-github"
 EXCLUDE_DIRS = {".venv", "__pycache__", ".pytest_cache", "outputs", ".git", ".ipynb_checkpoints", ".streamlit_cache"}
-EXCLUDE_PATHS = {"data/private", "data/sources/files"}      # 原文有版权，只同步登记表
+EXCLUDE_PATHS = {"data/private", "data/sources/files", "data/results", "data/runs", "data/readings"}      # 原文有版权，只同步登记表
 EXCLUDE_FILES = ["*.pyc", "~$*", "*.tmp", ".DS_Store", "secrets.toml"]
 
 

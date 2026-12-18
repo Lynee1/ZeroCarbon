@@ -16,7 +16,7 @@ if c[2].button("开始计算", type="primary", width="stretch", key="bl_run"):
     out = ui.run_with_progress(ui.compute_bill, shift, now)
     if out:
         ui.store("bill", out, key)
-o = ui.stored("bill", key)
+o, key = ui.latest("bill", key)
 if o is None:
     st.info("要优化五次，约 1 分钟：现状、只错峰、再选计费方式、只做投资、全部一起做。")
 else:

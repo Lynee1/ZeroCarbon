@@ -2,7 +2,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import ui
-from parkopt.zerocarbon import roadmap
+from parkopt.zerocarbon import params, roadmap
 
 case, _ = ui.ctx()
 ui.header("零碳园区核算", "按国家级零碳园区的核算方法，算现在差多少、怎么达标")
@@ -31,6 +31,8 @@ note = "每一步的成本都是相对上一步的变化，负数表示省钱。
 if rm["last"] == "heat":
     note += (f"用热电气化按热泵 {case.info('steam_hp_capex', 4000):,.0f} 元/kW，如果按国外报价 {case.info('steam_hp_capex_high', 12000):,.0f} 元/kW，"
              f"投资是 {rm['capex_high'] / 1e4:,.0f} 万元，年成本变化 {rm['cost_high'] / 1e4:+,.0f} 万元。")
+elif rm["last"] == "district":
+    note += f"供暖电气化按空气源热泵能效比 {params()['bldg_hp_cop']:g} 计算，没有扣减热费。"
 else:
     note += "车辆电动化只比较油费和电费，没有算换车和充电桩的投资。"
 st.caption(note)

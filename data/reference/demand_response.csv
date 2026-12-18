@@ -1,0 +1,8 @@
+param_id,category,name_zh,value,unit,region,year,low,high,source,url,accessed,quality,note
+dr_price_jiangsu,demand_response,江苏削峰约定响应补贴（2–4 小时档，竞价最高价）,3.6,CNY/kWh,江苏,2024,3.0,4.8,江苏省电力需求响应实施细则（修订征求意见稿，媒体转述）,https://news.qq.com/rain/a/20240426A00VFV00,2026-12-18,B,征求意见稿不是终稿；0.5–1 小时档 4.8、1–2 小时档 4.2、4 小时以上 3.0；另有实时响应容量补贴 10 元/kW。2026 年快速响应申报上限直控型 15、自控型 10 元/kWh（苏发改规发〔2026〕1号，媒体转述）
+dr_price_zhejiang,demand_response,浙江约定型需求响应电量补贴,4.0,CNY/kWh,浙江,2025,,,2025年浙江省迎峰度夏电力需求侧管理工作实施方案（媒体转述）,https://www.escn.com.cn/news/show-2113851.html,2026-12-18,B,另有容量补贴 5 元/kW·日；省级官方原文没有读到；宁波前湾新区另有区级叠加补贴 2 元/kWh（搜索摘要，C）
+dr_price_guangdong,demand_response,广东灵活避峰需求响应价格（日前邀约出清价下限）,1.5,CNY/kWh,广东,2023,,4.5,广东省市场化需求响应实施细则（2023，媒体转述）,https://paper.people.com.cn/zgnyb/html/2023-05/29/content_25992869.htm,2026-12-18,B,2021 年试行方案出清价上限 4.5 元/kWh（搜索摘要，C）；虚拟电厂参与需求响应调节能力不低于 5 MW（搜索摘要，C）
+dr_price_wuhan,demand_response,武汉虚拟电厂精准响应补贴,3.0,CNY/kWh,湖北,2025,,,武汉市政府网站新闻（精准响应 1 小时，2025-07-08 约 1.5 万 kW 响应）,https://www.wuhan.gov.cn/sy/whyw/202507/t20250710_2618427.shtml,2026-12-18,B,湖北全省需求响应年度资金上限 2 亿元（单月 1 亿，媒体转述）；负荷型虚拟电厂可调能力不低于 10 MW
+dr_price_shenzhen,demand_response,深圳实时精准响应补贴,5.0,CNY/kWh,广东,2024,,,深圳市支持虚拟电厂加快发展的若干措施（深发改规〔2024〕4号）；5 元只见于搜索摘要，官网原文没有列单价,https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_11354577.html,2026-12-18,C,福田一次响应补贴 5.88 万元，补贴占 86%、蓄冷价差套利占 14%（科技日报，B）
+dr_price_shanghai,demand_response,上海虚拟电厂快速响应单价,6.0,CNY/kWh,上海,2025,,,媒体报道（2025-08-14 快速响应），该页面是否确指上海存疑,https://mcn.solarbe.com/news/20250827/50007057.html,2026-12-18,C,2025-08-14 最大响应负荷 116.27 万 kW（第一财经，B）；用户侧虚拟电厂实施方案 沪经信运〔2025〕407号 补贴条款没读到
+dr_price_default,demand_response,需求响应补贴通用情景值（没有查到本地价格时用）,2.0,CNY/kWh,全国,2026,1.0,4.0,取各省已查到价格（1.5–6.0 元/kWh）的偏低区间，情景假设,,2026-12-18,C,不是任何一个省的价格，只用来在没有本地资料时做量级演示

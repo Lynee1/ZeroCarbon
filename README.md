@@ -12,6 +12,8 @@ pip install -r requirements.txt
 
 python scripts/build_demo_case.py  # 由参考库生成示范园区案例（已生成过可跳过）
 python scripts/build_logistics_case.py  # 生成物流园示范案例
+python scripts/build_facility_cases.py  # 生成校园和政府机关示范案例
+python scripts/update_workflow.py "说明" --test --sync  # 每次更新：检查、存档、测试、同步
 python scripts/run_demo.py         # 跑全流程，结果在 outputs/
 streamlit run app/streamlit_app.py --server.address localhost   # 打开界面；Windows 可直接双击 start.bat
 python scripts/build_screen.py     # 只生成数字大屏，不用开服务器：outputs/<案例>/数字大屏.html
@@ -38,7 +40,9 @@ src/parkopt/           核心代码
   finance.py           税后收益测算：增值税、所得税、贷款、补助，企业自投或合同能源管理
   zerocarbon.py        零碳园区核算：国家口径的碳排放、指标和达标路径
   boundaries.py        三套核算边界：园区、运营方、企业
-  power.py             电费优化（错峰、计费方式、功率因数）和绿电组合
+  portfolio.py         设施总览：不求解，直接算各设施现状数字
+  audit.py             数据和机理检查
+  power.py             电费优化（错峰、计费方式、功率因数）、绿电组合、充电站和冷库的灵活性
   surplus.py           余电分析：自用、储能、上网、园区共享的比较和政策比例检查
   mv.py                M&V 基线回归与收益结算
   typical_days.py      8760 h 数据聚类成典型日
@@ -70,3 +74,9 @@ scripts/               生成案例、跑示范、生成模板和大屏、原文
 ## 说明
 
 示范园区是虚构的江苏食品饮料园区（啤酒、乳品、饮料、肉类加工 + 园区污水厂）。价格、排放因子来自官方公开文件；企业用能用水是按行业基准推算的，**不代表任何真实企业**。
+
+
+## 真实锚点案例与预处理
+
+- 4 个以真实公开数据为锚点的案例（杭州城北数字能源港、安庆师范大学、营口理工学院、金风亦庄智慧园区），见 `docs/09_真实锚点案例与预处理.md`。
+- 每个案例的默认结果事先算好存在 `data/results/`，页面直接读取；点“开始计算”后的新结果保留到下一次求解。`python scripts/precompute.py` 预算，`scripts/update_workflow.py --precompute` 更新时一并重算。

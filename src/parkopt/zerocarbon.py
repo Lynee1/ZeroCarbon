@@ -138,8 +138,25 @@ def roadmap(case, base: dict, plan: dict) -> dict:
              ("剩余电量换绿电", a2["co2"], a2["tce"], cost_green, 0.0, f"绿电 {a1['grid'] / 1000:,.1f} GWh/年，按环境溢价计"),
              ("用热电气化", c3, e3, cost_heat, capex, f"替代 {share:.0%} 的剩余燃气，新增绿电 {mwh / 1000:,.1f} GWh/年")]
     cost_high = cost_heat + extra_high * (crf(case.info("discount_rate"), 20) + 0.02)
-    kind = "heat"
-    if a2["gas_gj"] < 1:                                             # 没有燃气的园区（如物流园），最后一步是车辆电动化
+    kind, capex_high = "heat", None
+    tab = a2["table"].set_index("item_id")
+    dh = tab.loc["heat_in"] if "heat_in" in tab.index else None
+    dh_gj = float(dh["activity"]) if dh is not None and dh["status"] == "已核算" and dh["activity"] == dh["activity"] and dh["activity"] else 0.0
+    if a2["gas_gj"] < 1 and dh_gj > 0:                               # 靠外购热力供暖的机关和办公园区：最后一步是供暖电气化
+        kind, cap_kw = "district", 0.0
+        ef_h, tce_h = float(dh["co2_t"]) / dh_gj, float(dh["tce"]) / dh_gj
+        cop_b, hours = p["bldg_hp_cop"], p["bldg_hp_hours"]
+        e_gj = 1 / 3.6 / cop_b                                       # 每替代 1 GJ 热量要用多少 MWh
+        go = lambda x: (a2["co2"] - x * dh_gj * ef_h, a2["tce"] - x * dh_gj * tce_h + x * dh_gj * e_gj * ce)
+        hit = [x / 100 for x in range(101) if go(x / 100)[0] / go(x / 100)[1] <= a2["target"]]
+        share = hit[0] if hit else 1.0
+        (c3, e3), mwh = go(share), share * dh_gj * e_gj
+        cap_kw = share * dh_gj * 1000 / 3.6 / hours
+        capex = cap_kw * case.tech("hp", "capex_per_kW", 2000.0)
+        cost = mwh * (avg_price + case.info("green_premium_per_MWh", p["green_power_premium_jiangsu"])) + capex * (crf(case.info("discount_rate"), 20) + 0.02)
+        steps[-1] = ("供暖电气化", c3, e3, cost, capex, f"替代 {share:.0%} 的外购热力，新增绿电 {mwh / 1000:,.1f} GWh/年。没有扣减热费（没有查到本地热价），实际成本变化会更小")
+        capex_high, cost_high = capex, None
+    elif a2["gas_gj"] < 1:                                           # 没有燃气的园区（如物流园），最后一步是车辆电动化
         kind, capex, extra_high, cap_kw, cost_high = "fleet", 0.0, 0.0, 0.0, None
         tab = a2["table"].set_index("item_id")
         d_co2, d_tce = (float(tab.at["oil_mobile", k] or 0) for k in ("co2_t", "tce"))
@@ -156,6 +173,6 @@ def roadmap(case, base: dict, plan: dict) -> dict:
     t = pd.DataFrame(steps, columns=["步骤", "碳排放 t", "能耗 tce", "年成本变化 元", "投资 元", "说明"])
     t["单位能耗碳排放"] = t["碳排放 t"] / t["能耗 tce"]
     return {"table": t, "target": a2["target"], "share": share, "heat_kw": cap_kw, "last": kind,
-            "capex_high": capex + extra_high, "cost_high": cost_high, "reached": t["单位能耗碳排放"].iloc[-1] <= a2["target"] + 1e-6,
+            "capex_high": capex_high if capex_high is not None else capex + extra_high, "cost_high": cost_high, "reached": t["单位能耗碳排放"].iloc[-1] <= a2["target"] + 1e-6,
             "base": a0, "plan": a1, "green": a2}
 

@@ -15,7 +15,8 @@ if c[2].button("开始计算", type="primary", width="stretch", key="path_run"):
             ui.store("pareto", ui.compute_pareto(n, metric), p)
         except RuntimeError as e:
             st.error(f"计算没有完成：{e}")
-df = ui.stored("pareto", p)
+df, p = ui.latest("pareto", p)
+metric, n = p
 if df is None:
     st.info("选好目标，点“开始计算”。图上每个点都是一套完整的投资方案。")
     st.stop()

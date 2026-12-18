@@ -29,7 +29,8 @@ if c[2].button("开始比较", type="primary", width="stretch", key="sp_run", di
     out = ui.run_with_progress(ui.compute_surplus, sorted(scales), price)
     if out is not None:
         ui.store("surplus", out, key)
-d = ui.stored("surplus", key)
+d, key = ui.latest("surplus", key)
+scales = list(key[0])
 if d is None:
     st.info(f"每个装机倍数要比较 {len(WAYS)} 种处理方式，共约 1–2 分钟。")
 else:

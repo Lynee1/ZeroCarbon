@@ -55,6 +55,7 @@ class Case:
     tech_df: pd.DataFrame
     name: str = "case"
     accounting: pd.DataFrame | None = None      # 可选：模型之外的排放源和指标，见 zerocarbon.py
+    meta: dict = field(default_factory=dict)    # 可选：设施类型、城市、气候区、人数、总面积、核对用的资料总量（meta 工作表）
     _cache: dict = field(default_factory=dict, repr=False)
 
     # ---------- 读写 ----------
@@ -67,6 +68,8 @@ class Case:
             raise ValueError(f"案例文件缺少工作表：{missing}")
         c = cls(xl["info"], xl["sites"], xl["annual"], xl["daytypes"], xl["profiles"], xl["tech"],
                 name=name or Path(path).stem, accounting=xl.get("accounting"))
+        if "meta" in xl:
+            c.meta = {str(k): v for k, v in zip(xl["meta"]["key"], xl["meta"]["value"]) if k == k}
         for col in ("site_id", "carrier", "day_type"):
             if col in c.profiles:
                 c.profiles[col] = c.profiles[col].astype(str)
@@ -80,6 +83,8 @@ class Case:
                 df.to_excel(w, sheet_name=sheet, index=False)
             if self.accounting is not None:
                 self.accounting.to_excel(w, sheet_name="accounting", index=False)
+            if self.meta:
+                pd.DataFrame({"key": list(self.meta), "value": list(self.meta.values())}).to_excel(w, sheet_name="meta", index=False)
 
     # ---------- 访问 ----------
     def info(self, key: str, default: float | None = None) -> float:
@@ -137,6 +142,17 @@ class Case:
         """已有光伏在现状下当时用掉的电，MWh/年。"""
         k, pv = self.pv_existing(site), self.park_series("pv")
         return sum(self.days(t[0]) * min(v, k * pv[t]) for t, v in self.hourly(site, "elec_MWh").items()) / 1000 if k else 0.0
+
+    @property
+    def facility_type(self) -> str:
+        return str(self.meta.get("facility_type", "工厂与园区"))
+
+    def floor_area(self) -> float:
+        """建筑总面积 m²：优先 meta，其次 sites 里单位为 m² 的产量列。"""
+        if "floor_area_m2" in self.meta:
+            return float(self.meta["floor_area_m2"])
+        s = self.sites
+        return float(pd.to_numeric(s.loc[s["output_unit"].astype(str) == "m²", "annual_output"], errors="coerce").sum())
 
     def dist(self, a: str, b: str) -> float:
         """管线长度（m）：直线距离 × 1.3 的绕行系数，至少 50 m。"""

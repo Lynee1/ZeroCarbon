@@ -28,7 +28,8 @@ def payload(case, base: dict, plan: dict, title: str, demo: bool, inputs: Financ
     sites = []
     for x in case.sites.itertuples():
         s = str(x.site_id)
-        row = {"id": s, "name": x.name_zh, "x": float(x.x_m), "y": float(x.y_m), "roof": float(x.roof_area_m2), "wwtp": s == case.wwtp,
+        row = {"id": s, "name": x.name_zh, "x": float(x.x_m), "y": float(x.y_m), "roof": float(x.roof_area_m2), "wwtp": s == case.wwtp, "kind": str(x.kind) if "kind" in case.sites and str(x.kind) != "nan" else "",
+               "n": int(x.n_buildings) if "n_buildings" in case.sites and x.n_buildings == x.n_buildings else 1, "pv0": case.pv_existing(s),
                "plain": str(x.industry) == "物流" or (s == case.wwtp and case.tech("wwtp", "kWh_per_m3") == 0)}     # 没有储罐和水池
         if s != case.wwtp:
             row.update(product=f"{x.product} {x.annual_output:,.0f} {x.output_unit}/年", pv=cap("屋顶光伏", s), bess=cap("储能", s), hp=cap("余热热泵", s),

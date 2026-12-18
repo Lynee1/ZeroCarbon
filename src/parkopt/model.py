@@ -51,6 +51,11 @@ class Options:
     direct_share: float | None = None   # 直供绿电（光伏自用）占总用电的下限
     trade_price: float = 0.0            # 绿电交易环境溢价 元/MWh
     cert_price: float | None = None     # 绿证 元/MWh；None 表示不允许单独买绿证
+    ev: bool = False                    # 充电站按到离场时间优化充电（sites 表 flex 列写 ev 的站点）
+    ev_flex: float = 0.6                # 每小时最多有多大比例的充电可以延后或提前
+    ev_exempt: bool = False             # 集中式充换电设施免收基本电费（2030 年前，两部制用户）
+    cold: bool = False                  # 冷库在允许的温度范围内蓄冷（flex 列写 cold 的站点）
+    cold_buffer_h: float = 2.0          # 冷库可以提前或推后制冷的小时数（按平均负荷折算）
     objective: str = "cost"             # cost | emissions | water
     time_limit: float = 120.0
     mip_gap: float = 1e-3
@@ -235,11 +240,32 @@ def build_model(case: Case, members: list[str] | None = None, opt: Options | Non
     e_casc = case.tech("cascade", "pump_kWh_per_m3", 0.05)
     e_rw = case.tech("reuse", "pipe_pump_kWh_per_m3", 0.15)
 
-    # 错峰：同一天内挪动，总用电量不变
-    m.up = pyo.Var(m.E, m.T, within=NN, bounds=lambda m, s, d, h: (0, opt.shift * max(De[s][(d, k)] for k in range(24))))
-    m.dn = pyo.Var(m.E, m.T, within=NN, bounds=lambda m, s, d, h: (0, opt.shift * De[s][(d, h)]))
-    m.c_shift = pyo.Constraint(m.E, sorted({d for d, _ in T}), rule=lambda m, s, d:
+    # 错峰：同一天内挪动，总用电量不变。充电站和冷库有各自的规则（sites 表 flex 列）
+    kind = {s: str(case.sites.loc[case.sites["site_id"].astype(str) == s, "flex"].iloc[0]) if "flex" in case.sites else "" for s in E}
+    use_ev, use_cold = ({s: flag and kind[s] == k for s in E} for flag, k in ((opt.ev, "ev"), (opt.cold, "cold")))
+    days = sorted({d for d, _ in T})
+    dmax = {(s, d): max(De[s][(d, k)] for k in range(24)) for s in E for d in days}
+    ev_kw = {s: case.tech("ev", "charger_kW", 3 * max(De[s].values())) for s in E}
+    ev_av = {s: case._shape(s, "ev_avail") for s in E}
+    up_f, dn_f, loss = case.tech("cold", "up_frac", 0.4), case.tech("cold", "dn_frac", 0.6), case.tech("cold", "loss_per_h", 0.03)
+    cap_cold = {s: opt.cold_buffer_h * sum(wt[t] * De[s][t] for t in T) / sum(wt.values()) for s in E}
+
+    def up_ub(m, s, d, h):
+        if use_ev[s]:
+            return max(0.0, ev_kw[s] - De[s][(d, h)]) * ev_av[s].get((d, h), 1.0)
+        return up_f * dmax[s, d] if use_cold[s] else opt.shift * dmax[s, d]
+
+    def dn_ub(m, s, d, h):
+        return (opt.ev_flex if use_ev[s] else dn_f if use_cold[s] else opt.shift) * De[s][(d, h)]
+    m.up = pyo.Var(m.E, m.T, within=NN, bounds=lambda m, s, d, h: (0, up_ub(m, s, d, h)))
+    m.dn = pyo.Var(m.E, m.T, within=NN, bounds=lambda m, s, d, h: (0, dn_ub(m, s, d, h)))
+    m.c_shift = pyo.Constraint(m.E, days, rule=lambda m, s, d: pyo.Constraint.Skip if use_cold[s] else
         sum(m.up[s, d, h] - m.dn[s, d, h] for h in range(24)) == 0)
+    m.cs = pyo.Var(m.E, m.T, within=NN, bounds=lambda m, s, d, h: (0, cap_cold[s] if use_cold[s] else 0))   # 冷库多制的冷量，折算成电量
+    m.c_cs = pyo.Constraint(m.E, m.T, rule=lambda m, s, d, h: pyo.Constraint.Skip if not use_cold[s] else
+        m.cs[s, d, h] == (1 - loss) * m.cs[s, d, 23 if h == 0 else h - 1] + m.up[s, d, h] - m.dn[s, d, h])
+    m.c_evcap = pyo.Constraint(m.E, m.T, rule=lambda m, s, d, h: pyo.Constraint.Skip if not use_ev[s] else
+        De[s][(d, h)] + m.up[s, d, h] - m.dn[s, d, h] <= ev_kw[s])
 
     hp_el = lambda m, s, t: m.Qhp[s, t] / cop[s]
     m.c_elec = pyo.Constraint(m.E, m.T, rule=lambda m, s, d, h:
@@ -368,6 +394,12 @@ def build_model(case: Case, members: list[str] | None = None, opt: Options | Non
     m.zcap = pyo.Var(m.E, within=pyo.Binary)           # 1=按容量
     m.c_bas = pyo.ConstraintList()
     for s in E:
+        if opt.ev_exempt and kind[s] == "ev":
+            m.zcap[s].fix(0)
+            m.Bas[s].fix(0)
+            if opt.basic is not None:
+                m.c_bas.add(m.Pmax[s] <= 0.95 * transformer_kva(case, s)[0])
+            continue
         if opt.basic is None:
             m.zcap[s].fix(0)
             m.c_bas.add(m.Bas[s] >= 12 * dc * m.Pmax[s])

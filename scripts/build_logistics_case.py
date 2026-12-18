@@ -23,11 +23,11 @@ CE_SOURCE = 0.308                                  # 该资料用的电力折标
 
 # 建筑面积、屋顶面积（假设）；elec=None 表示由全年总量倒推
 UNITS = {
-    "warehouse": dict(name="高标仓 1–6 号", use="常温仓储", floor=150_000, roof=75_000, xy=(-350, 150), control="租户", water=14_000, kwh_m2=None),
-    "cold": dict(name="冷库 1–2 号", use="冷藏冷冻", floor=20_000, roof=20_000, xy=(350, 250), control="租户", water=16_000, kwh_m2="wh_elec_cold"),
-    "sorting": dict(name="分拣中心", use="快递分拣", floor=40_000, roof=20_000, xy=(300, -200), control="独立企业", water=12_000, kwh_m2="wh_elec_distribution"),
-    "charging": dict(name="车队充电站", use="货车和叉车充电", floor=3_000, roof=3_000, xy=(-50, -350), control="运营方", water=1_000, mwh=2000.0),
-    "office": dict(name="综合楼和维修间", use="办公、食堂、车辆维修", floor=7_500, roof=2_500, xy=(0, 50), control="运营方", water=17_000, mwh=600.0),
+    "warehouse": dict(kind="warehouse", n=6, name="高标仓 1–6 号", use="常温仓储", floor=150_000, roof=75_000, xy=(-350, 150), control="租户", water=14_000, kwh_m2=None),
+    "cold": dict(kind="cold", n=2, name="冷库 1–2 号", use="冷藏冷冻", flex="cold", floor=20_000, roof=20_000, xy=(350, 250), control="租户", water=16_000, kwh_m2="wh_elec_cold"),
+    "sorting": dict(kind="sorting", n=1, name="分拣中心", use="快递分拣", floor=40_000, roof=20_000, xy=(300, -200), control="独立企业", water=12_000, kwh_m2="wh_elec_distribution"),
+    "charging": dict(kind="charging", n=1, name="车队充电站", use="货车和叉车充电", flex="ev", floor=3_000, roof=3_000, xy=(-50, -350), control="运营方", water=1_000, mwh=2000.0),
+    "office": dict(kind="office", n=1, name="综合楼和维修间", use="办公、食堂、车辆维修", floor=7_500, roof=2_500, xy=(0, 50), control="运营方", water=17_000, mwh=600.0),
 }
 DAYTYPES = [("summer_wd", "夏季工作日", 66, "summer", True), ("summer_we", "夏季休息日", 26, "summer", False),
             ("winter_wd", "冬季工作日", 64, "winter", True), ("winter_we", "冬季休息日", 26, "winter", False),
@@ -54,6 +54,9 @@ def build_profiles() -> tuple[pd.DataFrame, pd.DataFrame]:
                 v = round(SEASON[u][idx[season]] * (1 if wd else WEEKEND[u]) * hour_shape(u, h), 4)
                 put(d, h, u, "elec", v, src, "C")
                 put(d, h, u, "water", v, src, "C")
+    for d, _, _, _, _ in DAYTYPES:
+        for h in range(24):
+            put(d, h, "charging", "ev_avail", 1.0 if h >= 19 or h < 7 or 11 <= h < 14 else 0.0, "假设：夜间回场和午休时车辆在站，其余时间在路上", "C")
     y = ref(["pv_yield_sichuan"], 850, "光伏年发电量", "kWh/kWp")
     sun = {"summer": (5.8, 19.2, 1.25), "winter": (7.5, 17.8, 0.5), "trans": (6.5, 18.6, 1.0)}
     raw = {d: [k * max(0.0, math.sin(math.pi * (h + 0.5 - a) / (b - a))) if a <= h + 0.5 <= b else 0.0 for h in range(24)]
@@ -63,11 +66,12 @@ def build_profiles() -> tuple[pd.DataFrame, pd.DataFrame]:
     tou = {k: dict(zip(g["hour"], g["period"])) for k, g in tou.groupby("province")}
     price = {k: ps.get(f"elec_tou_sichuan_{k}") for k in ("sharp", "peak", "flat", "valley")}
     at = lambda v, h: price[tou[f"sichuan:{v}"][h]]
+    ids = "".join(f"[elec_tou_sichuan_{k}]" for k in ("sharp", "peak", "flat", "valley"))
     for d, _, _, s, _ in DAYTYPES:
         for h in range(24):
             put(d, h, "_park", "pv", round(raw[d][h] * scale, 5), "形状为正弦假设；" + y["source"], "C")
             v = (62 * at("jul_aug", h) + 30 * at("sep", h)) / 92 if s == "summer" else at({"winter": "winter", "trans": "spring_autumn"}[s], h)
-            put(d, h, "_park", "price_elec", round(v, 5), "时段：川发改价格〔2025〕185号；电价：2026 年 12 月两部制 1-10 千伏。夏季为 7–9 月按天数平均，含 7、8 月尖峰", "B")
+            put(d, h, "_park", "price_elec", round(v, 5), f"时段：川发改价格〔2025〕185号；电价 {ids}，2026 年 12 月两部制 1-10 千伏。夏季为 7–9 月按天数平均，含 7、8 月尖峰", "B")
     dts = pd.DataFrame([{"day_type": d, "name_zh": n, "days": k, "source": "按四川分时电价的季节和 5:2 工作日比例划分", "quality": "C"} for d, n, k, _, _ in DAYTYPES])
     return dts, pd.DataFrame(rows)
 
@@ -79,16 +83,16 @@ def build_sites_annual() -> tuple[pd.DataFrame, pd.DataFrame]:
     sites, annual = [], []
     for u, x in UNITS.items():
         sites.append(dict(site_id=u, name_zh=x["name"], type="enterprise", industry="物流", product=x["use"], annual_output=x["floor"], output_unit="m²",
-                          x_m=x["xy"][0], y_m=x["xy"][1], roof_area_m2=x["roof"], boiler_eff=0.9, control=x["control"],
+                          x_m=x["xy"][0], y_m=x["xy"][1], roof_area_m2=x["roof"], boiler_eff=0.9, control=x["control"], flex=x.get("flex", ""), kind=x["kind"], n_buildings=x["n"],
                           pv_existing_kWp=PV_KWP if u == "warehouse" else 0, source=f"{SRC}；面积、坐标、控制方为假设" if u not in ("charging", "office") else "资料里看不到，假设",
                           quality="C", note="已有光伏 3,000 kWp 来自资料，装在哪几栋是假设" if u == "warehouse" else ""))
         annual.append(dict(site_id=u, elec_MWh=mwh[u], steam_GJ=0, lt_heat_GJ=0, lt_supply_T_C=60, water_P_m3=x["water"] * 0.5, water_U_m3=0, water_L_m3=x["water"] * 0.5,
                            ww_m3=x["water"] * 0.7, ww_cod_mgL=300, clean_effluent_m3=0, waste_heat_GJ=0, waste_heat_T_C=35,
                            source=f"用电：{how[u]}（{mwh[u] * 1000 / x['floor']:.0f} kWh/m²，合计等于资料的 17,179.4 MWh）；用水：假设", quality="C",
                            note="高标仓电耗在公开统计范围内" if u == "warehouse" else ""))
-    sites.append(dict(site_id="wwtp", name_zh="市政污水接口", type="wwtp", x_m=0, y_m=-450, roof_area_m2=0, boiler_eff=0, control="运营方", annual_output=0, pv_existing_kWp=0,
+    sites.append(dict(site_id="wwtp", name_zh="市政污水接口", type="wwtp", kind="", n_buildings=0, flex="", x_m=0, y_m=-450, roof_area_m2=0, boiler_eff=0, control="运营方", annual_output=0, pv_existing_kWp=0,
                       source="假设：生活污水排入市政管网，处理费含在水价里", quality="C"))
-    cols = ["site_id", "name_zh", "type", "industry", "product", "annual_output", "output_unit", "x_m", "y_m", "roof_area_m2", "boiler_eff", "control", "pv_existing_kWp", "source", "quality", "note"]
+    cols = ["site_id", "name_zh", "type", "industry", "product", "annual_output", "output_unit", "x_m", "y_m", "roof_area_m2", "boiler_eff", "control", "flex", "kind", "n_buildings", "pv_existing_kWp", "source", "quality", "note"]
     return pd.DataFrame(sites)[cols], pd.DataFrame(annual)
 
 
@@ -130,8 +134,13 @@ def main():
     tech = base.build_tech()
     off = (tech["tech_id"] == "wwtp")
     tech.loc[off, ["value", "source", "quality", "note"]] = [0.0, "污水进市政管网，处理费含在水价里", "C", ""]
+    extra = [("ev", "charger_kW", 1500.0, "kW", "充电站总充电功率", "假设：约 30 台 50 kW 桩"), ("cold", "up_frac", 0.4, "-", "冷库压缩机能多开的比例（相对最大负荷）", "假设"),
+             ("cold", "dn_frac", 0.6, "-", "冷库每小时最多能少开的比例", "假设：库温在允许范围内，不能全停"), ("cold", "loss_per_h", 0.03, "1/h", "多制的冷量每小时散失比例", "假设")]
+    tech = pd.concat([tech, pd.DataFrame([dict(tech_id=a, param=b, value=v, unit=u, name_zh=n, source=s, quality="C", note="") for a, b, v, u, n, s in extra])], ignore_index=True)
     case = Case(info, sites, annual, dts, prof, tech, name=NAME)
     case.accounting = build_accounting(sum(case.pv_existing_used(s) for s in case.enterprises))
+    case.meta = dict(facility_type="工厂与园区", city="成都", climate="夏热冬冷", floor_area_m2=float(sites["annual_output"].sum()), anchor_use_MWh=TOTAL_MWH, anchor_tce=TOTAL_TCE,
+                     anchor_co2e_t=TOTAL_T, note="物流园，骨架取自 Park Monitor 资料的蜀岫智慧物流园")
     out = ROOT / "data" / "cases" / f"{NAME}.xlsx"
     case.to_excel(out)
     print(f"已生成 {out}")

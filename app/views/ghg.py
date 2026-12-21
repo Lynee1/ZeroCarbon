@@ -87,6 +87,9 @@ st.markdown("### 范围 3：价值链（只披露）")
 f3 = ghg.factors3()
 if f3.empty:
     st.info("默认因子表还是空的。先自己填因子和出处，这样也能算；因子表补充后可以从下拉里直接选。")
+else:
+    st.caption(f"默认因子表有 {len(f3)} 条（建材、货运、废弃物、通勤、差旅、供水），每条带发布机构、文件、年份、网址和可信度；原文还没有存档核对，"
+               "多数是国家标准或地方碳普惠文件里读到的缺省值，有企业或产品自己的碳足迹数据时请优先用后者。没有的因子（如中国外购电上游、天然气上游、铁路和航班）会留空，请自行补充。")
 rk = f"_gh_s3_{key[0]}"
 cols3 = ghg.COLS3
 st.session_state.setdefault(rk, pd.DataFrame([{c: None for c in cols3}]).iloc[0:0])

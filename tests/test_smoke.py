@@ -273,7 +273,7 @@ def test_sensitivity(case):
     assert t["+30%"] > t["-30%"]                               # 气价越高，节能越值钱
 
 
-TITLES = {"portfolio": "设施总览", "flex": "充电与冷库", "bill": "电费怎么省", "green": "绿电怎么配", "boundaries": "碳排放归谁", "surplus": "余电怎么用", "zerocarbon": "零碳园区核算", "screen": "项目总览", "baseline": "用能用水现状", "plan": "投资方案", "finance": "投资收益测算", "pathway": "减碳节水路径",
+TITLES = {"portfolio": "设施总览", "flex": "充电与冷库", "bill": "电费怎么省", "green": "绿电怎么配", "boundaries": "碳排放归谁", "surplus": "余电怎么用", "zerocarbon": "零碳园区核算", "screen": "项目总览", "baseline": "用能用水现状", "plan": "减碳方案", "finance": "减碳方案测算", "pathway": "减碳节水路径",
           "robustness": "风险与敏感性", "carbon_sens": "降碳方案敏感性分析", "calc": "实时测算", "ghg": "温室气体盘查", "actions": "行动看板", "sharing": "平台内部交易系统", "settlement": "收益结算", "data": "数据安全与管理", "evidence": "证据链", "drill": "楼栋下钻", "response": "可调资源与响应"}
 
 

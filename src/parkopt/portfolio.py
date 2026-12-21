@@ -52,3 +52,18 @@ def quick_stats(case: Case) -> dict:
             "单位面积用电 kWh/m²": use * 1000 / area if area else None, "单位面积碳排 kg/m²": co2 * 1000 / area if area else None,
             "人均用电 kWh": use * 1000 / people if people else None, "已有光伏 kWp": sum(case.pv_existing(s) for s in case.enterprises),
             "目标": p["zc_target_large"] if tce >= 1e6 else p["zc_target_small"]}
+
+
+def joint_row(path, cp) -> dict | None:
+    """一个设施“全部措施”相对现状的投资、年节约、减碳和光伏自发自用情况，来自预处理结果；没有预处理结果就返回 None（不现场求解）。"""
+    from . import store
+    from .model import SCENARIOS
+    hit = store.load(store.file_digest(path), cp, "scenarios")
+    if not hit:
+        return None
+    names = list(SCENARIOS)
+    a, b = hit[0][names[0]], hit[0][names[-1]]
+    flow = b.get("pv_flow") or {}
+    return {"capex": b["capex"] / 1e4, "saving": (a["cash_cost"] - b["cash_cost"]) / 1e4,
+            "storage": float(b["capex_by_tech"].get("储能", 0.0)) / 1e4, "cut": float(a["emis"] - b["emis"]),
+            "gen": float(flow.get("发电", 0.0)), "own": float(flow.get("当时自用", 0.0) + flow.get("存入储能", 0.0)), "use": float(b.get("use_MWh") or 0.0)}

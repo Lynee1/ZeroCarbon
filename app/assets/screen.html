@@ -184,7 +184,7 @@ function cash(){if(!F)return;const w=cc.clientWidth,h=cc.clientHeight,r=devicePi
   if(F.payback!=null&&F.payback<=m){const px=X(F.payback);cg.fillStyle="#fff";cg.beginPath();cg.arc(px,Y(0),.28*u,0,6.283);cg.fill();
     cg.font=`${1.02*u}px "Microsoft YaHei UI",sans-serif`;cg.textAlign=px>w*.7?"right":"left";cg.fillText("回本 "+fmt(F.payback,1)+" 年",px+(px>w*.7?-.5:.5)*u,Y(0)-.5*u)}
   cg.fillStyle="#8fa3b3";cg.font=`${1.02*u}px Bahnschrift,sans-serif`;cg.textAlign="left";cg.fillText("第 0 年",0,h-.2*u);cg.textAlign="right";cg.fillText("第 "+n+" 年",w,h-.2*u)}
-const spinTxt=()=>$("#spin").textContent=spin?"画面静止":"画面旋转";spinTxt();$("#spin").onclick=()=>{spin=!spin;spinTxt();need=true};
+const spinTxt=()=>{$("#spin").textContent=spin?"旋转：开":"旋转：关";$("#spin").title="点击切换；在画面上点一下也会停止旋转"};spinTxt();$("#spin").onclick=()=>{spin=!spin;spinTxt();need=true};
 $("#auto").onclick=()=>{auto=!auto;playing=auto||playing;setStage(stage)};
 $("#full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
 addEventListener("keydown",e=>{if(e.target.matches("select"))return;const i=+e.key-1;if(i>=0&&i<D.stages.length){auto=false;setStage(i)}
@@ -387,7 +387,7 @@ function card(){const c=$("#card"),s=picked&&byId[picked];if(!s||s.wwtp){c.style
   if(stage)r.push(["屋顶光伏",fmt(s.pv)+" kWp"],["储能",fmt(s.bess)+" kWh"],["余热热泵",fmt(s.hp)+" kW"]);
   c.innerHTML=`<h3>${E(s.name)}</h3><table>${r.map(a=>`<tr><td class="mute">${a[0]}</td><td>${E(a[1])}</td></tr>`).join("")}</table>`;c.style.display="block";
   const l=labels.find(l=>l[0]===picked);if(l){const w=c.offsetWidth,h=c.offsetHeight;c.style.left=Math.min(W-w-23*U,Math.max(29*U,l[1]+l[3]+U))+"px";c.style.top=Math.min(H-h-17*U,Math.max(7*U,l[2]-U))+"px"}}
-let dn=null;cv.onpointerdown=e=>{dn=[e.clientX,e.clientY,yaw,pitch,0];cv.setPointerCapture(e.pointerId);cv.classList.add("drag")};
+let dn=null;cv.onpointerdown=e=>{if(spin){spin=false;spinTxt()}dn=[e.clientX,e.clientY,yaw,pitch,0];cv.setPointerCapture(e.pointerId);cv.classList.add("drag")};
 cv.onpointermove=e=>{if(!dn)return;const x=e.clientX-dn[0],y=e.clientY-dn[1];if(Math.hypot(x,y)>4)dn[4]=1;yaw=dn[2]+x*.005;pitch=Math.max(.22,Math.min(1.1,dn[3]+y*.004));draw()};
 cv.onpointerup=e=>{cv.classList.remove("drag");if(dn&&!dn[4]){const h=labels.map(l=>[l[0],Math.min(Math.hypot(e.clientX-l[4][0],e.clientY-l[4][1]),Math.hypot(e.clientX-l[1],e.clientY-l[2]))]).sort((a,b)=>a[1]-b[1])[0];picked=h&&h[1]<5*U&&h[0]!==picked?h[0]:null;card();draw()}dn=null};
 /* ---------- 主循环 ---------- */

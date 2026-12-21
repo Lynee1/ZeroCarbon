@@ -36,23 +36,47 @@ with left:
         mime = "image/png" if up.name.lower().endswith("png") else "image/jpeg"
         fig.add_layout_image(source=f"data:{mime};base64," + base64.b64encode(up.getvalue()).decode(), xref="x", yref="y", x=bx[0], y=bx[3],
                              sizex=bx[1] - bx[0], sizey=bx[3] - bx[2], sizing="stretch", opacity=0.65, layer="below")
-    else:                                                      # 没有底图：按屋顶面积画楼栋占地，路网用虚线连到各栋
-        order = sorted(sites, key=lambda s: pos[s][0])
-        fig.add_trace(go.Scatter(x=[pos[s][0] for s in order], y=[pos[s][1] for s in order], mode="lines", line=dict(color="#3b5568", width=2, dash="dot"),
-                                 hoverinfo="skip", showlegend=False))
+    else:                                                      # 没有底图：画一张示意平面图——草坪、道路、楼栋占地、树，坐标和气泡一致
+        import random
+        rnd = random.Random(len(sites) * 7919 + int(span))
+        x0, x1, y0, y1 = min(xs) - 0.12 * span, max(xs) + 0.12 * span, min(ys) - 0.12 * span, max(ys) + 0.12 * span
+        fig.add_shape(type="rect", x0=x0, x1=x1, y0=y0, y1=y1, fillcolor="#14301f", line=dict(color="#1f4a31", width=2), layer="below")
+        ring = 0.07 * span
+        road = dict(color="#3b4552", width=14)
+        mid = (min(ys) + max(ys)) / 2
+        segs = [([x0 + ring, x1 - ring, x1 - ring, x0 + ring, x0 + ring], [y0 + ring, y0 + ring, y1 - ring, y1 - ring, y0 + ring]),      # 环路
+                ([x0 + ring, x1 - ring], [mid, mid])]                                                                                  # 主干道
+        for s_ in sites:                                       # 每栋接一条支路到主干道
+            segs.append(([pos[s_][0], pos[s_][0]], [pos[s_][1], mid]))
+        for sx, sy in segs:
+            fig.add_trace(go.Scatter(x=sx, y=sy, mode="lines", line=road, hoverinfo="skip", showlegend=False))
+        for sx, sy in segs:
+            fig.add_trace(go.Scatter(x=sx, y=sy, mode="lines", line=dict(color="#8b97a6", width=1, dash="dash"), hoverinfo="skip", showlegend=False))
         roof = {str(r.site_id): float(r.roof_area_m2) for r in case.sites.itertuples()}
-        for s in sites:
-            h = min(max(roof.get(s, 0.0), 1.0) ** 0.5 / 2, 0.07 * span)
-            fig.add_shape(type="rect", x0=pos[s][0] - h, x1=pos[s][0] + h, y0=pos[s][1] - h, y1=pos[s][1] + h, fillcolor="rgba(120,170,200,0.18)",
-                          line=dict(color="rgba(120,170,200,0.55)", width=1), layer="below")
+        pal = ["#6f93b3", "#8a7bb8", "#b87b98", "#5fae9a", "#b8a25f", "#7a8fa3", "#b8895f"]
+        for i, s_ in enumerate(sites):
+            h = min(max(roof.get(s_, 0.0), 1.0) ** 0.5 / 2, 0.07 * span)
+            cx, cy = pos[s_]
+            fig.add_shape(type="rect", x0=cx - h + 0.012 * span, x1=cx + h + 0.012 * span, y0=cy - h * 0.8 - 0.012 * span, y1=cy + h * 0.8 - 0.012 * span,
+                          fillcolor="rgba(0,0,0,0.35)", line=dict(width=0), layer="below")                                                  # 影子
+            fig.add_shape(type="rect", x0=cx - h, x1=cx + h, y0=cy - h * 0.8, y1=cy + h * 0.8, fillcolor=pal[i % len(pal)], opacity=0.85,
+                          line=dict(color="#e7eef5", width=1), layer="below")
+        tx, ty = [], []
+        for _ in range(140):                                   # 树：随机撒在草坪上，避开楼栋
+            px, py = rnd.uniform(x0 + 0.02 * span, x1 - 0.02 * span), rnd.uniform(y0 + 0.02 * span, y1 - 0.02 * span)
+            if all(abs(px - pos[s_][0]) > 0.09 * span or abs(py - pos[s_][1]) > 0.09 * span for s_ in sites) and abs(py - mid) > 0.03 * span:
+                tx.append(px)
+                ty.append(py)
+        fig.add_trace(go.Scatter(x=tx, y=ty, mode="markers", marker=dict(size=9, color="#2f7d4f", opacity=0.7, line=dict(color="#1f5a37", width=1)),
+                                 hoverinfo="skip", showlegend=False))
     fig.add_trace(go.Scatter(
         x=[pos[s][0] for s in sites], y=[pos[s][1] for s in sites], mode="markers+text", text=[names[s] for s in sites], textposition="top center",
         textfont=dict(color=ui.INK, size=12), customdata=sites,
         marker=dict(size=[18 + 46 * (co2[s] / co2.max()) ** 0.5 for s in sites], color=[co2[s] for s in sites], colorscale=[[0, "#1c4a6b"], [1, ui.ORANGE]],
                     line=dict(color=ui.SURFACE, width=2), opacity=0.9),
         hovertemplate="%{text}<br>碳排放 %{marker.color:,.0f} 吨/年<extra></extra>"))
-    fig.update_xaxes(visible=False, scaleanchor="y", range=[bx[0], bx[1]] if up is not None else None)
-    fig.update_yaxes(visible=False, range=[bx[2], bx[3]] if up is not None else None)
+    fig.update_xaxes(visible=False, scaleanchor="y", range=[bx[0], bx[1]] if up is not None else [x0, x1])
+    fig.update_yaxes(visible=False, range=[bx[2], bx[3]] if up is not None else [y0, y1])
     ev = ui.chart(fig, 460, legend=False, key="dr_map", select=True)
     pts = (ev.selection.points if ev and getattr(ev, "selection", None) else []) if ev else []
     if pts:

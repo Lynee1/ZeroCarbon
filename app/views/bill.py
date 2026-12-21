@@ -26,6 +26,21 @@ else:
         dict(label="再选对计费方式，多省（万元）", value=f"{o['basic_save']:,.0f}"),
         dict(label="和投资方案一起做，每年共省（万元）", value=f"{o['joint']:,.0f}", delta=f"比只做投资多 {o['joint'] - o['invest']:,.0f}", plain=True),
     ])
+    _b0 = o["bills"]["现状"]
+    _dem, _cap = float(_b0["若按最高功率 万元"].sum()), float(_b0["若按容量 万元"].sum())
+    if o["basic_save"] < 0.5:
+        st.info(f"“再选计费方式”没有多省，不是没算：这个案例里每家都是“按最高功率”比“按变压器容量”便宜（全园区按最高功率 {_dem:,.0f} 万元/年，按容量 {_cap:,.0f} 万元/年），"
+                f"原来就按最高功率交费的话，已经是更省的方式，所以“只错峰”和“错峰＋选计费方式”结果一样。"
+                f"如果现在是按变压器容量交费，改按最高功率每年能省约 {max(_cap - _dem, 0):,.0f} 万元；把上面“现在的基本电费怎么交”选成“按变压器容量”再点一次“开始计算”，就能看到这一项。")
+    else:
+        st.success(f"选对计费方式每年多省 {o['basic_save']:,.0f} 万元：按最高功率 {_dem:,.0f} 万元/年，按容量 {_cap:,.0f} 万元/年（现状用电，未错峰）。")
+    with st.expander("每家企业：两种计费方式各要多少钱"):
+        _c = _b0[["site_id", "变压器 kVA", "最高购电 kW", "若按最高功率 万元", "若按容量 万元"]].copy()
+        _c["更便宜的是"] = ["按最高功率" if a <= b else "按变压器容量" for a, b in zip(_c["若按最高功率 万元"], _c["若按容量 万元"])]
+        _c["每年差额 万元"] = (_c["若按最高功率 万元"] - _c["若按容量 万元"]).abs()
+        ui.table(ui.rename_sites(_c.rename(columns={"site_id": "企业"}), case), 1)
+        _dc, _cc = case.info("demand_charge_per_kW_month", 0.0), case.info("capacity_charge_per_kVA_month", 0.0)
+        st.caption(f"按最高功率交费，最高购电低于变压器容量的 {(_cc / _dc if _dc else 0):.0%}（= 容量电价 {_cc:g} ÷ 需量电价 {_dc:g}）时更便宜。容量是按最高负荷、70% 负载率反推的假设值，请填实际变压器容量。")
     st.subheader("几种做法比一比")
     g = t.iloc[1:].iloc[::-1]
     fig = go.Figure(ui.bar(g["方案"], g["比现状每年省 万元"], "每年省", horizontal=True, text=[f"{v:,.0f}" for v in g["比现状每年省 万元"]]))

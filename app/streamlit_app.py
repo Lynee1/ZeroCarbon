@@ -27,8 +27,8 @@ page = st.navigation({
         st.Page(V / "drill.py", title="楼栋下钻", icon=":material/location_city:"),
     ],
     "方案": [
-        st.Page(V / "plan.py", title="投资方案", icon=":material/construction:"),
-        st.Page(V / "finance.py", title="投资收益测算", icon=":material/payments:"),
+        st.Page(V / "plan.py", title="减碳方案", icon=":material/construction:"),
+        st.Page(V / "finance.py", title="减碳方案测算", icon=":material/payments:"),
         st.Page(V / "calc.py", title="实时测算", icon=":material/calculate:"),
         st.Page(V / "bill.py", title="电费怎么省", icon=":material/electric_bolt:"),
         st.Page(V / "flex.py", title="充电与冷库", icon=":material/ev_station:"),

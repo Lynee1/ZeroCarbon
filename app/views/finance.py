@@ -9,12 +9,12 @@ from parkopt.finance import emc_breakeven, evaluate, irr, payback, policy_effect
 from parkopt.zerocarbon import roadmap
 
 case, key = ui.ctx()
-ui.header("投资收益测算", "算上税、贷款和补贴以后，投资方实际能拿到多少")
+ui.header("减碳方案测算", "算上税、贷款和补贴以后，投资方实际能拿到多少")
 res = ui.scenarios()
 
 c = st.columns([3, 2], vertical_alignment="bottom")
 mode = c[0].segmented_control("谁来投资", list(ui.MODES), format_func=ui.MODES.get, default="owner", key="fin_mode") or "owner"
-name = c[1].selectbox("投资方案", [ui.S3, ui.S2, ui.S1], format_func=ui.SHORT.get, key="fin_scenario")
+name = c[1].selectbox("减碳方案", [ui.S3, ui.S2, ui.S1], format_func=ui.SHORT.get, key="fin_scenario")
 emc = mode == "emc"
 d = ui.finance_inputs(mode)          # 上次在本页设过的值；没设过就用案例数据
 

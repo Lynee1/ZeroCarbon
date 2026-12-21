@@ -1,3 +1,4 @@
+import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -22,7 +23,10 @@ if c[2].button("开始计算", type="primary", width="stretch", key="gr_run"):
     out = ui.run_with_progress(ui.compute_green, direct, extra, certs, trade, cert)
     if out is not None:
         ui.store("green", out, key)
+_cur = key
 d, key = ui.latest("green", key)
+if d is not None and key != _cur:
+    st.warning("你改了上面的设置，但下面显示的还是上一次的结果。点“开始计算”才会按新设置重算。")
 direct, extra, certs, trade, cert = key
 if d is None:
     st.info("分别计算不设目标，以及绿电 50%、70%、90%、100% 的最低成本搭配，约 1 分钟。")
@@ -53,6 +57,20 @@ else:
             st.warning(f"为了凑够直供比例，方案少用了 {(use(b) - use(top)) / 1000:,.1f} GWh 电，主要是少装或少开热泵，燃气会多烧一些。直供比例卡得太紧不一定更减碳，优先想办法多装光伏。")
     if len(ok) and top["单位能耗碳排放"] > p["zc_target_small"]:
         st.markdown("绿电配得再满，燃气的排放还在，所以单靠绿电达不到国家目标，还要把燃气用热改成用电，见“零碳园区核算”页。")
+    if len(ok) > 1:
+        t_mwh, c_mwh = float(top["绿电交易 MWh"]), float(top["绿证 MWh"])
+        if certs and t_mwh < 1 and c_mwh > 0 and trade > cert:
+            st.info(f"为什么调高“绿电交易环境溢价”结果不变：现在绿证（{cert:g} 元/MWh）比绿电交易溢价（{trade:g} 元/MWh）便宜，"
+                    f"方案把需要买的 {c_mwh:,.0f} MWh 全部用了绿证。要看绿电交易的影响，把溢价调到比绿证价还低，或者在上面选“不买，只用绿电交易”。")
+        buy = t_mwh + c_mwh
+        if buy > 0:
+            st.markdown("**买绿电的价格变了，每年多花多少**（按当前方案的购买量 " + f"{buy:,.0f} MWh 估算，不重新优化）")
+            ps = sorted({5.0, 10.0, 16.65, 21.71, 28.48, 50.0, round(float(cert), 2), round(float(trade), 2)})
+            tb = pd.DataFrame({"绿电交易溢价 元/MWh": ps, "全买绿电交易 万元/年": [buy * p_ / 1e4 for p_ in ps],
+                               "全买绿证 万元/年": [buy * cert / 1e4 if certs else None] * len(ps)})
+            tb["实际按便宜的买 万元/年"] = tb[["全买绿电交易 万元/年", "全买绿证 万元/年"]].min(axis=1)
+            ui.table(tb, 1)
+            st.caption("16.65、21.71、28.48 是江苏 2026 年度绿电交易的价格区间（案例现用 21.71，武汉没有本地数据，暂借江苏）；绿证价取全国 2026 年电量均价。")
     with st.expander("全部结果"):
         ui.table(d, 2)
 with st.expander("怎么算的，哪些没算"):

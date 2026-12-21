@@ -62,7 +62,7 @@ def build(case, base: dict, plan: dict, names: dict) -> pd.DataFrame:
             rows.append({"类别": "运行调度", "对象": names.get(str(s), str(s)),
                          "指令": f"储能：{_ranges(chg) or '—'}充电，{_ranges(dis)}放电（{dn.get(day, day)}的运行计划）",
                          "投资 万元": 0.0, "分摊年回报 万元": 0.0, "分摊减碳 t/年": 0.0,
-                         "依据": "优化方案的逐时调度；其他典型日的时段不同，见“投资方案”页"})
+                         "依据": "优化方案的逐时调度；其他典型日的时段不同，见“减碳方案”页"})
     g = plan.get("green", {})
     if g.get("绿电交易", 0) > 1:
         rows.append({"类别": "采购", "对象": "园区", "指令": f"采购绿电交易 {g['绿电交易']:,.0f} MWh/年", "投资 万元": 0.0,
@@ -74,7 +74,7 @@ def build(case, base: dict, plan: dict, names: dict) -> pd.DataFrame:
     if df.empty:
         return pd.DataFrame(columns=COLS)
     df.insert(0, "编号", [f"A{i + 1:03d}" for i in range(len(df))])
-    years, rate = 20.0, float(case.info("discount_rate", 0.08))                      # 与“投资收益测算”的默认寿命一致
+    years, rate = 20.0, float(case.info("discount_rate", 0.08))                      # 与“减碳方案测算”的默认寿命一致
     pvf = years if rate <= 0 else (1 - (1 + rate) ** -years) / rate
     df["设施全生命周期总价 万元"] = df["分摊年回报 万元"] * pvf       # 年回报按折现率折成现值的合计
     for c, v in [("状态", STATUS[0]), ("审批人", ""), ("日期", ""), ("备注", "")]:

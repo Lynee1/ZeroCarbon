@@ -316,6 +316,30 @@ elec_demand_charge_liaoning,辽宁需量电价（估计）,40.0,CNY/kW·month,C,
 elec_capacity_charge_liaoning,辽宁容量电价（估计）,26.0,CNY/kVA·month,C,prices_costs.csv,,,,,估算，无原文,
 water_total_nonres_yingkou,营口非居民综合水价（自来水 3.0 估计 + 污水处理费 1.4）,4.4,CNY/m3,C,prices_costs.csv,,,,,原文未存档,
 pv_yield_liaoning,营口理工学院屋顶光伏实际年发电量折算（3 MW，约 360 万 kWh）,1200.0,kWh/kWp,B,prices_costs.csv,,,,,计算得出,
+s3_cement_opc,普通硅酸盐水泥（市场平均）,735.0,kgCO2e/t,B,scope3_factors.csv,S133,S133.pdf,S133 GB/T 51366-2019 表 D.0.1（PDF 第 43 页）,,原文已核对,读到“普通硅酸盐水泥（市场平均） 735 kgCO2e/t”（扫描件 OCR 文本层）（2026-12-21 对照存档原文逐项核对）
+s3_glass_flat,平板玻璃,1130.0,kgCO2e/t,B,scope3_factors.csv,S133,S133.pdf,S133 续表 D.0.1（PDF 第 44 页）,,原文已核对,读到“平板玻璃 1130 kgCO2e/t”（2026-12-21 对照存档原文逐项核对）
+s3_steel_carbon,普通碳钢（市场平均）,2050.0,kgCO2e/t,B,scope3_factors.csv,S133,S133.pdf,S133 续表 D.0.1（PDF 第 44 页）,,原文已核对,读到“普通碳钢（市场平均） 2050”（2026-12-21 对照存档原文逐项核对）
+s3_rebar,热轧碳钢钢筋,2340.0,kgCO2e/t,B,scope3_factors.csv,S133,S133.pdf,S133 续表 D.0.1（PDF 第 44 页）,,原文已核对,读到“热轧碳钢钢筋 2340”（2026-12-21 对照存档原文逐项核对）
+s3_alu_electrolytic,电解铝（全国平均电网电力）,20300.0,kgCO2e/t,B,scope3_factors.csv,S133,S133.pdf,S133 续表 D.0.1（PDF 第 44 页）,,原文已核对,读到“电解铝（全国平均电网电力） 20300”（2026-12-21 对照存档原文逐项核对）
+s3_pvc,聚氯乙烯 PVC（市场平均）,7300.0,kgCO2e/t,B,scope3_factors.csv,S133,S133.pdf,S133 续表 D.0.1（PDF 第 45 页）,,原文已核对,读到“聚氯乙烯（市场平均） 7300”（2026-12-21 对照存档原文逐项核对）
+s3_hdpe,高密度聚乙烯 HDPE,2620.0,kgCO2e/t,B,scope3_factors.csv,S133,S133.pdf,S133 续表 D.0.1（PDF 第 45 页）,,原文已核对,读到“高密度聚乙烯 2620”（2026-12-21 对照存档原文逐项核对）
+s3_copy_paper,复印纸,1760.0,kgCO2e/t,C,scope3_factors.csv,S134,S134.html,S134 Climatiq 镜像页面正文,,原文已核对,读到“Copy paper 1760 kg CO2e / tonne”；这是镜像页，不是原数据库，故可信度保持 C（2026-12-21 对照存档原文逐项核对）
+s3_truck_18t,重型柴油货车 18 t 公路货运,0.129,kgCO2e/(t·km),B,scope3_factors.csv,S133,S133.pdf,S133 表 E.0.1（PDF 第 46 页）,,原文已核对,读到“重型柴油货车运输（载重18t） 0.129”（2026-12-21 对照存档原文逐项核对）
+s3_truck_46t,重型柴油货车 46 t 公路货运,0.057,kgCO2e/(t·km),B,scope3_factors.csv,S133,S133.pdf,S133 表 E.0.1（PDF 第 46 页）,,原文已核对,读到“重型柴油货车运输（载重46t） 0.057”（OCR 把 t 识别成 1，数值清楚）；程序自动匹配到的第 38 页是无关内容，以此为准（2026-12-21 对照存档原文逐项核对）
+s3_rail_freight,铁路货运（中国市场平均）,0.01,kgCO2e/(t·km),B,scope3_factors.csv,S133,S133.pdf,S133 表 E.0.1（PDF 第 46 页）,,原文已核对,读到“铁路运输（中国市场平均） 0.010”；程序自动匹配到的第 44 页是无关内容，以此为准（2026-12-21 对照存档原文逐项核对）
+s3_ship_bulk,干散货船 2500 t 水路货运,0.015,kgCO2e/(t·km),B,scope3_factors.csv,S133,S133.pdf,S133 表 E.0.1（PDF 第 46 页）,,原文已核对,读到“干散货船运输（载重2500t） 0.015”（2026-12-21 对照存档原文逐项核对）
+s3_waste_incin,生活垃圾焚烧（化石碳 CO2，不含生物碳）,390.0,kgCO2/t 入炉垃圾,B,scope3_factors.csv,S135,S135.pdf,S135 DB11/T 1416—2017 表 A.6 合计栏（PDF 第 15 页）,,原文已核对,读到“合计（单位重量入炉生活垃圾排放因子，tCO2/t 入炉垃圾） 0.390 0.623”，前者为化石碳 CO2，后者为生物碳 CO2（2026-12-21 对照存档原文逐项核对）
+s3_waste_landfill,生活垃圾填埋（不收集气体或简易填埋）,1235.0,kgCO2e/t,C,scope3_factors.csv,S136,S136.html,S136 综述正文,,原文已核对,读到“能够达到 1235 kg CO2-eq/t [3]”，是综述转引的文献值，不是原始文件；可信度保持 C（2026-12-21 对照存档原文逐项核对）
+s3_commute_subway_bj,地铁（城市轨道交通）,0.032,kgCO2/人公里,B,scope3_factors.csv,S137,S137.zip,S137 京环发〔2026〕7 号附件 5 的附件 1，表 1,,原文已核对,读到“城市轨道交通 0.032”（docx 文本）（2026-12-21 对照存档原文逐项核对）
+s3_commute_bus_bj,公交（公共汽电车）,0.052,kgCO2/人公里,B,scope3_factors.csv,S137,S137.zip,S137 同上，表 1,,原文已核对,读到“公共汽（电）车 0.052”（2026-12-21 对照存档原文逐项核对）
+s3_commute_car_bj,汽油小客车,0.25,kgCO2/人公里,B,scope3_factors.csv,S137,S137.zip,S137 同上，表 3,,原文已核对,读到“基础年能源类型为汽油，排量为 j 的小客车碳排放因子 EFj 0.250”；是车公里还是人公里原文分不清，使用前需向发布方核实（2026-12-21 对照存档原文逐项核对）
+s3_commute_mixed_bj,综合出行（北京居民平均）,0.104,kgCO2/人公里,B,scope3_factors.csv,S137,S137.zip,S137 同上，表 1,,原文已核对,读到“综合出行 0.104”（2026-12-21 对照存档原文逐项核对）
+s3_commute_subway_sz,地铁,0.041,kgCO2/人公里,B,scope3_factors.csv,S138,S138.pdf,S138 表 1,,原文已核对,读到“地铁人公里排放因子 0.0410（2026 年）”（2026-12-21 对照存档原文逐项核对）
+s3_commute_bus_sz,公交（纯电动）,0.0819,kgCO2/人公里,B,scope3_factors.csv,S138,S138.pdf,S138 表 1,,原文已核对,读到“0.0819（2026 年）”，表头为公交类人公里排放因子（2026-12-21 对照存档原文逐项核对）
+s3_taxi_bj,出租车（北京综合基线，按车公里）,0.114,kgCO2/车公里,B,scope3_factors.csv,S139,S139.zip,S139 附录 A.1,,原文已核对,读到“本文件该因子采用 0.114 kgCO2/km”（2026-12-21 对照存档原文逐项核对）
+s3_flight_domestic_uk,国内航班（英国平均，仅 CO2，不含辐射强迫）,0.124,kgCO2/人公里,B,scope3_factors.csv,S140,S140.pdf,S140 Table 38，文件第 98 页,,原文已核对,读到“Domestic flights 74.9% 124.0 gCO2/pkm”；程序自动匹配到的第 79 页是轻轨平均值，不是航班，以此为准（2026-12-21 对照存档原文逐项核对）
+s3_water_supply_sz,自来水供水（行业基准碳强度）,0.1796,kgCO2/m³,C,scope3_factors.csv,S141,S141.pdf,S141 第 1 页“二、供水行业”,,由原文换算,原文“行业基准碳强度值：1.796 吨/万立方米自来水”，除以 10000 并换算成千克得 0.1796 kgCO2/m³（2026-12-21 对照存档原文逐项核对）
+s3_grid_loss_cn,全国电网线路损失率,0.0454,占供电量比例,B,scope3_factors.csv,S142,S142.html,S142 统计表“全国线路损失率”,,原文已核对,读到“全国线路损失率 % 4.54 -0.28”（2026-12-21 对照存档原文逐项核对）
 pv_capex,工商业屋顶分布式光伏交钥匙单价(>250kW工业屋顶),3.0,CNY/Wp,B,tech_industry_params.csv,S068,S068.pdf,S068 第13页，表9,,原文已核对,
 pv_capex_distributed_avg,分布式光伏平均系统价格,2.9,CNY/Wp,B,tech_industry_params.csv,S068,S068.pdf,S068 第37页，表14,,原文已核对,不含增值税
 pv_module_price,晶硅组件典型价格,0.7,CNY/Wp,B,tech_industry_params.csv,S068,S068.pdf,第13页,f a 标准模块 晶体硅 最高价格 标准模块 晶体硅 一个典型的价格 标准模块 晶体硅 0.62元/W 0.98元/W 0.70元/W 分类/尺寸 典型应用和简要详情,原文已核对,

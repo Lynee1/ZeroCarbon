@@ -4,7 +4,7 @@ import streamlit as st
 
 import ui
 from report import build_report
-from screen import build
+from screen import TEMPLATE, build
 
 case, key = ui.ctx()
 ui.header("项目总览", f"{st.session_state['_project']}：{len(case.enterprises)} 个用能单位联合优化的推荐方案。下方是数字大屏，按 F 全屏，数字键 1–4 切换阶段")
@@ -18,7 +18,7 @@ def _html(_case, _res, key, title, demo, brand, fin):
     return build(_case, _res[ui.S0], _res[ui.S3], title, demo, brand, fin)
 
 
-html = _html(case, res, (key, repr(ui.finance_inputs("owner"))), title, ui.is_demo(), ui.BRAND["name"], ui.finance_inputs("owner"))
+html = _html(case, res, (key, repr(ui.finance_inputs("owner")), TEMPLATE.stat().st_mtime_ns, st.session_state.get("_basis")), title, ui.is_demo(), ui.BRAND["name"], ui.finance_inputs("owner"))
 if h["net"] <= 0 or h["invest"] < 1:
     st.info("按当前数据，没有找到比现状更省钱的投资方案。")
 st.iframe(html, height=900)

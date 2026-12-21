@@ -5,7 +5,7 @@ import streamlit as st
 import ui
 
 case, _ = ui.ctx()
-ui.header("投资方案", "四个情景逐级加入措施，比较投入和效果")
+ui.header("减碳方案", "四个情景逐级加入措施，比较投入和效果")
 res = ui.scenarios()
 base = res[ui.S0]
 

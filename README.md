@@ -1,7 +1,25 @@
-# park-wec-opt：园区多企业 水—能—碳 联合优化
+# 设施级零碳平台（水—能—碳联合优化）
 
-园区内多家企业的 **水—能—碳联合优化 + 投资组合 + 成本分摊 + 收益结算（M&V）**。
-回答两个问题：园区下一块钱该投在哪里；投了以后谁出多少钱、怎么证明省了、怎么分钱。
+面向园区、校园、机关、医院、商场、酒店、数据中心、港口等设施的零碳规划工具。
+一套数据，回答四个问题：**排放现在是多少、该投什么、投了以后谁出多少钱、怎么证明省了。**
+
+> Facility-level zero-carbon planning platform: water–energy–carbon joint optimisation (Pyomo + HiGHS MILP),
+> investment portfolio, cost allocation (Shapley), M&V settlement, and GHG inventory (Scope 1/2; Scope 3 disclosure).
+> Streamlit app with a Chinese UI. The bundled cases are demonstration data; see "数据说明".
+
+**在线演示**：[数字大屏（示范校园，离线网页）](https://lynee1.github.io/ZeroCarbon/)　点开后按 F 全屏。
+
+## 主要功能
+
+| 模块 | 内容 |
+|---|---|
+| 设施总览与项目总览 | 多设施对比；单个项目的离线数字大屏（楼栋、能量流、投资回报） |
+| 现状诊断 | 用能用水现状、楼栋下钻、可调资源与需求响应 |
+| 零碳核算 | 国家口径的碳排放、核心指标和达标路径；温室气体盘查（范围 1、2，范围 3 披露）；GWP 可在 AR4 / AR5 / AR6 间切换 |
+| 优化方案 | 水—能—碳联合投资优化（混合整数线性规划）、电费优化、绿电组合、余电分析、减碳节水路径与 Pareto 前沿、敏感性与风险 |
+| 投资测算 | 税后收益、回收期、贷款与补助、企业自投或合同能源管理；调价后实时重算 |
+| 落地与结算 | 行动看板、Shapley 成本分摊、M&V 基线回归与收益结算 |
+| 可追溯 | 每个参数带来源网址、访问日期和可信度分级（A/B/C）；证据链页可从结果追到原文 |
 
 ## 快速开始
 
@@ -10,71 +28,43 @@ python -m venv .venv
 .venv\Scripts\activate            # Windows；macOS/Linux 用 source .venv/bin/activate
 pip install -r requirements.txt
 
-python scripts/build_demo_case.py  # 由参考库生成示范园区案例（已生成过可跳过）
-python scripts/build_logistics_case.py  # 生成物流园示范案例
-python scripts/build_facility_cases.py  # 生成校园和政府机关示范案例
-python scripts/update_workflow.py "说明" --test --sync  # 每次更新：检查、存档、测试、同步
-python scripts/run_demo.py         # 跑全流程，结果在 outputs/
-streamlit run app/streamlit_app.py --server.address localhost   # 打开界面；Windows 可直接双击 start.bat
-python scripts/build_screen.py     # 只生成数字大屏，不用开服务器：outputs/<案例>/数字大屏.html
+streamlit run app/streamlit_app.py --server.address localhost
 python -m pytest -q                # 测试
 ```
+
+Windows 也可以直接双击 `start.bat`。`data/cases/` 里已带示范案例，打开即可使用。
+
+## 数据说明
+
+- `data/cases/` 里的案例分三类：
+  - **示范数据**（`demo_*`）：示例园区，企业用能用水按行业基准推算，不代表任何真实对象。
+  - **真实锚点案例**（`real_*`）：以公开资料为锚点，其余按基准补全。
+  - **情景案例**（`scenario_*`）：商场、酒店、数据中心、港口，数据为假设值，仅供演示。
+- 价格、排放因子、GWP 等参考参数来自官方或权威公开文件，每行记录来源、访问日期和可信度；登记表在 `data/sources/`。文献原文有版权，不在仓库里。
+- 结果仅供规划参考，不是认证或审计结论。
+- 真实企业数据放在 `data/private/`（不进 Git）。用 `data/templates/` 里的模板填写，在界面侧栏选择即可。
 
 ## 目录
 
 ```
-docs/                  框架设计、数据说明、示范结果
-data/reference/        公开资料收集的参考参数（每行带来源网址、访问日期、可信度 A/B/C）
-data/cases/            案例文件（模型唯一输入），示范两个：demo_food_park_jiangsu.xlsx（食品园）、demo_logistics_park_chengdu.xlsx（物流园）
-data/templates/        真实园区数据填报模板
-data/sources/          参考资料登记：网址、下载日期、校验码、逐条核对结果、参数修改记录（原文只存本地）
-data/private/          真实企业数据放这里（不进 Git）
-src/parkopt/           核心代码
-  case.py              案例读写、年度量拆成典型日逐时量、数据检查
-  params.py            参考库
-  accounting.py        现状核算：能源账、水账、碳账
-  model.py             超结构 MILP（Pyomo + HiGHS）与情景
-  pareto.py            ε-约束 Pareto 前沿
-  allocation.py        联盟求解、Shapley 分摊、核心检验
-  sensitivity.py       敏感性分析：多因素 ± 变动、单因素临界点
-  finance.py           税后收益测算：增值税、所得税、贷款、补助，企业自投或合同能源管理
-  zerocarbon.py        零碳园区核算：国家口径的碳排放、指标和达标路径
-  boundaries.py        三套核算边界：园区、运营方、企业
-  portfolio.py         设施总览：不求解，直接算各设施现状数字
-  audit.py             数据和机理检查
-  power.py             电费优化（错峰、计费方式、功率因数）、绿电组合、充电站和冷库的灵活性
-  surplus.py           余电分析：自用、储能、上网、园区共享的比较和政策比例检查
-  mv.py                M&V 基线回归与收益结算
-  typical_days.py      8760 h 数据聚类成典型日
-app/                   界面
-  streamlit_app.py     入口：导航、项目选择、数据检查
-  ui.py                品牌、缓存计算、图表样式
-  report.py            Word 报告
-  screen.py            项目总览页的数字大屏，导出为单个离线 HTML（模板 assets/screen.html）
-  views/               各页面，一页一个文件
-config/brand.toml      产品名、公司名、logo、项目显示名称（换客户只改这里）
-start.bat              Windows 双击启动，仅本机可访问
-scripts/               生成案例、跑示范、生成模板和大屏、原文存档与核对、同步 GitHub 副本
+app/            Streamlit 界面（streamlit_app.py 入口，views/ 一页一个文件，screen.py 生成数字大屏）
+src/parkopt/    核心代码：案例读写、优化模型、核算、分摊、财务、M&V、温室气体盘查
+data/cases/     案例文件（模型的唯一输入）
+data/reference/ 参考参数库（带来源和可信度）
+data/templates/ 数据填报模板
+data/sources/   资料登记、逐条核对结果、参数修改记录
+config/         品牌设置（产品名、公司名、logo；换客户只改这里）
+scripts/        生成案例、预算结果、核对原文、生成数字大屏
+tests/          测试
+docs/           框架设计、数据说明、案例与数据契约
 ```
 
-## 换成真实数据
+## 技术说明
 
-1. 用 `data/templates/园区数据填报模板.xlsx`（或复制示范案例）填入企业数据，quality 改成 A。
-2. 存到 `data/private/`，界面侧栏即可选择；或 `python scripts/run_demo.py data/private/xxx.xlsx`。
-3. 园区不在江苏时，按 `data/reference/` 里对应省份的值替换 info 表的电价、电网因子、水价、气价。
+- 优化：Pyomo 建模，HiGHS 求解；年度数据拆成典型日逐时量；四个投资情景：现状、厂内节能、加水梯级与再生水、全部措施。
+- 分摊：联盟求解 + Shapley 值，并做核心检验。
+- 网页上传的文件只在服务器内存中处理，不写磁盘。
 
-详见 `docs/02_数据说明与缺口.md`。
+## 许可
 
-## 部署
-
-- 网页上传的文件只在服务器内存中处理，不写磁盘；计算结果在内存中最多缓存 24 小时。
-
-## 说明
-
-示范园区是示例性的江苏食品饮料园区（啤酒、乳品、饮料、肉类加工 + 园区污水厂）。价格、排放因子来自官方公开文件；企业用能用水是按行业基准推算的，**不代表任何真实企业**。
-
-
-## 真实锚点案例与预处理
-
-- 4 个以真实公开数据为锚点的案例（杭州城北数字能源港、安庆师范大学、营口理工学院、金风亦庄智慧园区），见 `docs/09_真实锚点案例与预处理.md`。
-- 每个案例的默认结果事先算好存在 `data/results/`，页面直接读取；点“开始计算”后的新结果保留到下一次求解。`python scripts/precompute.py` 预算，`scripts/update_workflow.py --precompute` 更新时一并重算。
+待定。添加许可证文件之前，保留所有权利。

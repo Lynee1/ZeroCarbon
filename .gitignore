@@ -6,3 +6,6 @@ outputs/
 data/private/
 ~$*
 .streamlit/secrets.toml
+
+data/snapshots/
+docs/06_*

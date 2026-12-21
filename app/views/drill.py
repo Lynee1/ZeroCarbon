@@ -31,53 +31,97 @@ with left:
         bx = [c[0].number_input("左边 X（米）", value=float(min(xs) - pad), key="dr_x0"), c[1].number_input("右边 X（米）", value=float(max(xs) + pad), key="dr_x1"),
               c[2].number_input("下边 Y（米）", value=float(min(ys) - pad), key="dr_y0"), c[3].number_input("上边 Y（米）", value=float(max(ys) + pad), key="dr_y1")]
         st.caption("四个数是图片四条边对应的坐标，调到图上的楼栋和气泡对得上为止。没有底图时，下面用楼栋占地示意。")
+    bpos = dict(pos)
     if up is not None:
         import base64
         mime = "image/png" if up.name.lower().endswith("png") else "image/jpeg"
         fig.add_layout_image(source=f"data:{mime};base64," + base64.b64encode(up.getvalue()).decode(), xref="x", yref="y", x=bx[0], y=bx[3],
                              sizex=bx[1] - bx[0], sizey=bx[3] - bx[2], sizing="stretch", opacity=0.65, layer="below")
-    else:                                                      # 没有底图：画一张示意平面图——草坪、道路、楼栋占地、树，坐标和气泡一致
+    else:                                                      # 没有底图：画一张斜轴测的校园模型平面图——草坪、道路、成组的楼栋（有墙面、屋顶、层线）、树；气泡落在各组楼顶
+        import math
         import random
         rnd = random.Random(len(sites) * 7919 + int(span))
-        x0, x1, y0, y1 = min(xs) - 0.12 * span, max(xs) + 0.12 * span, min(ys) - 0.12 * span, max(ys) + 0.12 * span
-        fig.add_shape(type="rect", x0=x0, x1=x1, y0=y0, y1=y1, fillcolor="#14301f", line=dict(color="#1f4a31", width=2), layer="below")
-        ring = 0.07 * span
-        road = dict(color="#3b4552", width=14)
+        K, KZ, SX = 0.62, 0.95, 0.30                           # 斜轴测：y 压扁、z 向上、z 带一点向右的错位，能同时看到南墙、东墙和屋顶
+
+        def P(x, y, z=0.0):
+            return (x + SX * z, y * K + KZ * z)
+
+        x0, x1, y0, y1 = min(xs) - 0.14 * span, max(xs) + 0.14 * span, min(ys) - 0.14 * span, max(ys) + 0.14 * span
+        zmax = 0.11 * span
+        gp = [P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)]
+        fig.add_shape(type="path", path="M " + " L ".join(f"{a},{b}" for a, b in gp) + " Z", fillcolor="#1a3a26", line=dict(color="#2a5a3a", width=2), layer="below")
+        ring = 0.06 * span
         mid = (min(ys) + max(ys)) / 2
-        segs = [([x0 + ring, x1 - ring, x1 - ring, x0 + ring, x0 + ring], [y0 + ring, y0 + ring, y1 - ring, y1 - ring, y0 + ring]),      # 环路
-                ([x0 + ring, x1 - ring], [mid, mid])]                                                                                  # 主干道
-        for s_ in sites:                                       # 每栋接一条支路到主干道
-            segs.append(([pos[s_][0], pos[s_][0]], [pos[s_][1], mid]))
-        for sx, sy in segs:
-            fig.add_trace(go.Scatter(x=sx, y=sy, mode="lines", line=road, hoverinfo="skip", showlegend=False))
-        for sx, sy in segs:
-            fig.add_trace(go.Scatter(x=sx, y=sy, mode="lines", line=dict(color="#8b97a6", width=1, dash="dash"), hoverinfo="skip", showlegend=False))
-        roof = {str(r.site_id): float(r.roof_area_m2) for r in case.sites.itertuples()}
-        pal = ["#6f93b3", "#8a7bb8", "#b87b98", "#5fae9a", "#b8a25f", "#7a8fa3", "#b8895f"]
+        road_lines = [[(x0 + ring, y0 + ring), (x1 - ring, y0 + ring), (x1 - ring, y1 - ring), (x0 + ring, y1 - ring), (x0 + ring, y0 + ring)], [(x0 + ring, mid), (x1 - ring, mid)]]
+        for s_ in sites:
+            road_lines.append([(pos[s_][0], pos[s_][1]), (pos[s_][0], mid)])
+        for pl in road_lines:
+            pts = [P(a, b) for a, b in pl]
+            fig.add_trace(go.Scatter(x=[p[0] for p in pts], y=[p[1] for p in pts], mode="lines", line=dict(color="#4a5360", width=16), hoverinfo="skip", showlegend=False))
+        for pl in road_lines:
+            pts = [P(a, b) for a, b in pl]
+            fig.add_trace(go.Scatter(x=[p[0] for p in pts], y=[p[1] for p in pts], mode="lines", line=dict(color="#c9d1da", width=1, dash="dash"), hoverinfo="skip", showlegend=False))
+        roof_a = {str(r.site_id): float(r.roof_area_m2) for r in case.sites.itertuples()}
+        nb = {str(r.site_id): (int(r.n_buildings) if r.n_buildings == r.n_buildings else 1) for r in case.sites.itertuples()} if "n_buildings" in case.sites else {}
+        pal = [("#a27fa6", "#7b5f82", "#d9cde0"), ("#b9786c", "#8f5a50", "#e6c5be"), ("#6f93b3", "#547392", "#c9dcec"), ("#6fa28a", "#548069", "#cfe6d8"),
+               ("#b3a266", "#8a7c4c", "#e8dcb0"), ("#8a8f9e", "#6a6f7c", "#d8dce6"), ("#b08a64", "#8a6a4a", "#e6cfb4")]
+        boxes, top_z = [], {}
         for i, s_ in enumerate(sites):
-            h = min(max(roof.get(s_, 0.0), 1.0) ** 0.5 / 2, 0.07 * span)
             cx, cy = pos[s_]
-            fig.add_shape(type="rect", x0=cx - h + 0.012 * span, x1=cx + h + 0.012 * span, y0=cy - h * 0.8 - 0.012 * span, y1=cy + h * 0.8 - 0.012 * span,
-                          fillcolor="rgba(0,0,0,0.35)", line=dict(width=0), layer="below")                                                  # 影子
-            fig.add_shape(type="rect", x0=cx - h, x1=cx + h, y0=cy - h * 0.8, y1=cy + h * 0.8, fillcolor=pal[i % len(pal)], opacity=0.85,
-                          line=dict(color="#e7eef5", width=1), layer="below")
-        tx, ty = [], []
-        for _ in range(140):                                   # 树：随机撒在草坪上，避开楼栋
+            H = min(max(math.sqrt(max(roof_a.get(s_, 0.0), 1.0)) / 2, 0.035 * span), 0.075 * span)
+            k = max(1, min(nb.get(s_, 1), 6))
+            cols = math.ceil(math.sqrt(k))
+            rows = math.ceil(k / cols)
+            cw, ch = 2 * H / cols, 1.6 * H / rows
+            base_h = (0.032 + 0.010 * (i % 4)) * span
+            hz = 0.0
+            for j in range(k):
+                gx, gy = j % cols, j // cols
+                bx0, by0 = cx - H + gx * cw + 0.07 * cw, cy - 0.8 * H + gy * ch + 0.07 * ch
+                h = base_h * rnd.uniform(0.75, 1.3)
+                hz = max(hz, h)
+                boxes.append((s_, i, bx0, by0, bx0 + 0.86 * cw, by0 + 0.86 * ch, h))
+            top_z[s_] = hz
+        boxes.sort(key=lambda b: (-b[3], b[2]))                # 远的先画，近的盖在上面
+        floor_x, floor_y = [], []
+        for s_, i, ax, ay, bx_, by_, h in boxes:
+            fc, ec, rc = pal[i % len(pal)]
+            ps = lambda pts: "M " + " L ".join(f"{a},{b}" for a, b in pts) + " Z"
+            shadow = [P(ax + 0.02 * span, ay - 0.012 * span), P(bx_ + 0.03 * span, ay - 0.012 * span), P(bx_ + 0.03 * span, by_ - 0.012 * span), P(ax + 0.02 * span, by_ - 0.012 * span)]
+            fig.add_shape(type="path", path=ps(shadow), fillcolor="rgba(0,0,0,0.30)", line=dict(width=0), layer="below")
+            fig.add_shape(type="path", path=ps([P(ax, ay), P(bx_, ay), P(bx_, ay, h), P(ax, ay, h)]), fillcolor=fc, line=dict(color="#0f1a24", width=0.6), layer="below")
+            fig.add_shape(type="path", path=ps([P(bx_, ay), P(bx_, by_), P(bx_, by_, h), P(bx_, ay, h)]), fillcolor=ec, line=dict(color="#0f1a24", width=0.6), layer="below")
+            fig.add_shape(type="path", path=ps([P(ax, ay, h), P(bx_, ay, h), P(bx_, by_, h), P(ax, by_, h)]), fillcolor=rc, line=dict(color="#0f1a24", width=0.6), layer="below")
+            for f_ in range(1, max(int(h / (0.009 * span)), 1)):   # 层线
+                z_ = f_ * 0.009 * span
+                a_, b_ = P(ax, ay, z_), P(bx_, ay, z_)
+                floor_x += [a_[0], b_[0], None]
+                floor_y += [a_[1], b_[1], None]
+        fig.add_trace(go.Scatter(x=floor_x, y=floor_y, mode="lines", line=dict(color="rgba(255,255,255,0.28)", width=1), hoverinfo="skip", showlegend=False))
+        tx, ty, sx_, sy_ = [], [], [], []
+        for _ in range(170):                                   # 树：撒在草坪上，避开楼群和道路
             px, py = rnd.uniform(x0 + 0.02 * span, x1 - 0.02 * span), rnd.uniform(y0 + 0.02 * span, y1 - 0.02 * span)
-            if all(abs(px - pos[s_][0]) > 0.09 * span or abs(py - pos[s_][1]) > 0.09 * span for s_ in sites) and abs(py - mid) > 0.03 * span:
-                tx.append(px)
-                ty.append(py)
-        fig.add_trace(go.Scatter(x=tx, y=ty, mode="markers", marker=dict(size=9, color="#2f7d4f", opacity=0.7, line=dict(color="#1f5a37", width=1)),
-                                 hoverinfo="skip", showlegend=False))
+            if all(abs(px - pos[s_][0]) > 0.11 * span or abs(py - pos[s_][1]) > 0.10 * span for s_ in sites) and abs(py - mid) > 0.035 * span \
+                    and min(abs(px - (x0 + ring)), abs(px - (x1 - ring)), abs(py - (y0 + ring)), abs(py - (y1 - ring))) > 0.03 * span:
+                c_, d_ = P(px, py, 0.0), P(px, py, 0.014 * span)
+                sx_.append(c_[0] + 0.006 * span)
+                sy_.append(c_[1])
+                tx.append(d_[0])
+                ty.append(d_[1])
+        fig.add_trace(go.Scatter(x=sx_, y=sy_, mode="markers", marker=dict(size=10, color="rgba(0,0,0,0.35)"), hoverinfo="skip", showlegend=False))
+        fig.add_trace(go.Scatter(x=tx, y=ty, mode="markers", marker=dict(size=11, color="#2f8a55", opacity=0.9, line=dict(color="#1c5a38", width=1)), hoverinfo="skip", showlegend=False))
+        bpos = {s_: P(pos[s_][0], pos[s_][1], top_z.get(s_, 0.0)) for s_ in sites}
+        gx0, gx1 = x0, x1 + SX * zmax
+        gy0, gy1 = y0 * K, y1 * K + KZ * zmax
     fig.add_trace(go.Scatter(
-        x=[pos[s][0] for s in sites], y=[pos[s][1] for s in sites], mode="markers+text", text=[names[s] for s in sites], textposition="top center",
+        x=[bpos[s][0] for s in sites], y=[bpos[s][1] for s in sites], mode="markers+text", text=[names[s] for s in sites], textposition="top center",
         textfont=dict(color=ui.INK, size=12), customdata=sites,
-        marker=dict(size=[18 + 46 * (co2[s] / co2.max()) ** 0.5 for s in sites], color=[co2[s] for s in sites], colorscale=[[0, "#1c4a6b"], [1, ui.ORANGE]],
-                    line=dict(color=ui.SURFACE, width=2), opacity=0.9),
+        marker=dict(size=[12 + 26 * (co2[s] / co2.max()) ** 0.5 for s in sites], color=[co2[s] for s in sites], colorscale=[[0, "#1c4a6b"], [1, ui.ORANGE]],
+                    line=dict(color=ui.SURFACE, width=2), opacity=0.78),
         hovertemplate="%{text}<br>碳排放 %{marker.color:,.0f} 吨/年<extra></extra>"))
-    fig.update_xaxes(visible=False, scaleanchor="y", range=[bx[0], bx[1]] if up is not None else [x0, x1])
-    fig.update_yaxes(visible=False, range=[bx[2], bx[3]] if up is not None else [y0, y1])
-    ev = ui.chart(fig, 460, legend=False, key="dr_map", select=True)
+    fig.update_xaxes(visible=False, scaleanchor="y", range=[bx[0], bx[1]] if up is not None else [gx0, gx1])
+    fig.update_yaxes(visible=False, range=[bx[2], bx[3]] if up is not None else [gy0, gy1])
+    ev = ui.chart(fig, 600, legend=False, key="dr_map", select=True)
     pts = (ev.selection.points if ev and getattr(ev, "selection", None) else []) if ev else []
     if pts:
         idx = pts[0].get("point_index")

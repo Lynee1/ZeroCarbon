@@ -17,57 +17,76 @@ canvas{display:block}
 .mute{color:#8fa3b3}
 header{position:fixed;left:3rem;right:3rem;top:2.2rem;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
 h1{font-size:1.75rem;font-weight:600;line-height:1.3}
-header p{font-size:1rem}
+header p{font-size:1.28rem}
 .right{text-align:right}
 button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;pointer-events:auto}
 button:focus-visible,select:focus-visible{outline:2px solid #7fd8c4;outline-offset:3px;border-radius:.3rem}
-#hero{position:fixed;left:3rem;top:9.2rem;width:25rem;pointer-events:none}
-#hero .big{font-size:8.2rem;line-height:1;letter-spacing:-.03em;margin:.2rem 0 .3rem}
-#hero .unit{font-size:1.05rem}
-#bar{position:relative;height:.5rem;background:#ffffff14;border-radius:.25rem;margin:1.5rem 0 .6rem}
+#hero{position:fixed;left:2.6rem;top:6.4rem;width:30rem;pointer-events:none}
+#hero .big{font-size:4.8rem;line-height:1;letter-spacing:-.03em;margin:.1rem 0 .1rem}
+#hero .unit{font-size:1.34rem}
+#bar{position:relative;height:.5rem;background:#ffffff14;border-radius:.25rem;margin:.6rem 0 .3rem}
 #bar i{position:absolute;inset:0 auto 0 0;border-radius:.25rem;background:#f0f6fa;transition:width 1s cubic-bezier(.2,.7,.2,1),background 1s}
 #bar b{position:absolute;top:-.45rem;width:2px;height:1.4rem;background:#4fe0b5}
-.ends{display:flex;justify-content:space-between;font-size:.95rem}
-#co2{margin-top:2rem}
-#co2 .n{font-size:2.5rem;line-height:1.2}
-#right{position:fixed;right:3rem;top:9.2rem;width:21rem;pointer-events:none}
-#right h2,#hero h2{font-size:1.05rem;font-weight:400;color:#8fa3b3}
-.ind{margin-top:1.25rem}
-.ind .row{display:flex;justify-content:space-between;align-items:baseline;font-size:1.05rem}
-.ind .n{font-size:1.45rem}
+.ends{display:flex;justify-content:space-between;font-size:1.22rem}
+#co2{margin-top:.5rem;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+#co2 h2{width:auto}
+#co2 .n{font-size:2rem;line-height:1.2}
+#right{position:fixed;right:2rem;top:6.2rem;width:29rem;pointer-events:none;display:flex;flex-direction:column;gap:.7rem}
+#lp{position:fixed;left:2.6rem;top:24.2rem;width:30rem;pointer-events:none;display:flex;flex-direction:column;gap:.7rem}
+.pn{background:linear-gradient(180deg,#0c2133d9,#08141fd9);border:1px solid #2f6a8a88;border-radius:.45rem;padding:.5rem .9rem;position:relative}
+.pn::before{content:"";position:absolute;left:-1px;top:.7rem;width:3px;height:1.1rem;background:#4fe0b5;border-radius:2px}
+.pn>h2{font-size:1.22rem;font-weight:600;color:#cfe3ef;margin-bottom:.4rem;letter-spacing:.04em}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem .6rem}.tiles .n{font-size:1.73rem;line-height:1.2}.tiles span{font-size:1.02rem}
+.t5{display:grid;grid-template-columns:10.5rem 1fr 4.6rem;gap:.25rem .5rem;align-items:center;font-size:1.09rem}.t5 .tr{height:.42rem;border-radius:.21rem;background:#ffffff14;position:relative}.t5 .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:.21rem;transition:width 1s}.t5 .tr b{position:absolute;left:0;top:0;bottom:0;border-radius:.21rem;background:#ffffff2e}.t5 .rk{display:inline-block;width:1.3rem;color:#ff9d7a}.t5>span:nth-child(3n+1){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gbar{display:flex;height:.7rem;border-radius:.35rem;overflow:hidden;margin:.2rem 0 .35rem}.gbar i{display:block}
+#chips{position:fixed;left:35rem;right:34rem;top:6.4rem;display:flex;gap:.7rem;justify-content:center;pointer-events:none;flex-wrap:wrap}
+#chips div{background:#0a1a28cc;border:1px solid #2f6a8a77;border-radius:2rem;padding:.25rem .9rem;font-size:1.15rem;white-space:nowrap}#chips b{font-family:Bahnschrift,"Segoe UI",sans-serif;font-weight:400;font-size:1.41rem;margin:0 .15rem;color:#4fe0b5}
+.dim{opacity:.45}
+#legend{position:fixed;left:35rem;right:34rem;bottom:10.6rem;font-size:1.02rem;color:#b7c8d4;line-height:1.9;pointer-events:none;background:linear-gradient(0deg,#060d14f2 40%,#060d1400);padding:1rem .8rem .2rem;text-align:center}
+#legend b{color:#fff;margin-right:.5rem;font-weight:600}.lg{display:inline-block;margin-right:.9rem}.lg i{display:inline-block;width:.7rem;height:.7rem;border-radius:.15rem;background:var(--c);margin-right:.3rem;vertical-align:-.05rem}.lg i.ring{background:none;border:2px solid #fff}
+#right h2,#hero h2{font-size:1.34rem;font-weight:400;color:#8fa3b3}
+.ind{margin-top:.35rem}
+.ind .row{display:flex;justify-content:space-between;align-items:baseline;font-size:1.22rem}
+.ind .n{font-size:1.60rem}
 .ind .track{position:relative;height:.28rem;border-radius:.14rem;background:#ffffff14;margin-top:.4rem}
 .ind .track i{position:absolute;inset:0 auto 0 0;border-radius:.14rem;background:#dfe9f0;transition:width 1s}
 .ind .track b{position:absolute;top:-.3rem;width:2px;height:.88rem;background:#4fe0b5}
 .ind.ok .track i{background:#4fe0b5}
-#fin{transition:opacity .8s;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1rem;margin-top:2.4rem}
-#fin .n{font-size:1.9rem;line-height:1.2}
-#fin span{font-size:.95rem}
-#steps{position:fixed;left:3rem;bottom:2.6rem;width:25rem}
-#steps button{display:flex;width:100%;gap:1rem;align-items:baseline;text-align:left;padding:.62rem 0;color:#8fa3b3;font-size:1.15rem;transition:color .4s}
-#steps button .n{width:3.4rem;font-size:1.3rem}
+#fin{transition:opacity .8s}
+#fin .top{display:flex;align-items:baseline;gap:.7rem}
+#fin .top .n{font-size:3rem;line-height:1;color:#4fe0b5}
+#fin .top span{font-size:1.28rem}
+#fin .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.7rem}
+#fin .g3 .n{font-size:1.86rem;line-height:1.2}#fin .g3 span{font-size:1.09rem}
+#fin canvas{width:100%;height:5rem;margin-top:.4rem}
+#fin .why{font-size:1.05rem;margin-top:.2rem;line-height:1.5}#fin .why b{color:#eaf2f8;font-weight:600}
+#steps{position:fixed;left:1.8rem;bottom:1.2rem;width:31.6rem;padding:.6rem .8rem .3rem;background:linear-gradient(90deg,#060d14e6 70%,#060d1400);border-radius:.4rem}
+#steps button{display:flex;width:100%;gap:1rem;align-items:baseline;text-align:left;padding:.2rem 0;color:#8fa3b3;font-size:1.25rem;transition:color .4s}
+#steps button .n{width:3.4rem;font-size:1.4rem}
 #steps button[aria-pressed=true]{color:#fff}
 #steps button::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#3a4c5a;align-self:center;transition:.4s}
 #steps button[aria-pressed=true]::before{background:#4fe0b5;box-shadow:0 0 0 .3rem #4fe0b533}
-#note{min-height:3rem;font-size:.98rem;margin-bottom:.6rem}
-#day{position:fixed;left:31rem;right:3rem;bottom:2.2rem;height:13rem}
-#day canvas{width:100%;height:9.6rem;cursor:ew-resize;touch-action:none}
-#dayhead{display:flex;gap:1.8rem;align-items:baseline;font-size:1.05rem;margin-bottom:.5rem;white-space:nowrap}
-#dayhead .n{font-size:1.3rem;margin-left:.3rem}
+#note{min-height:3.2rem;font-size:1.05rem;margin-bottom:.3rem}
+#day{position:fixed;left:35rem;right:33rem;bottom:.7rem;height:9.8rem}
+#day canvas{width:100%;height:6.9rem;cursor:ew-resize;touch-action:none}
+#dayhead{display:flex;gap:1.1rem;align-items:baseline;font-size:1.15rem;margin-bottom:.2rem;white-space:nowrap}
+#dayhead .n{font-size:1.66rem;margin-left:.3rem}
 #dayhead select{background:#0c161f;border-radius:.3rem;padding:.2rem .4rem}
 #dayhead select option{background:#0c161f}
 .key::before{content:"";display:inline-block;width:.75rem;height:.75rem;border-radius:.18rem;background:var(--c);margin-right:.5rem}
 .sp{flex:1}
-#card{position:fixed;width:19rem;padding:1.1rem 1.3rem;background:#0b151efa;border-radius:.6rem;display:none;pointer-events:none;font-size:1rem}
-#card h3{font-size:1.2rem;font-weight:600}
+#card{position:fixed;width:19rem;padding:1.1rem 1.3rem;background:#0b151efa;border-radius:.6rem;display:none;pointer-events:none;font-size:1.28rem}
+#card h3{font-size:1.54rem;font-weight:600}
 #card table{width:100%;border-collapse:collapse;margin-top:.5rem}
 #card td{padding:.18rem 0}#card td+td{text-align:right}
 /* 首页嵌入的精简版 */
 html:has(.mini){font-size:min(calc(100vw/84),calc(100vh/32))}
-.mini #right,.mini #day,.mini #note,.mini #co2,.mini header h1,.mini header p:first-of-type,.mini #full{display:none}
+.mini #right,.mini #lp,.mini #legend,.mini #chips,.mini #day,.mini #note,.mini #co2,.mini header h1,.mini header p:first-of-type,.mini #full{display:none}
 .mini header{top:1.6rem;left:1.6rem;right:1.6rem}.mini header .right{margin-left:auto}
-.mini #hero{left:1.8rem;top:1.6rem;width:19rem}.mini #hero .big{font-size:6.4rem}.mini #bar{margin-top:1rem}
+.mini #hero{left:1.8rem;top:1.6rem;width:19rem}.mini #hero .big{font-size:4.8rem}.mini #bar{margin-top:1rem}
 .mini #steps{left:1.8rem;bottom:1.2rem;width:19rem}.mini #steps button{padding:.3rem 0}
-@media (max-aspect-ratio:13/10){#right{display:none}#day{left:29rem}}
+.mini #fin{display:none}
+@media (max-aspect-ratio:13/10){#right,#chips,#legend{display:none}#day{left:29rem;right:3rem}}
 </style>
 </head>
 <body class="__MODE__">
@@ -82,9 +101,20 @@ html:has(.mini){font-size:min(calc(100vw/84),calc(100vh/32))}
   <div class="unit mute">吨二氧化碳 / 吨标准煤</div>
   <div id="bar"><i></i><b></b></div>
   <div class="ends mute"><span id="gap"></span><span id="tgt"></span></div>
-  <div id="co2"><h2>全年碳排放</h2><span class="n" id="co2v"></span> <span class="mute">吨</span><p class="mute" id="cov" style="margin-top:.5rem;font-size:.95rem"></p></div>
+  <div id="co2"><h2>全年碳排放</h2><span class="n" id="co2v"></span> <span class="mute">吨</span><p class="mute" id="cov" style="display:none"></p></div>
 </section>
-<section id="right"><h2 id="indh">国家零碳园区引导指标</h2><div id="inds"></div><div id="fin"></div></section>
+<section id="lp">
+  <div class="pn"><h2>楼栋碳排放 TOP5（吨/年）</h2><div class="t5" id="t5"></div></div>
+  <div class="pn"><h2>绿色能源</h2><div class="tiles" id="gtiles"></div></div>
+</section>
+<div id="chips"></div>
+<div id="legend"></div>
+<section id="right">
+  <div class="pn"><h2 id="indh">国家零碳园区引导指标</h2><div id="inds"></div></div>
+  <div class="pn" id="fin"><h2>全部措施的投资回报（税后自投）</h2><div class="top"><span class="n" id="f_irr"></span><span>税后年收益率<br><span class="mute" id="f_pb"></span></span></div><div class="g3" id="f_g3"></div><canvas id="cash" aria-label="累计净现金流"></canvas><p class="why mute" id="f_why"></p></div>
+  <div class="pn" id="presp"><h2>可调资源 · 需求响应</h2><div class="tiles" id="rtiles"></div></div>
+  <div class="pn"><h2>数据可信度（每个参数都有出处）</h2><div class="gbar" id="gbar"></div><p class="mute" id="gtxt" style="font-size:1.05rem"></p></div>
+</section>
 <nav id="steps" aria-label="零碳路径"><p id="note" class="mute"></p></nav>
 <section id="day"><div id="dayhead"></div><canvas id="chart" aria-label="典型日各时刻供电功率"></canvas></section>
 <div id="card"></div>
@@ -100,7 +130,7 @@ const ent=D.sites.filter(s=>!s.wwtp),byId=Object.fromEntries(D.sites.map(s=>[s.i
 const E=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ---------- 文字 ---------- */
-$("#badge").textContent=D.demo?"示范数据，园区为虚构":"";
+$("#badge").textContent=D.demo?"示范数据，示例园区":"";
 $("#badge").style.color="#ffcf8a";
 $("#tgt").textContent="目标 "+D.target.toFixed(1);
 $("#cov").innerHTML=`国家口径 ${D.coverage.total} 类排放源，${D.coverage.done} 类已核清<br>甲烷、制冷剂等另计 ${fmt(D.coverage.other)} 吨当量（节能方案下）`;
@@ -119,10 +149,41 @@ function setStage(i){stage=i;stageAt=performance.now();from={...anim};const s=D.
   $("#inds").innerHTML=D.indicators.map(k=>{const v=k.v[i],ok=v!=null&&v>=k.target;
     return `<div class="ind ${ok?"ok":""}"><div class="row"><span>${k.name}</span><span>${v==null?'<span class="mute">缺数据</span>':`<span class="n">${fmt(v)}</span>%`}</span></div>
     <div class="track"><i style="width:${v||0}%"></i><b style="left:${k.target}%"></b></div></div>`}).join("");
-  $("#fin").style.opacity=i?1:0;$("#vn").textContent=i===3?"兆瓦，模拟值，不含"+D.stages[3].name:"兆瓦，模拟值";$("#auto").textContent=auto?"暂停讲解":"自动讲解";card();draw()}
-$("#indh").textContent="引导指标，绿线为国家目标";
-if(D.fin)$("#fin").innerHTML=[["节能投资，万元",fmt(D.fin.capex)],["每年少支出，万元",fmt(D.fin.saving)],["税后收益率",D.fin.irr==null?"—":fmt(D.fin.irr*100,1)+"%"],["税后回收期",D.fin.payback==null?"—":fmt(D.fin.payback,1)+" 年"]]
-  .map(a=>`<div><div class="n">${a[1]}</div><span class="mute">${a[0]}</span></div>`).join("");
+  $("#fin").style.opacity=1;panels();draw();$("#vn").textContent=i===3?"MW，模拟值，不含热电气化":"MW，模拟值";$("#auto").textContent=auto?"暂停讲解":"自动讲解";card();draw()}
+$("#indh").textContent="国家引导指标（绿线为目标）";
+const T5max=Math.max(1,...D.top5.map(t=>t.v[0]));
+function panels(){const i=stage?1:0,G=D.green,R=D.resp;
+  $("#t5").innerHTML=D.top5.map((t,k)=>`<span><span class="rk n">${k+1}</span>${E(t.name)}</span><span class="tr"><b style="width:${100*t.v[0]/T5max}%"></b><i style="width:${100*t.v[i]/T5max}%;background:${i?C.green:C.co2}"></i></span><span class="n" style="text-align:right">${fmt(t.v[i])}</span>`).join("");
+  const nw=i?G.pv_new:0,bs=i?G.bess:0;
+  $("#gtiles").innerHTML=[["光伏装机 kWp",fmt(nw+G.pv_old)],["新增光伏 kWp",fmt(nw)],["储能 kWh",fmt(bs)],["光伏自用 MWh/年",i?fmt(G.pv_mwh):"—"],["外购绿电 MWh/年",i&&G.buy_mwh?fmt(G.buy_mwh):"—"],["清洁能源占比",fmt(D.indicators[0].v[stage])+"%"]].map(a=>`<div><div class="n">${a[1]}</div><span class="mute">${a[0]}</span></div>`).join("");
+  $("#presp").classList.toggle("dim",!i);
+  $("#rtiles").innerHTML=[["可调容量 kW",fmt(R.kw)],["占额定负荷",fmt(100*R.kw/Math.max(1,R.rated))+"%"],["储能可放 kWh",fmt(R.bess_kwh)],["可转移负荷 kW",fmt(R.shift)],["充电站 处",fmt(R.ev)],["冷库 处",fmt(R.cold)]].map(a=>`<div><div class="n">${a[1]}</div><span class="mute">${a[0]}</span></div>`).join("");
+  const w=D.water,sp=D.split.filter(x=>x.v>0).sort((a,b)=>b.v-a.v)[0];
+  $("#chips").innerHTML=[`<div>用水 <b>${fmt(i?w.p:w.b,1)}</b> 万m³${i&&w.b>0&&w.p<w.b*.995?`（节水 <b>${fmt(100*(1-w.p/w.b))}</b>%）`:""}</div>`,
+    `<div>行动清单 <b>${D.acts.n}</b> 条，涉及投资 <b>${fmt(D.acts.invest)}</b> 万元</div>`,
+    sp?`<div>最大收益来源：${E(sp.name)} <b>${fmt(sp.v)}</b> 万元/年</div>`:"",
+    `<div>国家口径 <b>${D.coverage.done}</b>/${D.coverage.total} 类排放源已核清</div>`].join("")}
+(function(){const g=D.grades,col={"已核实":"#4fe0b5","可信二手":"#4cc9e8","假设":"#ffb454"};
+  $("#gbar").innerHTML=Object.entries(g).map(([k,v])=>`<i style="width:${v[1]*100}%;background:${col[k]||"#888"}"></i>`).join("");
+  $("#gtxt").innerHTML=Object.entries(g).map(([k,v])=>`<span style="color:${col[k]}">●</span> ${k} ${fmt(v[1]*100)}%（${v[0]}）`).join("　")})();
+const F=D.fin;if(F){const pct=v=>v==null?"—":fmt(v*100,1)+"%",yr=v=>v==null?"收不回":fmt(v,1)+" 年";
+  $("#f_irr").textContent=pct(F.irr);$("#f_pb").textContent="回收期 "+yr(F.payback);
+  $("#f_g3").innerHTML=[["投入，万元",fmt(F.capex)],["年节约，万元",fmt(F.saving)],[F.years+" 年净赚，万元",fmt(F.net)]].map(a=>`<div><div class="n">${a[1]}</div><span class="mute">${a[0]}</span></div>`).join("");
+  const c0=D.stages[0].co2,c1=D.stages[D.stages.length-1].co2,cutp=c0>0?(c0-c1)/c0*100:0;
+  $("#f_why").innerHTML=`每投入 1 元，${F.years} 年回收 <b>${F.multiple==null?"—":fmt(F.multiple,1)}</b> 元；全路径减碳 <b>${fmt(c0-c1)}</b> 吨/年（${fmt(cutp)}%）<br>收益打八折：回收期 ${yr(F.payback_low)}，收益率 ${pct(F.irr_low)}`}
+else $("#fin").style.display="none";
+const cc=$("#cash"),cg=cc.getContext("2d");
+function cash(){if(!F)return;const w=cc.clientWidth,h=cc.clientHeight,r=devicePixelRatio||1,u=parseFloat(getComputedStyle(document.documentElement).fontSize);
+  if(cc.width!==Math.round(w*r)||cc.height!==Math.round(h*r)){cc.width=Math.round(w*r);cc.height=Math.round(h*r)}
+  cg.setTransform(r,0,0,r,0,0);cg.clearRect(0,0,w,h);const a=F.cum,n=a.length-1,lo=Math.min(...a,0),hi=Math.max(...a,1),pad=1.1*u,H=h-pad,X=t=>t/n*w,Y=v=>H-(v-lo)/(hi-lo)*(H-4);
+  const prog=Math.min(1,(performance.now()-stageAt)/1400),m=Math.max(1,Math.round(n*(1-(1-prog)**3)));
+  cg.strokeStyle="#ffffff40";cg.lineWidth=1;cg.beginPath();cg.moveTo(0,Y(0));cg.lineTo(w,Y(0));cg.stroke();
+  cg.beginPath();cg.moveTo(0,Y(0));for(let i=0;i<=m;i++)cg.lineTo(X(i),Y(a[i]));cg.lineTo(X(m),Y(0));cg.closePath();
+  const gr=cg.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#4fe0b566");gr.addColorStop(1,"#4fe0b500");cg.fillStyle=gr;cg.fill();
+  cg.beginPath();for(let i=0;i<=m;i++)i?cg.lineTo(X(i),Y(a[i])):cg.moveTo(X(i),Y(a[i]));cg.strokeStyle="#4fe0b5";cg.lineWidth=2.2;cg.stroke();
+  if(F.payback!=null&&F.payback<=m){const px=X(F.payback);cg.fillStyle="#fff";cg.beginPath();cg.arc(px,Y(0),.28*u,0,6.283);cg.fill();
+    cg.font=`${1.02*u}px "Microsoft YaHei UI",sans-serif`;cg.textAlign=px>w*.7?"right":"left";cg.fillText("回本 "+fmt(F.payback,1)+" 年",px+(px>w*.7?-.5:.5)*u,Y(0)-.5*u)}
+  cg.fillStyle="#8fa3b3";cg.font=`${1.02*u}px Bahnschrift,sans-serif`;cg.textAlign="left";cg.fillText("第 0 年",0,h-.2*u);cg.textAlign="right";cg.fillText("第 "+n+" 年",w,h-.2*u)}
 $("#auto").onclick=()=>{auto=!auto;playing=auto||playing;setStage(stage)};
 $("#full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
 addEventListener("keydown",e=>{if(e.target.matches("select"))return;const i=+e.key-1;if(i>=0&&i<D.stages.length){auto=false;setStage(i)}
@@ -145,7 +206,7 @@ function chart(){const w=ch.clientWidth,h=ch.clientHeight,r=devicePixelRatio||1,
     const top=base.map((b,i)=>b+sum(k,Math.min(i/4,23.999)));
     cx.beginPath();top.forEach((v,i)=>i?cx.lineTo(X(i/4),Y(v)):cx.moveTo(0,Y(v)));for(let i=96;i>=0;i--)cx.lineTo(X(i/4),Y(base[i]));
     cx.closePath();cx.globalAlpha=.82;cx.fillStyle=c;cx.fill();cx.globalAlpha=1;cx.strokeStyle="#091119";cx.lineWidth=2;cx.stroke();base=top}
-  cx.fillStyle="#8fa3b3";cx.font=`${.85*u}px Bahnschrift,"Segoe UI",sans-serif`;
+  cx.fillStyle="#8fa3b3";cx.font=`${1.1*u}px Bahnschrift,"Segoe UI",sans-serif`;
   for(let t=0;t<=24;t+=4){cx.textAlign=t===0?"left":t===24?"right":"center";cx.fillText(String(t).padStart(2,"0")+":00",X(t),h-.3*u)}
   cx.fillStyle="#ffffff";cx.fillRect(X(hour)-1,0,2,H)}
 function head(){const H=Math.floor(hour)%24,m=Math.floor((hour%1)*6)*10;$("#clock").textContent=String(H).padStart(2,"0")+":"+String(m).padStart(2,"0");
@@ -156,13 +217,13 @@ ch.onpointerdown=e=>{scrub=true;playing=false;ch.setPointerCapture(e.pointerId);
 
 /* ---------- 三维场景 ---------- */
 const mini=document.body.classList.contains("mini"),cv=$("#scene"),g=cv.getContext("2d");let W,H,R,U,yaw=-.35,pitch=.52,vel=0;
-const span=Math.max(...D.sites.map(s=>Math.hypot(s.x,s.y)),1),K=7.4/span;
+const span=Math.max(...D.sites.map(s=>Math.hypot(s.x,s.y)),1),K=7.4/span,Z=mini?1:1.12;
 const P0=s=>[s.x*K,s.y*K];
-function size(){R=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;U=mini?Math.min(W/96,H/36):Math.min(W/120,H/67.5);draw()}
+function size(){R=Math.min(devicePixelRatio||1,1.25);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;U=mini?Math.min(W/96,H/36):Math.min(W/120,H/67.5);draw()}
 let cY,sY,cP,sP;
 function cam(){cY=Math.cos(yaw);sY=Math.sin(yaw);cP=Math.cos(pitch);sP=Math.sin(pitch)}
-function pr(x,y,z){const a=x*cY-y*sY,b=x*sY+y*cY,d=b*cP-z*sP+26,v=b*sP+z*cP,f=95*U/d;
-  return [W*(mini?.6:.505)+a*f,H*(mini?.52:.455)-v*f,d]}
+function pr(x,y,z){const a=x*cY-y*sY,b=x*sY+y*cY,d=b*cP-z*sP+26,v=b*sP+z*cP,f=95*U*Z/d;
+  return [W*(mini?.6:.515)+a*f,H*(mini?.52:.5)-v*f,d]}
 const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 let soft;function puff(p,r,a){if(!soft){soft=document.createElement("canvas");soft.width=soft.height=64;const q=soft.getContext("2d"),f=q.createRadialGradient(32,32,0,32,32,32);f.addColorStop(0,"rgba(214,170,158,.55)");f.addColorStop(.45,"rgba(196,140,128,.22)");f.addColorStop(1,"rgba(180,120,110,0)");q.fillStyle=f;q.fillRect(0,0,64,64)}
   g.globalAlpha=a;const q=r*U/4;g.drawImage(soft,p[0]-q,p[1]-q,2*q,2*q);g.globalAlpha=1}
@@ -184,6 +245,50 @@ function parts(s,i){if(s.plain){const p=s.wwtp?{box:[[0,0,.4,.3,.25]]}:parts({..
     {box:[[0,0,a*.95,a*.95,.95,1],[-a*.9,.2,.45,.7,.6]],tank:[{x:a*.85,y:-.35,r:.26,h:1.15},{x:a*.85,y:.4,r:.26,h:1.15}]},
     {box:[[0,-a*.36,a*1.3,a*.5,.7,1],[0,a*.42,a*1.3,a*.42,.95,1]],tank:[]},
     {box:[[0,0,a*1.15,a*.75,.65,1],[-a*.2,a*.72,a*.6,.35,1.15]],tank:[{x:a*.8,y:a*.55,r:.2,h:.9}]}][i%4]}
+/* 密集的背景楼群：按设施类型分类、成片分区；只有少数几栋接入了数据（亮边带标签），其余是示意楼群 */
+const CATS={
+ "校园":[["教学楼",.24,[74,163,255],[.5,1.1],[1.2,1]],["学生宿舍",.22,[167,139,250],[1.1,2.0],[.8,.8]],["教工公寓",.12,[244,114,182],[1.0,1.7],[.8,.8]],["实验科研楼",.12,[45,212,191],[.8,1.5],[1,1]],["行政办公",.08,[148,163,184],[.7,1.4],[1,1]],["食堂商业",.1,[251,191,36],[.3,.55],[1.3,1.2]],["体育场馆",.06,[52,211,153],[.25,.45],[1.6,1.4]],["能源配套",.06,[251,146,60],[.3,.6],[.9,.9]]],
+ "医院":[["住院部",.28,[244,114,182],[1.2,2.2],[.9,.9]],["门诊医技",.24,[74,163,255],[.7,1.3],[1.3,1]],["行政后勤",.1,[148,163,184],[.6,1.1],[1,1]],["医护公寓",.14,[167,139,250],[1,1.8],[.8,.8]],["商业配套",.08,[251,191,36],[.3,.55],[1.3,1.2]],["能源动力",.08,[251,146,60],[.3,.6],[.9,.9]],["科研教学",.08,[45,212,191],[.8,1.4],[1,1]]],
+ "工厂与园区":[["生产厂房",.4,[74,163,255],[.3,.65],[1.6,1.3]],["仓储物流",.22,[251,191,36],[.25,.45],[1.8,1.4]],["办公研发",.12,[148,163,184],[.7,1.4],[1,1]],["公用工程",.12,[251,146,60],[.3,.7],[1,1]],["员工宿舍",.08,[167,139,250],[.9,1.5],[.8,.8]],["污水处理",.06,[45,212,191],[.2,.35],[1.4,1.2]]],
+ "政府机关":[["办公楼",.38,[74,163,255],[.8,1.7],[1.1,1]],["服务大厅",.12,[45,212,191],[.4,.7],[1.4,1.1]],["会议中心",.1,[148,163,184],[.5,.9],[1.2,1]],["职工宿舍",.14,[167,139,250],[1,1.6],[.8,.8]],["食堂配套",.1,[251,191,36],[.3,.5],[1.3,1.2]],["机房能源",.08,[251,146,60],[.3,.6],[.9,.9]],["停车楼",.08,[100,116,139],[.4,.7],[1.2,1.1]]],
+ "商业综合体":[["购物中心",.28,[251,191,36],[.4,.8],[1.7,1.4]],["写字楼",.26,[74,163,255],[1.4,2.4],[.8,.8]],["酒店",.14,[244,114,182],[1.3,2.1],[.8,.8]],["住宅公寓",.12,[167,139,250],[1.1,1.9],[.8,.8]],["停车楼",.1,[100,116,139],[.4,.7],[1.2,1.1]],["能源站",.1,[251,146,60],[.3,.6],[.9,.9]]],
+ "酒店":[["客房楼",.46,[244,114,182],[1.1,2.2],[.9,.9]],["会议宴会",.14,[74,163,255],[.4,.8],[1.4,1.2]],["餐饮",.12,[251,191,36],[.3,.5],[1.3,1.2]],["康体休闲",.1,[52,211,153],[.25,.45],[1.5,1.3]],["员工后勤",.1,[148,163,184],[.4,.8],[1,1]],["能源机房",.08,[251,146,60],[.3,.6],[.9,.9]]],
+ "数据中心":[["机房楼",.46,[74,163,255],[.4,.8],[1.7,1.4]],["冷站制冷",.18,[45,212,191],[.3,.6],[1.2,1.1]],["变电配电",.14,[251,146,60],[.3,.55],[1,1]],["办公运维",.1,[148,163,184],[.6,1.2],[1,1]],["储能电池",.07,[52,211,153],[.2,.4],[1.4,1.2]],["柴发油库",.05,[239,68,68],[.2,.4],[1,1]]],
+ "港口":[["集装箱堆场",.34,[74,163,255],[.15,.3],[2,1.6]],["仓库物流",.22,[251,191,36],[.25,.5],[1.8,1.4]],["冷链冷库",.12,[45,212,191],[.4,.7],[1.4,1.2]],["办公调度",.1,[148,163,184],[.6,1.2],[1,1]],["装卸设施",.1,[239,68,68],[.8,1.5],[.6,.6]],["能源配套",.07,[251,146,60],[.3,.6],[1,1]],["员工生活",.05,[167,139,250],[.8,1.4],[.8,.8]]]};
+const CAT=CATS[D.ftype]||CATS["校园"],WSUM=CAT.reduce((t,c)=>t+c[1],0),hex=c=>"#"+c.map(v=>v.toString(16).padStart(2,"0")).join("");
+const hsh=(a,b)=>{let h=Math.imul(a,73856093)^Math.imul(b,19349663);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
+const pick=u=>{let t=u*WSUM;for(let k=0;k<CAT.length;k++){t-=CAT[k][1];if(t<=0)return k}return CAT.length-1};
+const PITCH=.85,RR=13.2,FILL=[];(function(){let r=20261220;const rnd=()=>(r=(r*1664525+1013904223)>>>0)/4294967296;
+  const gp=[-9.2,8.2],sp=D.sites.map(P0);
+  for(let i=-17;i<=17;i++)for(let j=-17;j<=17;j++){if(i%5===0||j%5===0)continue;const cx=i*PITCH,cy=j*PITCH,rd=Math.hypot(cx,cy);if(rd>RR)continue;
+    if(sp.some(q=>Math.hypot(cx-q[0],cy-q[1])<1.75)||Math.hypot(cx-gp[0],cy-gp[1])<1.7||rnd()<.08)continue;
+    const zone=pick(hsh(Math.floor((i+17)/5),Math.floor((j+17)/5))),n=rd<RR*.55&&rnd()>.6?2:1;
+    for(let k=0;k<n;k++){const ci=rnd()<.72?zone:pick(rnd()),c=CAT[ci],w=PITCH*(n>1?.4:.6+.28*rnd())*c[4][0],d=PITCH*(.55+.33*rnd())*c[4][1],h=(c[3][0]+rnd()*(c[3][1]-c[3][0]))*(1.3-rd/RR*.5);
+      FILL.push([cx+(n>1?(k?.22:-.22):(rnd()-.5)*.14),cy+(rnd()-.5)*.14,Math.min(w,PITCH*.95),Math.min(d,PITCH*.9),h,rnd(),ci])}}})();
+const FCNT=CAT.map(()=>0);FILL.forEach(m=>FCNT[m[6]]++);
+$("#legend").innerHTML=`<b>建筑分类</b><span class="lg" style="--c:#ffffff"><i class="ring"></i>已接入数据（亮边、有标签）</span>`+CAT.map((c,k)=>`<span class="lg" style="--c:rgb(${c[2]})"><i></i>${c[0]} ${FCNT[k]}</span>`).join("")+
+ `<br><b>物质能量流</b><span class="lg" style="--c:${C.grid}"><i></i>电</span><span class="lg" style="--c:${C.water}"><i></i>水</span><span class="lg" style="--c:${C.steam}"><i></i>蒸汽、热</span><span class="lg" style="--c:#ffffff"><i></i>车辆</span><span class="lg" style="--c:${C.pv}"><i></i>光伏</span><span class="mute">　其余楼群为示意，未接入数据</span>`;
+let SUN=0,LF=.6;
+function fbox(m){const [x,y,w0,d0,h,t,ci]=m,col=CAT[ci][2],w=w0/2,d=d0/2,c=[[x-w,y-d],[x+w,y-d],[x+w,y+d],[x-w,y+d]],lo=c.map(q=>pr(...q,0)),hi=c.map(q=>pr(...q,h)),night=1-SUN;
+  if(hi[0][0]<-80||hi[0][0]>W+80||lo[0][1]<-80||hi[0][1]>H+80)return;
+  for(let i=0;i<4;i++){const j=(i+1)%4,n=[c[j][1]-c[i][1],c[i][0]-c[j][0]];if(n[0]*sY+n[1]*cY>=0)continue;const l=.5+.5*Math.abs(n[0])/Math.hypot(...n);
+    poly([lo[i],lo[j],hi[j],hi[i]],`rgb(${10+col[0]*.21*l|0},${22+col[1]*.21*l|0},${34+col[2]*.21*l|0})`);
+    if(h>.6){const at=(u,z)=>pr(c[i][0]+(c[j][0]-c[i][0])*u,c[i][1]+(c[j][1]-c[i][1])*u,z);poly([at(.14,h*.3),at(.86,h*.3),at(.86,h*.74),at(.14,h*.74)],`rgba(${col[0]*.6+90*night|0},${col[1]*.6+80*night|0},${col[2]*.5+30*night|0},${.1+.3*night*(.35+LF*.65)*(t>.4?1:.4)})`)}}
+  poly(hi,`rgb(${26+col[0]*.2|0},${48+col[1]*.2|0},${66+col[2]*.2|0})`,`rgba(${col[0]*.5+70|0},${col[1]*.5+80|0},${col[2]*.5+90|0},.6)`,.9);
+  if(t>.8&&h>.45){const on=SUN*(k1>.5?1:0),q=[[-.3,-.25],[.3,-.25],[.3,.25],[-.3,.25]].map(o=>pr(x+o[0]*w0,y+o[1]*d0,h+.02));poly(q,`rgb(${36+170*on|0},${96+100*on|0},${170-90*on|0})`)}}
+/* 街道上的电、水、蒸汽、车辆：整个园区都在“动” */
+const STREETS=[];for(let k=-3;k<=3;k++){const v=k*5*PITCH,half=Math.sqrt(RR*RR-v*v);STREETS.push({ax:0,v,half,k},{ax:1,v,half,k})}
+function sxy(s,t,lane){const a=(t*2-1)*s.half;return s.ax?[s.v+lane,a]:[a,s.v+lane]}
+function streetFlows(){const gc=stage>1?C.green:C.grid;g.globalCompositeOperation="lighter";
+  STREETS.forEach((s,si)=>{const dir=si%3===0?-1:1;
+    for(const [lane,col,al,n,sp] of [[.13,gc,.26+.22*LF,8,.07],[-.13,C.water,.22,7,.045],[0,C.steam,stage===3?0:.22,6,.055]]){if(al<=0)continue;
+      if(col===C.steam&&(s.k%2||si%4))continue;
+      const a=pr(...sxy(s,0,lane),.05),b=pr(...sxy(s,1,lane),.05);line(a,b,rgba(col,al),1.4);
+      for(let i=0;i<n;i++){const t=((i/n+T*sp*dir*(.6+.8*LF)+si*.137)%1+1)%1;dot(pr(...sxy(s,t,lane),.08),col,2+LF,.95)}}});
+  for(let i=0;i<46;i++){const s=STREETS[i%STREETS.length],dir=i%2?1:-1,t=((i*.173+T*(.05+.03*(i%4))*dir)%1+1)%1,ev=stage>0&&i%3===0;
+    dot(pr(...sxy(s,t,dir*.28),.1),ev?C.green:"#ffffff",1.6,.95)}
+  FILL.forEach((m,i)=>{if(i%2)return;const a=.1+.5*LF*(.35+.65*((hsh(i,7)+T*.15)%1>.5?1:.55));dot(pr(m[0],m[1],m[4]+.12),hex(CAT[m[6]][2]),1.2+LF,a)});
+  g.globalCompositeOperation="source-over"}
 let ei=0;const B=D.sites.map(s=>({s,p:P0(s),g:parts(s,s.wwtp?0:ei++)}));
 const grid=[-9.2,8.2];                     /* 变电站位置 */
 let k1=0;                                   /* 0=现状 1=已装设备，用于过渡 */
@@ -217,7 +322,7 @@ function battery(b){if(!b.s.bess||k1<.3)return;const a=Math.sqrt(Math.max(b.s.ro
   for(let i=0;i<n;i++){const x=b.p[0]-a*.5+i*.36,y=b.p[1]+a*.95,h=.34*Math.min(1,(k1-.3)*2),c=[[x,y],[x+.26,y],[x+.26,y+.5],[x,y+.5]],lo=c.map(q=>pr(...q,0)),hi=c.map(q=>pr(...q,h));
     for(let k=0;k<4;k++){const j=(k+1)%4,q=[c[j][1]-c[k][1],c[k][0]-c[j][0]];if(q[0]*sY+q[1]*cY<0)poly([lo[k],lo[j],hi[j],hi[k]],"#12392f",rgba("#4fe0b5",.5),.8)}
     poly(hi,on?"#2bb487":"#1c5c49",rgba("#4fe0b5",.9),1)}}
-const sun=()=>{const d=D.days.findIndex(d=>d.id===day),m=Math.max(...ent.map(s=>Math.max(1,...D.series.p[s.id][day]["光伏自用"])));return Math.max(0,Math.sin((hour-5.7)/12.8*Math.PI))*(hour>5.7&&hour<18.5?1:0)};
+const sun=()=>Math.max(0,Math.sin((hour-5.7)/12.8*Math.PI))*(hour>5.7&&hour<18.5?1:0);
 const curve=(a,b,t,z)=>pr(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,z*4*t*(1-t));
 /* 地面折线管道 */
 function route(a,b){const m=[b[0],a[1]],l1=Math.abs(b[0]-a[0]),l2=Math.abs(b[1]-a[1]),L=l1+l2||1;return t=>{const s=t*L;return s<l1?[a[0]+(m[0]-a[0])*s/l1,a[1]]:[b[0],a[1]+(b[1]-a[1])*(s-l1)/(l2||1)]}}
@@ -234,6 +339,11 @@ function scene(){cam();g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H);
   const glow=pr(0,0,0),rg=g.createRadialGradient(glow[0],glow[1],0,glow[0],glow[1],42*U);rg.addColorStop(0,`rgba(${50+60*s|0},${120+30*s|0},150,${.08+.07*s})`);rg.addColorStop(1,"rgba(50,120,150,0)");g.fillStyle=rg;g.fillRect(0,0,W,H);
   /* 地面光环 */g.globalCompositeOperation="lighter";[[10.6,.5,1.6],[11.1,.16,5],[12.6,.22,1]].forEach(([r,al,w],k)=>{const n=96,o=T*(k%2?-.05:.04);
     for(let i=0;i<n;i++){if(k===1?i%3===2:k===2&&i%16>11)continue;const a=i/n*6.283+o,b=(i+1)/n*6.283+o;line(pr(r*Math.cos(a),r*Math.sin(a),0),pr(r*Math.cos(b),r*Math.sin(b),0),`rgba(76,201,232,${al*(.55+.45*Math.sin(a*2+T*.6))})`,w)}});g.globalCompositeOperation="source-over";
+  /* 变电站 */const tw=[[0,0],[.5,.1]];for(const q of tw){const x=grid[0]+q[0]*2.2,y=grid[1]+q[1],c="rgba(170,210,230,.8)",t=pr(x,y,2.6);for(const o of [[-.28,-.28],[.28,-.28],[.28,.28],[-.28,.28]])line(pr(x+o[0],y+o[1],0),t,c,1);for(const z of [1.5,2,2.4]){line(pr(x-.6,y,z),pr(x+.6,y,z),c,1.1)}}
+  /* 建筑，从远到近 */
+  const items=[];SUN=s;{const tt=sum('购电',hour)+sum('光伏自用',hour)+sum('储能放电',hour);LF=Math.max(.15,Math.min(1,tt/peak))}FILL.forEach(m=>items.push([pr(m[0],m[1],0)[2],()=>fbox(m)]));B.forEach(b=>{b.g.box.forEach(m=>items.push([pr(b.p[0]+m[0],b.p[1]+m[1],0)[2],()=>box(b,m)]));b.g.tank.forEach(m=>items.push([pr(b.p[0]+m.x,b.p[1]+m.y,0)[2],()=>tank(b,m)]));items.push([pr(b.p[0],b.p[1]+1.3,0)[2],()=>battery(b)])});
+  items.sort((a,b)=>b[0]-a[0]).forEach(i=>i[1]());
+  streetFlows();
   /* 管线与电流 */
   const gc=stage>1?C.green:C.grid,mx=Math.max(1,...ent.map(e=>at(e.id,"购电",hour)));
   g.globalCompositeOperation="lighter";
@@ -241,22 +351,18 @@ function scene(){cam();g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H);
   if(k1>.5)for(const l of D.links){const a=P0(byId[l.a]),b=P0(byId[l.b]);
     if(l.a===l.b)flow(t=>[a[0]+1.75*Math.cos(t*6.283),a[1]+1.75*Math.sin(t*6.283)],C.water,.5,7,.05,1.2);else flow(route([a[0]+.55,a[1]+.55],[b[0]+.35,b[1]]),l.kind==="steam"?C.steam:C.water,1,12,.28,2.6)}
   g.globalCompositeOperation="source-over";
-  /* 变电站 */const tw=[[0,0],[.5,.1]];for(const q of tw){const x=grid[0]+q[0]*2.2,y=grid[1]+q[1],c="rgba(170,210,230,.8)",t=pr(x,y,2.6);for(const o of [[-.28,-.28],[.28,-.28],[.28,.28],[-.28,.28]])line(pr(x+o[0],y+o[1],0),t,c,1);for(const z of [1.5,2,2.4]){line(pr(x-.6,y,z),pr(x+.6,y,z),c,1.1)}}
-  /* 建筑，从远到近 */
-  const items=[];B.forEach(b=>{b.g.box.forEach(m=>items.push([pr(b.p[0]+m[0],b.p[1]+m[1],0)[2],()=>box(b,m)]));b.g.tank.forEach(m=>items.push([pr(b.p[0]+m.x,b.p[1]+m.y,0)[2],()=>tank(b,m)]));items.push([pr(b.p[0],b.p[1]+1.3,0)[2],()=>battery(b)])});
-  items.sort((a,b)=>b[0]-a[0]).forEach(i=>i[1]());
   /* 排放 */const tot=puffs.length*anim.co2/D.stages[0].co2;let n=0;
   const share=B.map(b=>b.s.wwtp?.04:(b.s.grid[stage?1:0]*(stage>1?0:.8325)+b.s.gas[stage?1:0]*21.65)),ss=share.reduce((a,b)=>a+b,0)||1;
   B.forEach((b,i)=>{const m=Math.round(tot*share[i]/ss);smoke(b,n,Math.min(puffs.length,n+m));n+=m});
   /* 光伏电流 */g.globalCompositeOperation="lighter";if(k1>.6&&s>.03)B.forEach(b=>{if(!(b.s.pv||b.s.pv0))return;const v=at(b.s.id,"光伏自用",hour)/((b.s.pv||0)+(b.s.pv0||0));for(let i=0;i<9;i++){const t=(i/9+T*.16)%1;dot(pr(b.p[0]+((i*.37)%1-.5)*1.6,b.p[1]+((i*.61)%1-.5),2.5-1.6*t),"#ffc24d",1.7,Math.sin(Math.PI*t)*Math.min(1,v*2))}});
   g.globalCompositeOperation="source-over";
   /* 标签 */g.textAlign="center";labels=[];
-  B.forEach(b=>{const q=pr(b.p[0],b.p[1],0),y=q[1]+(b.s.wwtp?4.6:5.6)*U;g.font=`600 ${1.15*U}px "Microsoft YaHei UI","Microsoft YaHei",sans-serif`;
+  B.forEach(b=>{const q=pr(b.p[0],b.p[1],0),y=q[1]+(b.s.wwtp?4.6:5.6)*U;g.font=`600 ${1.4*U}px "Microsoft YaHei UI","Microsoft YaHei",sans-serif`;
     const kw=b.s.wwtp?"":fmt((at(b.s.id,"购电",hour)+at(b.s.id,"光伏自用",hour)+at(b.s.id,"储能放电",hour))/1e3,1)+" MW",w=g.measureText(b.s.name).width;
-    g.font=`${1.15*U}px Bahnschrift,"Segoe UI",sans-serif`;const w2=kw?g.measureText(kw).width+.6*U:0,tw=w+w2+1.6*U;
+    g.font=`${1.4*U}px Bahnschrift,"Segoe UI",sans-serif`;const w2=kw?g.measureText(kw).width+.6*U:0,tw=w+w2+1.6*U;
     g.fillStyle="rgba(6,13,19,.78)";g.beginPath();g.roundRect(q[0]-tw/2,y-1.25*U,tw,2.1*U,.4*U);g.fill();
-    g.textAlign="left";g.fillStyle="#fff";g.font=`600 ${1.15*U}px "Microsoft YaHei UI","Microsoft YaHei",sans-serif`;g.fillText(b.s.name,q[0]-tw/2+.8*U,y+.22*U);
-    if(kw){g.fillStyle="#a9bcc9";g.font=`${1.15*U}px Bahnschrift,"Segoe UI",sans-serif`;g.fillText(kw,q[0]-tw/2+.8*U+w+.6*U,y+.22*U)}
+    g.textAlign="left";g.fillStyle="#fff";g.font=`600 ${1.4*U}px "Microsoft YaHei UI","Microsoft YaHei",sans-serif`;g.fillText(b.s.name,q[0]-tw/2+.8*U,y+.22*U);
+    if(kw){g.fillStyle="#a9bcc9";g.font=`${1.4*U}px Bahnschrift,"Segoe UI",sans-serif`;g.fillText(kw,q[0]-tw/2+.8*U+w+.6*U,y+.22*U)}
     labels.push([b.s.id,q[0],y,tw/2,pr(b.p[0],b.p[1],.5)])})}
 let labels=[];
 function card(){const c=$("#card"),s=picked&&byId[picked];if(!s||s.wwtp){c.style.display="none";return}const i=stage?1:0,
@@ -268,13 +374,13 @@ let dn=null;cv.onpointerdown=e=>{dn=[e.clientX,e.clientY,yaw,pitch,0];cv.setPoin
 cv.onpointermove=e=>{if(!dn)return;const x=e.clientX-dn[0],y=e.clientY-dn[1];if(Math.hypot(x,y)>4)dn[4]=1;yaw=dn[2]+x*.005;pitch=Math.max(.22,Math.min(1.1,dn[3]+y*.004));draw()};
 cv.onpointerup=e=>{cv.classList.remove("drag");if(dn&&!dn[4]){const h=labels.map(l=>[l[0],Math.min(Math.hypot(e.clientX-l[4][0],e.clientY-l[4][1]),Math.hypot(e.clientX-l[1],e.clientY-l[2]))]).sort((a,b)=>a[1]-b[1])[0];picked=h&&h[1]<5*U&&h[0]!==picked?h[0]:null;card();draw()}dn=null};
 /* ---------- 主循环 ---------- */
-let last=performance.now(),chartAt=0,need=true;const draw=()=>{need=true};
+let last=performance.now(),chartAt=0,need=true,lastScene=0;const draw=()=>{need=true};
 function tick(now){const dt=Math.min(.05,(now-last)/1e3);last=now;const p=Math.min(1,(now-stageAt)/1100),e=1-(1-p)**3,s=D.stages[stage];
   anim.x=from.x+(s.x-from.x)*e;anim.co2=from.co2+(s.co2-from.co2)*e;
   const goal=stage?1:0,moving=Math.abs(goal-k1)>.002||p<1;k1+=(goal-k1)*(calm?1:Math.min(1,dt*2.2));
   if(playing&&!dn){hour=(hour+dt*1.1)%24}if(!calm){T+=dt;if(!dn)yaw+=dt*.018}
   if(auto&&now-stageAt>13000)setStage((stage+1)%D.stages.length);
-  if(!calm||need||moving||playing){$("#x").textContent=anim.x.toFixed(2);$("#co2v").textContent=fmt(anim.co2);scene();if(now-chartAt>60||need){chart();head();if(picked)card();chartAt=now}need=false}
+  if((!calm||need||moving||playing)&&(need||moving||now-lastScene>30)){lastScene=now;$("#x").textContent=anim.x.toFixed(2);$("#co2v").textContent=fmt(anim.co2);scene();if(now-chartAt>60||need){chart();head();cash();if(picked)card();chartAt=now}need=false}
   requestAnimationFrame(tick)}
 const q=new URLSearchParams(location.search);if(q.has("stage")){auto=false;stage=+q.get("stage")}if(q.has("hour")){hour=+q.get("hour");playing=false}if(q.has("pick"))picked=q.get("pick");
 k1=stage?1:0;addEventListener("resize",size);size();setStage(stage);requestAnimationFrame(tick);

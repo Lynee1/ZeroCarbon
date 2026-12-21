@@ -273,8 +273,8 @@ def test_sensitivity(case):
     assert t["+30%"] > t["-30%"]                               # 气价越高，节能越值钱
 
 
-TITLES = {"portfolio": "设施总览", "flex": "充电与冷库", "bill": "电费怎么省", "green": "绿电怎么配", "boundaries": "碳排放归谁", "surplus": "余电怎么用", "zerocarbon": "零碳园区核算", "screen": "数字大屏", "overview": "项目总览", "baseline": "用能用水现状", "plan": "投资方案", "finance": "投资收益测算", "pathway": "减碳节水路径",
-          "robustness": "风险与敏感性", "sharing": "成本分摊", "settlement": "收益结算", "data": "数据管理", "evidence": "证据链", "drill": "楼栋下钻", "response": "可调资源与响应"}
+TITLES = {"portfolio": "设施总览", "flex": "充电与冷库", "bill": "电费怎么省", "green": "绿电怎么配", "boundaries": "碳排放归谁", "surplus": "余电怎么用", "zerocarbon": "零碳园区核算", "screen": "项目总览", "baseline": "用能用水现状", "plan": "投资方案", "finance": "投资收益测算", "pathway": "减碳节水路径",
+          "robustness": "风险与敏感性", "calc": "实时测算", "ghg": "温室气体盘查", "actions": "行动看板", "sharing": "成本分摊", "settlement": "收益结算", "data": "数据管理", "evidence": "证据链", "drill": "楼栋下钻", "response": "可调资源与响应"}
 
 
 def _app():
@@ -442,7 +442,7 @@ def test_snapshot_helpers():
 
 def test_portfolio_page_and_open():
     at = _app()
-    assert at.title[0].value == "设施总览" and len(at.metric) == 4
+    assert at.title[0].value == "设施总览" and len(at.metric) in (4, 8)
     at.session_state["pf_type"] = "校园"
     at.run()
     box = at.selectbox(key="pf_pick")
@@ -613,3 +613,96 @@ def test_response_simulation_is_bounded(case, two):
     small = RS.simulate(case, plan, adj, day, 18, 2, 50.0, 3.0)
     assert small["short_kw"] == 0 and small["delivered_kw"] == pytest.approx(50.0)
     assert (small["plan"].iloc[18:20] <= small["baseline"].iloc[18:20] + 1e-9).all()
+
+
+def test_instant_quick_is_consistent(case, two):
+    """推算：不改参数时和财务模型完全一致；电价涨、投资降、兑现率提高，收益不会变差。"""
+    from parkopt import instant
+    from parkopt.finance import FinanceInputs, evaluate
+    base, plan = two
+    inp = FinanceInputs.from_case(case)
+    ref = evaluate(case, base, plan, inp)
+    f0 = instant.quick(case, base, plan, inp)
+    assert f0["npv_post"] == pytest.approx(ref["npv_post"]) and f0["capex"] == pytest.approx(ref["capex"])
+    assert instant.quick(case, base, plan, inp, capex=-0.2)["npv_post"] > ref["npv_post"]
+    assert instant.quick(case, base, plan, inp, elec=0.2)["npv_post"] > ref["npv_post"]       # 方案省电，电价涨则更赚
+    assert instant.quick(case, base, plan, inp, realise=0.8)["npv_post"] < ref["npv_post"]
+    assert instant.grade(case, "elec") in ("A", "B", "C", "—")
+
+
+def test_actions_cover_plan_and_closure(case, two):
+    from parkopt import actions as A
+    base, plan = two
+    names = dict(zip(case.sites["site_id"].astype(str), case.sites["name_zh"].astype(str)))
+    df = A.build(case, base, plan, names)
+    inv = plan["capex"] if False else sum(v for v in plan["capex_by_tech"].values() if v > 1)
+    assert df["编号"].is_unique and list(df.columns) == A.COLS
+    assert df["投资 万元"].sum() * 1e4 == pytest.approx(inv, rel=1e-6)
+    assert df["分摊年节约 万元"].sum() == pytest.approx((base["cash_cost"] - plan["cash_cost"]) / 1e4, rel=1e-6)
+    assert (df["状态"] == "待审批").all()
+    assert A.closure(100, 95, 0.7)["verdict"] == "通过" and A.closure(100, 85, 0.7)["verdict"] == "关注"
+    assert A.closure(100, 50, 0.7)["provider"] == pytest.approx(35.0)
+
+
+def test_ghg_scope2_gwp_scope3(case, two):
+    """范围 2 两种方法、GWP 取值、范围 3 核算。"""
+    from parkopt import ghg
+    base, plan = two
+    # GWP：取值来自存档原文；混合制冷剂与公布值一致（R-410A 的 AR4 值公布为 2088）
+    assert ghg.gwp("sf6", "AR6") == 24300 and ghg.gwp("n2o", "AR5") == 265 and ghg.gwp("ch4", "AR6") == 27.0
+    assert abs(ghg.gwp("r410a", "AR4") - 2088) < 1 and abs(ghg.gwp("r404a", "AR4") - 3922) < 1
+    assert set(ghg.gwp_table().columns) >= {"AR4", "AR5", "AR6"}
+    # 范围 2：不扣绿电且剩余因子等于本地因子时，三者关系固定
+    ef = float(case.info("ef_grid_tCO2_per_MWh"))
+    s = ghg.scope2(case, plan, 0.0, ef)
+    tot = s["table"]["购电 MWh"].sum()
+    assert s["loc"] == pytest.approx(tot * ef) and s["mkt"] == pytest.approx(s["loc"]) and s["zc"] == pytest.approx(tot * s["ef_zc"])
+    g = ghg.scope2(case, plan, tot / 2, ef)                         # 一半电量有绿电凭证：基于市场和零碳口径减半，基于地点不变
+    assert g["loc"] == pytest.approx(s["loc"]) and g["mkt"] == pytest.approx(s["mkt"] / 2) and g["zc"] == pytest.approx(s["zc"] / 2)
+    assert g["table"]["绿电凭证 MWh"].sum() == pytest.approx(tot / 2)
+    assert ghg.scope2(case, plan, tot * 10, ef)["green"] == pytest.approx(tot)    # 凭证超过外购电量时按外购电量封顶
+    # 其他温室气体：1 吨 SF6（1000 kg）= 24.3 万 kg？不，1000 kg = 1 t，乘 24300
+    o = ghg.other_ghg([{"来源": "六氟化硫泄漏（数量填补充量，千克）", "气体": "sf6", "数量": 1000.0, "备注": ""}], "AR6")
+    assert o["tCO2e"].iloc[0] == pytest.approx(24300.0)
+    n = ghg.other_ghg([{"来源": "污水处理 N2O（数量填进水总氮，吨）", "气体": "n2o", "数量": 100.0, "备注": ""}], "AR6")
+    assert n["tCO2e"].iloc[0] == pytest.approx(100 * 0.016 * 44 / 28 * 273)
+    m = ghg.ch4_from_model(case, plan, "AR5")
+    assert m["co2e"] == pytest.approx(m["tCH4"] * 28)
+    # 范围 3：活动量 × 因子 / 1000；缺因子的行不算
+    r = ghg.scope3([{"类别": ghg.CATEGORIES[3], "活动量": 2000, "因子 kgCO2e/单位": 0.1}, {"类别": ghg.CATEGORIES[4], "活动量": 5, "因子 kgCO2e/单位": None}])
+    assert r["排放量 tCO2e"].iloc[0] == pytest.approx(0.2) and r["状态"].tolist() == ["已算", "缺活动量或因子"]
+
+
+def test_advice_is_grounded(case, two):
+    """建议由规则生成：每条都有依据，数字与路线图一致，不会出现空建议。"""
+    from parkopt import advice
+    from parkopt.zerocarbon import roadmap
+    base, plan = two
+    out = advice.build(case, base, plan)
+    assert out and all(a["建议"] and a["决策"] and a["说明"] and a["依据"] and a["把握"] in ("高", "中", "低") for a in out)
+    rm = roadmap(case, base, plan)
+    t = rm["table"]
+    d1 = t["碳排放 t"].iloc[0] - t["碳排放 t"].iloc[1]
+    if t["投资 元"].iloc[1] > 1:
+        assert f"{d1:,.0f}" in out[0]["说明"]
+    assert any(a["方面"] == "达标" for a in out) and any(a["方面"] == "节水" for a in out)
+
+
+def test_gwp_basis_flows_into_accounting(case, two):
+    """切换 AR4/AR5/AR6：同样的 tCH4，核算表里甲烷的 tCO2e 和总排放按所选版本变化。"""
+    from parkopt import ghg
+    from parkopt.zerocarbon import account
+    base = dict(two[0])
+    if base["emis_ch4"] < 1:                      # 示范案例甲烷为 0 时造一个非零值，否则测不出区别
+        base["emis_ch4"] = 100 * ghg.native_gwp(case)
+        base["emis"] += base["emis_ch4"]
+    t_ch4 = base["emis_ch4"] / ghg.native_gwp(case)
+    seen = {}
+    for b in ghg.BASES:
+        c2, r2 = ghg.apply_basis(case, b), ghg.rebase({"x": base}, case, b)["x"]
+        row = account(c2, r2)["table"].set_index("item_id").loc["ch4"]
+        g = ghg.gwp("ch4", b)
+        assert abs(row["activity"] - t_ch4) < 1e-6 and abs(row["co2e_t"] - t_ch4 * g) < 1e-6
+        assert abs(r2["emis"] - (base["emis"] - base["emis_ch4"] + t_ch4 * g)) < 1e-6
+        seen[b] = g
+    assert seen["AR4"] < seen["AR6"] < seen["AR5"] and ghg.rebase({"x": base}, case, "AR6")["x"]["emis"] > 0

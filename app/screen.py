@@ -20,6 +20,51 @@ def _series(case, r: dict) -> dict:
     return out
 
 
+def _invest(f: dict) -> dict:
+    """投资价值：累计现金流曲线、回报倍数、收益打八折后的结果（粗算：把各年税后现金流乘 0.8，投资不变）。"""
+    from parkopt.finance import irr, payback
+    post = [float(x) for x in f["flows"]["税后"]]
+    cum, t = [], 0.0
+    for x in post:
+        t += x
+        cum.append(round(t / 1e4, 1))
+    low = [post[0]] + [x * 0.8 for x in post[1:]]
+    pb = payback(low)
+    return {"years": f["years"], "cum": cum, "net": round(t / 1e4), "multiple": (t + -post[0]) / -post[0] if post[0] < 0 else None,
+            "npv": f["npv_post"] / 1e4, "irr_low": irr(low), "payback_low": pb if pb < 100 else None}
+
+
+def _extras(case, base: dict, plan: dict, caps: list) -> dict:
+    """大屏上的其余面板：楼栋碳排前五、绿色能源、可调资源、数据可信度、收益来源、行动清单。"""
+    from parkopt import actions, drill, evidence, response
+    names = dict(zip(case.sites["site_id"].astype(str), case.sites["name_zh"].astype(str)))
+    b, p = drill.site_totals(case, base).set_index("site"), drill.site_totals(case, plan).set_index("site")
+    top = b["碳排放 t"].sort_values(ascending=False).head(5)
+    top5 = [{"name": names.get(s, s), "v": [round(float(b.loc[s, "碳排放 t"])), round(float(p.loc[s, "碳排放 t"]))]} for s in top.index]
+    new_pv = sum(c["容量"] for c in caps if c["技术"] in ("屋顶光伏", "车棚空地光伏"))
+    old_pv = sum(case.pv_existing(str(s)) for s in case.sites["site_id"])
+    led = plan["ledger"]
+    g = plan.get("green", {})
+    adj = response.adjustable(case, plan)
+    grades = evidence.grade_counts(evidence.ledger(case))
+    cs = drill.cost_split(base, plan)
+    acts = actions.build(case, base, plan, names)
+    flex = case.sites["flex"].astype(str) if "flex" in case.sites else []
+    from parkopt.portfolio import facility_type
+    return {
+        "ftype": facility_type(case),
+        "top5": top5,
+        "green": {"pv_new": round(new_pv), "pv_old": round(old_pv), "pv_mwh": round(float(led["光伏自用 MWh"].sum())), "bess": round(sum(c["容量"] for c in caps if c["技术"] == "储能")),
+                  "buy_mwh": round(sum(g.values())) if g else 0},
+        "resp": {"kw": round(float(adj["可调 kW"].sum())), "rated": round(float(adj["额定 kW"].sum())), "bess_kwh": round(float(adj["储能 kWh"].sum())),
+                 "shift": round(float(adj["可转移负荷"].sum())) if "可转移负荷" in adj else 0, "ev": int((flex == "ev").sum()) if len(flex) else 0, "cold": int((flex == "cold").sum()) if len(flex) else 0},
+        "grades": {k: [v[0], v[1]] for k, v in grades.items()},
+        "water": {"b": round(base["water"] / 1e4, 1), "p": round(plan["water"] / 1e4, 1)},
+        "split": [{"name": r["项目"], "v": round(float(r["节约 万元/年"]), 1)} for _, r in cs.iterrows() if abs(r["节约 万元/年"]) > 0.5],
+        "acts": {"n": int(len(acts)), "invest": round(float(acts["投资 万元"].sum())), "kinds": acts["类别"].value_counts().to_dict()},
+    }
+
+
 def payload(case, base: dict, plan: dict, title: str, demo: bool, inputs: FinanceInputs | None = None) -> dict:
     rm = roadmap(case, base, plan)
     caps = plan["capacities"].to_dict("records")
@@ -58,7 +103,7 @@ def payload(case, base: dict, plan: dict, title: str, demo: bool, inputs: Financ
     try:
         f = evaluate(case, base, plan, inp)
         fin = {"capex": f["capex"] / 1e4, "irr": f["irr_post"], "payback": f["payback_post"] if f["payback_post"] < 100 else None,
-               "saving": (base["cash_cost"] - plan["cash_cost"]) / 1e4}
+               "saving": (base["cash_cost"] - plan["cash_cost"]) / 1e4, **_invest(f)}
     except ValueError:
         fin = None
     a1 = rm["plan"]
@@ -66,6 +111,7 @@ def payload(case, base: dict, plan: dict, title: str, demo: bool, inputs: Financ
         "title": title, "demo": demo, "sites": sites, "links": links, "stages": stages, "target": rm["target"], "reached": bool(rm["reached"]),
         "tce": a1["tce"], "indicators": indicators, "fin": fin,
         "coverage": {"done": a1["official_done"], "total": a1["official_total"], "other": a1["other_ghg"], "pending": len(a1["pending"])},
+        **_extras(case, base, plan, caps),
         "days": [{"id": str(d.day_type), "name": d.name_zh} for d in case.daytypes.itertuples()],
         "series": {"b": _series(case, base), "p": _series(case, plan)},
         "quality_c": float(case.quality_summary()["C"].sum() / case.quality_summary()["rows"].sum()),

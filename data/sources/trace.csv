@@ -152,6 +152,40 @@ saving_degradation,年节约额衰减率,0.5,%/年,C,finance_policy.csv,,,,,估�
 equity_hurdle,资本金要求收益率,8.0,%,C,finance_policy.csv,,,,,估算，无原文,
 finance_years,自投测算期,20.0,年,C,finance_policy.csv,,,,,估算，无原文,
 pv_mechanism_price_jiangsu,江苏增量新能源机制电价（光伏，2025-06至2026-12并网）,0.36,CNY/kWh,B,finance_policy.csv,S034,S034.html,网页正文,示江苏省机制电价竞价结果。 2026年按光伏竞价项目竞价出清结果：机制电量规模13134939897千瓦时，机制电价水平0.3600元/千瓦时，项目26165个。 11月1,原文已核对,
+gwp_sf6_ar4,六氟化硫 SF6 全球增温潜势GWP100(AR4),22800.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_sf6_ar5,六氟化硫 SF6 全球增温潜势GWP100(AR5),23500.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_nf3_ar4,三氟化氮 NF3 全球增温潜势GWP100(AR4),17200.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_nf3_ar5,三氟化氮 NF3 全球增温潜势GWP100(AR5),16100.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_nf3_ar6,三氟化氮 NF3 全球增温潜势GWP100(AR6),17400.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc23_ar4,HFC-23 全球增温潜势GWP100(AR4),14800.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc23_ar5,HFC-23 全球增温潜势GWP100(AR5),12400.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc23_ar6,HFC-23 全球增温潜势GWP100(AR6),14600.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc32_ar4,HFC-32 全球增温潜势GWP100(AR4),675.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc32_ar5,HFC-32 全球增温潜势GWP100(AR5),677.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc32_ar6,HFC-32 全球增温潜势GWP100(AR6),771.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc125_ar4,HFC-125 全球增温潜势GWP100(AR4),3500.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc125_ar5,HFC-125 全球增温潜势GWP100(AR5),3170.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc134a_ar4,HFC-134a 全球增温潜势GWP100(AR4),1430.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc134a_ar5,HFC-134a 全球增温潜势GWP100(AR5),1300.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc134a_ar6,HFC-134a 全球增温潜势GWP100(AR6),1530.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc143a_ar4,HFC-143a 全球增温潜势GWP100(AR4),4470.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc143a_ar5,HFC-143a 全球增温潜势GWP100(AR5),4800.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc152a_ar4,HFC-152a 全球增温潜势GWP100(AR4),124.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc152a_ar5,HFC-152a 全球增温潜势GWP100(AR5),138.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfc152a_ar6,HFC-152a 全球增温潜势GWP100(AR6),164.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hcfc22_ar4,HCFC-22 全球增温潜势GWP100(AR4),1810.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hcfc22_ar5,HCFC-22 全球增温潜势GWP100(AR5),1760.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hcfc22_ar6,HCFC-22 全球增温潜势GWP100(AR6),1960.0,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_hfo1234yf_ar6,HFO-1234yf 全球增温潜势GWP100(AR6),0.501,tCO2e/t,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+gwp_ch4_fossil_ar5,CH4（化石源） 全球增温潜势GWP100(AR5),30.0,tCO2e/tCH4,A,ghg_gwp.csv,S011,S011.pdf,GHG Protocol《IPCC Global Warming Potential Values》2024-08 版表格（S011 第 2–4 页）,,原文已核对,2026-12-20 对照存档原文表格逐项核对数值
+blend_r410a_hfc32,R-410A 中 HFC-32 的质量占比,0.5,-,C,ghg_gwp.csv,,,,,估算，无原文,
+blend_r410a_hfc125,R-410A 中 HFC-125 的质量占比,0.5,-,C,ghg_gwp.csv,,,,,估算，无原文,
+blend_r407c_hfc32,R-407C 中 HFC-32 的质量占比,0.23,-,C,ghg_gwp.csv,,,,,估算，无原文,
+blend_r407c_hfc125,R-407C 中 HFC-125 的质量占比,0.25,-,C,ghg_gwp.csv,,,,,估算，无原文,
+blend_r407c_hfc134a,R-407C 中 HFC-134a 的质量占比,0.52,-,C,ghg_gwp.csv,,,,,估算，无原文,
+blend_r404a_hfc125,R-404A 中 HFC-125 的质量占比,0.44,-,C,ghg_gwp.csv,,,,,估算，无原文,
+blend_r404a_hfc134a,R-404A 中 HFC-134a 的质量占比,0.04,-,C,ghg_gwp.csv,,,,,估算，无原文,
+blend_r404a_hfc143a,R-404A 中 HFC-143a 的质量占比,0.52,-,C,ghg_gwp.csv,,,,,估算，无原文,
 elec_agency_purchase_jiangsu,江苏代理工商业购电价格(2026年4月),0.3715,CNY/kWh,A,prices_costs.csv,S035,S035.pdf,第1页,26 年4 月30 日代理购电工商业用户电价有关事项公告如下。 1.2026 年4 月，我公司代理工商业购电价格每千瓦时0.3715 元， 代理工商业上网环节线损费用折价每,原文已核对,
 elec_tou_jiangsu_flat,江苏两部制1-10(20)kV平段电价,0.6177,CNY/kWh,A,prices_costs.csv,S035,S035.pdf,第4页,1=2+3+4+5+6 2 3 4 5 6 7 8=1 9 10 11 工 商 业 用 电 两部制 1-10（20）千 0.6177 0.3715 0.0123 0.135,原文已核对,
 elec_tou_jiangsu_peak,江苏两部制1-10(20)kV高峰电价,0.9149,CNY/kWh,A,prices_costs.csv,S035,S035.pdf,第4页,用 电 两部制 1-10（20）千 0.6177 0.3715 0.0123 0.1357 0.0294 0.0688 0.9149 0.6177 0.3762 51.2,原文已核对,

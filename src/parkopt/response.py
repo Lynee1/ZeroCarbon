@@ -18,7 +18,8 @@ RES_ORDER = ["可转移负荷", "冷库", "充电桩", "储能"]
 
 def peak_demand(case: Case, site: str) -> float:
     """现状最高用电负荷 kW（光伏自用之前）。"""
-    return max(case.hourly(site, "elec_MWh").values(), default=0.0)
+    from .drill import _hourly                       # 快速版，结果与 case.hourly 相同
+    return max(_hourly(case, site, "elec_MWh").values(), default=0.0)
 
 
 def adjustable(case: Case, plan: dict, shift: float = 0.10, ev_flex: float = 0.60, cold_frac: float = 0.30) -> pd.DataFrame:

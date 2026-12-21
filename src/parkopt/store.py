@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "data" / "results"
 _VER: dict = {}
-DISPLAY_ONLY = {"audit.py", "portfolio.py", "store.py", "evidence.py", "drill.py", "response.py", "__init__.py"}      # 只做检查和展示、不影响求解结果的模块，改了不让预算结果作废
+DISPLAY_ONLY = {"audit.py", "portfolio.py", "store.py", "evidence.py", "drill.py", "response.py", "instant.py", "actions.py", "ghg.py", "advice.py", "__init__.py"}      # 只做检查和展示、不影响求解结果的模块，改了不让预算结果作废
 
 
 def code_version() -> str:

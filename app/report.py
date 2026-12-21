@@ -57,7 +57,7 @@ def build_report(case, res, h, tornado, alloc, demo: bool, finance=()) -> bytes:
     doc.add_heading("园区水能碳优化方案报告", 0)
     doc.add_paragraph("　".join(x for x in [ui.display_name(case.name), ui.BRAND.get("company", ""), date.today().isoformat()] if x))
     if demo:
-        doc.add_paragraph().add_run("示范数据：园区是虚构的，企业数据按行业基准推算，结果不代表任何真实企业。").bold = True
+        doc.add_paragraph().add_run("示范数据：示例园区，企业数据按行业基准推算。").bold = True
 
     section("结论")
     if h["net"] > 0 and h["invest"] >= 1:

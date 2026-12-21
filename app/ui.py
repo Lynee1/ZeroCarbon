@@ -137,7 +137,9 @@ def persist() -> bool:
 
 def scenarios() -> dict:
     case, key = ctx()
-    res = _scenarios(case, key, persist())
+    raw = st.session_state.get("_case_raw", case)
+    from parkopt import ghg
+    res = ghg.rebase(_scenarios(raw, key, persist()), raw, st.session_state.get("_basis", "AR6"))
     bad = [SHORT[n] for n, r in res.items() if not r["ok"]]
     if bad:
         st.error(f"以下情景没有求出可行方案：{'、'.join(bad)}。请先到“数据管理”页检查案例数据。")
@@ -291,7 +293,7 @@ def header(title: str, sub: str):
     st.title(title)
     st.markdown(f":gray[{sub}]")
     if is_demo():
-        st.caption(":material/info: 示范数据：园区是虚构的，企业数据按行业基准推算，结果不代表任何真实企业。")
+        st.caption(":material/info: 示范数据：示例园区，企业数据按行业基准推算。")
 
 
 def years(x: float) -> str:
@@ -311,7 +313,7 @@ def chart(fig: go.Figure, height: int = 340, legend: bool = True, unit: str = ""
     """统一样式。unit 写在图左上角，代替旋转的纵轴标题。"""
     fig.update_layout(
         height=height, margin=dict(l=8, r=16, t=44, b=8), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family='system-ui, "Microsoft YaHei", "PingFang SC", sans-serif', size=13, color=INK2),
+        font=dict(family='system-ui, "Microsoft YaHei", "PingFang SC", sans-serif', size=16, color=INK2),
         showlegend=legend, legend=dict(orientation="h", y=1.02, yanchor="bottom", x=1, xanchor="right"),
         barcornerradius=4, hoverlabel=dict(bgcolor=PANEL, bordercolor=AXIS, font_color=INK), separators=".,")
     flat = any(getattr(t, "orientation", None) == "h" for t in fig.data)      # 横条图只留竖向网格，其余只留横向
@@ -321,7 +323,7 @@ def chart(fig: go.Figure, height: int = 340, legend: bool = True, unit: str = ""
     fig.update_yaxes(showgrid=not flat, **common)
     if unit:
         fig.add_annotation(text=unit, x=0, y=1.02, xref="paper", yref="paper", xanchor="left", yanchor="bottom",
-                           showarrow=False, font=dict(color=INK2, size=12))
+                           showarrow=False, font=dict(color=INK2, size=14))
     return st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False}, key=key, on_select="rerun" if select else "ignore", selection_mode="points")
 
 
@@ -359,7 +361,7 @@ def park_map(case: Case, r: dict) -> go.Figure:
             hover.append(f"<b>{names[s]}</b><br>" + ("<br>".join(own) or "无新增设备"))
         fig.add_trace(go.Scatter(
             x=[pos[s][0] for s in ids], y=[pos[s][1] for s in ids], mode="markers+text", name=label,
-            text=[names[s] for s in ids], textposition="top center" if label == "企业" else "bottom center", textfont=dict(color=INK, size=14),
+            text=[names[s] for s in ids], textposition="top center" if label == "企业" else "bottom center", textfont=dict(color=INK, size=16),
             marker=dict(size=20, color=color, line=dict(color=SURFACE, width=2)),
             hovertext=hover, hoverinfo="text"))
     xs, ys = [p[0] for p in pos.values()], [p[1] for p in pos.values()]

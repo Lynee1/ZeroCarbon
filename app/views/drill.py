@@ -89,10 +89,14 @@ with c2:
     daily = D.daily(case, R, site, "用水 m3")
     mon = st.select_slider("月份", list(range(1, 13)), value=12, format_func=lambda m: f"{m} 月", key="dr_cal_m")
     z, txt = D.weeks_grid(daily, mon)
+    vals = [v for r in z for v in r if v is not None]
+    zlo, zhi = (min(vals), max(vals)) if vals else (0, 1)
+    if zhi - zlo < 1e-9:
+        zlo, zhi = zlo * 0.9, zhi * 1.1 + 1e-9
     fig = go.Figure(go.Heatmap(z=z, text=[[("" if x is None else str(x)) for x in r] for r in txt], texttemplate="%{text}", x=list("一二三四五六日"), y=[f"第{i + 1}周" for i in range(6)],
-                               colorscale=[[0, "#13283a"], [1, ui.YELLOW]], showscale=False, xgap=3, ygap=3, hovertemplate="%{text} 日：%{z:,.0f} 立方米<extra></extra>"))
+                               colorscale=[[0, "#2a5db0"], [0.5, "#1f9d8a"], [1, "#d98e04"]], zmin=zlo, zmax=zhi, showscale=True, colorbar=dict(thickness=10, len=0.9, tickfont=dict(size=11)), textfont=dict(color="#ffffff", size=13), xgap=3, ygap=3, hovertemplate="%{text} 日：%{z:,.0f} 立方米<extra></extra>"))
     fig.update_yaxes(autorange="reversed")
-    ui.chart(fig, 300, legend=False, unit="每天用水，颜色越亮用得越多", key="dr_cal")
+    ui.chart(fig, 300, legend=False, unit="每天用水：蓝色少、绿色中、橙色多（色条为立方米）", key="dr_cal")
 
 st.divider()
 c1, c2 = st.columns(2, gap="large")

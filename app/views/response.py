@@ -23,7 +23,7 @@ adj = RS.adjustable(case, plan, shift, ev, cold)
 adj["楼栋"] = adj["site"].map(names)
 
 ui.metrics([dict(label="额定负荷合计（千瓦）", value=f"{adj['额定 kW'].sum():,.0f}", plain=True), dict(label="可调容量合计（千瓦）", value=f"{adj['可调 kW'].sum():,.0f}", plain=True),
-            dict(label="可调占额定", value=f"{adj['可调 kW'].sum() / adj['额定 kW'].sum():.0%}", plain=True), dict(label="储能可放电量（千瓦时）", value=f"{adj['储能 kWh'].sum():,.0f}", plain=True)])
+            dict(label="可调容量占额定负荷",help="储能放电算在可调容量里，所以可能超过 100%", value=f"{adj['可调 kW'].sum() / adj['额定 kW'].sum():.0%}", plain=True), dict(label="储能可放电量（千瓦时）", value=f"{adj['储能 kWh'].sum():,.0f}", plain=True)])
 st.subheader("每栋楼的可调能力")
 fig = go.Figure()
 for r_, col in zip(RS.RES_ORDER, (ui.BLUE, ui.AQUA, ui.YELLOW, ui.VIOLET)):

@@ -59,20 +59,45 @@ def _sum_day(h: dict, d: str) -> float:
     return sum(v for (dt, _), v in h.items() if dt == d)
 
 
+def _days(case: Case) -> dict:
+    c = case._cache.setdefault("_drill_days", {})
+    if not c:
+        c.update({str(d): float(n) for d, n in zip(case.daytypes["day_type"], case.daytypes["days"])})
+    return c
+
+
+def _hourly(case: Case, site: str, col: str) -> dict:
+    """case.hourly 的快速版（逐项查表太慢，页面每次刷新都要调几十次）；算法相同，测试核对合计。"""
+    from .case import ANNUAL_TO_HOURLY
+    carrier, factor = ANNUAL_TO_HOURLY[col]
+    shape, days = case._shape(site, carrier), _days(case)
+    total = sum(days[d] * shape.get((d, h), 0.0) for d, h in case.T)
+    a = case.annual_val(site, col) * factor
+    if total <= 0 or a == 0:
+        return {t: 0.0 for t in case.T}
+    return {t: a * shape.get(t, 0.0) / total for t in case.T}
+
+
 def day_values(case: Case, res: dict, site: str) -> dict:
-    """某楼栋每个典型日的：购电 kWh、用水 m3、燃气 GJ、范围 2 排放 t、燃气排放 t。"""
+    """某楼栋每个典型日的：购电 kWh、用水 m3、燃气 GJ、范围 2 排放 t、燃气排放 t。结果按（结果对象，楼栋）缓存。"""
+    cache = case._cache.setdefault("_drill_dv", {})
+    ck = (id(res), site)
+    if ck in cache:
+        return cache[ck][0]
     disp = res["dispatch"]
     g = disp[disp["site"] == site]
     ef, ef_gas = case.info("ef_grid_tCO2_per_MWh"), case.info("ef_ng_tCO2_per_GJ")
     eff = max(case.site_attr(site, "boiler_eff"), 0.5)
-    w = [case.hourly(site, c) for c in WATER_COLS]
+    w = [_hourly(case, site, c) for c in WATER_COLS]
+    by_day = {d: x for d, x in g.groupby("day_type")}
     out = {}
     for d in [str(x) for x in case.daytypes["day_type"]]:
-        gd = g[g["day_type"] == d]
+        gd = by_day.get(d, g.iloc[0:0])
         grid = float(gd["购电"].sum())
         heat = float((gd["锅炉蒸汽"] + gd["锅炉低温热"]).sum()) * GJ_PER_KWH / eff
         out[d] = {"购电 kWh": grid, "用水 m3": sum(_sum_day(x, d) for x in w), "燃气 GJ": heat,
                   "范围2 t": grid / 1000 * ef, "燃气 t": heat * ef_gas}
+    cache[ck] = (out, res)         # 同时握住 res，避免对象被回收后 id 复用
     return out
 
 
@@ -82,7 +107,7 @@ def daily(case: Case, res: dict, site: str, metric: str) -> pd.DataFrame:
     cal = calendar_map(case)
     raw = pd.DataFrame({"date": [c[0] for c in cal], "day_type": [c[1] for c in cal]})
     raw["v"] = [dv[t][metric] for t in raw["day_type"]]
-    annual = sum(case.days(d) * v[metric] for d, v in dv.items())
+    annual = sum(_days(case)[d] * v[metric] for d, v in dv.items())
     s = raw["v"].sum()
     raw["v"] *= annual / s if s > 0 else 0.0
     return raw
@@ -105,7 +130,7 @@ def site_totals(case: Case, res: dict) -> pd.DataFrame:
     rows = []
     for s in case.enterprises:
         dv = day_values(case, res, s)
-        tot = lambda k: sum(case.days(d) * v[k] for d, v in dv.items())
+        tot = lambda k: sum(_days(case)[d] * v[k] for d, v in dv.items())
         rows.append({"site": s, "购电 MWh": tot("购电 kWh") / 1000, "用水 万m3": tot("用水 m3") / 1e4, "燃气 GJ": tot("燃气 GJ"),
                      "范围2 t": tot("范围2 t"), "燃气 t": tot("燃气 t"), "碳排放 t": tot("范围2 t") + tot("燃气 t")})
     return pd.DataFrame(rows)

@@ -54,7 +54,7 @@ def _portfolio(sig: tuple):
         try:
             out.append({"path": p, "stats": quick_stats(Case.from_excel(p))})
         except Exception:
-            continue                                   # 打不开的文件在“数据管理”页提示，这里跳过
+            continue                                   # 打不开的文件在“数据安全与管理”页提示，这里跳过
     return out
 
 
@@ -142,7 +142,7 @@ def scenarios() -> dict:
     res = ghg.rebase(_scenarios(raw, key, persist()), raw, st.session_state.get("_basis", "AR6"))
     bad = [SHORT[n] for n, r in res.items() if not r["ok"]]
     if bad:
-        st.error(f"以下情景没有求出可行方案：{'、'.join(bad)}。请先到“数据管理”页检查案例数据。")
+        st.error(f"以下情景没有求出可行方案：{'、'.join(bad)}。请先到“数据安全与管理”页检查案例数据。")
         st.stop()
     return res
 

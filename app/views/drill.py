@@ -21,14 +21,38 @@ with left:
     st.markdown("**园区平面图**　:gray[圆越大，碳排放越多；点一下选中楼栋]")
     pos = {str(s.site_id): (float(s.x_m), float(s.y_m)) for s in case.sites.itertuples()}
     co2 = tot["碳排放 t"]
-    fig = go.Figure(go.Scatter(
+    xs, ys = [p[0] for p in pos.values()], [p[1] for p in pos.values()]
+    span = max(max(xs) - min(xs), max(ys) - min(ys), 1.0)
+    fig = go.Figure()
+    with st.expander("校园平面图底图（可选）"):
+        up = st.file_uploader("上传平面图（PNG 或 JPG），只在本次会话里使用，不写入服务器", type=["png", "jpg", "jpeg"], key="dr_img")
+        pad = 0.08 * span
+        c = st.columns(4)
+        bx = [c[0].number_input("左边 X（米）", value=float(min(xs) - pad), key="dr_x0"), c[1].number_input("右边 X（米）", value=float(max(xs) + pad), key="dr_x1"),
+              c[2].number_input("下边 Y（米）", value=float(min(ys) - pad), key="dr_y0"), c[3].number_input("上边 Y（米）", value=float(max(ys) + pad), key="dr_y1")]
+        st.caption("四个数是图片四条边对应的坐标，调到图上的楼栋和气泡对得上为止。没有底图时，下面用楼栋占地示意。")
+    if up is not None:
+        import base64
+        mime = "image/png" if up.name.lower().endswith("png") else "image/jpeg"
+        fig.add_layout_image(source=f"data:{mime};base64," + base64.b64encode(up.getvalue()).decode(), xref="x", yref="y", x=bx[0], y=bx[3],
+                             sizex=bx[1] - bx[0], sizey=bx[3] - bx[2], sizing="stretch", opacity=0.65, layer="below")
+    else:                                                      # 没有底图：按屋顶面积画楼栋占地，路网用虚线连到各栋
+        order = sorted(sites, key=lambda s: pos[s][0])
+        fig.add_trace(go.Scatter(x=[pos[s][0] for s in order], y=[pos[s][1] for s in order], mode="lines", line=dict(color="#3b5568", width=2, dash="dot"),
+                                 hoverinfo="skip", showlegend=False))
+        roof = {str(r.site_id): float(r.roof_area_m2) for r in case.sites.itertuples()}
+        for s in sites:
+            h = min(max(roof.get(s, 0.0), 1.0) ** 0.5 / 2, 0.07 * span)
+            fig.add_shape(type="rect", x0=pos[s][0] - h, x1=pos[s][0] + h, y0=pos[s][1] - h, y1=pos[s][1] + h, fillcolor="rgba(120,170,200,0.18)",
+                          line=dict(color="rgba(120,170,200,0.55)", width=1), layer="below")
+    fig.add_trace(go.Scatter(
         x=[pos[s][0] for s in sites], y=[pos[s][1] for s in sites], mode="markers+text", text=[names[s] for s in sites], textposition="top center",
         textfont=dict(color=ui.INK, size=12), customdata=sites,
         marker=dict(size=[18 + 46 * (co2[s] / co2.max()) ** 0.5 for s in sites], color=[co2[s] for s in sites], colorscale=[[0, "#1c4a6b"], [1, ui.ORANGE]],
                     line=dict(color=ui.SURFACE, width=2), opacity=0.9),
         hovertemplate="%{text}<br>碳排放 %{marker.color:,.0f} 吨/年<extra></extra>"))
-    fig.update_xaxes(visible=False, scaleanchor="y")
-    fig.update_yaxes(visible=False)
+    fig.update_xaxes(visible=False, scaleanchor="y", range=[bx[0], bx[1]] if up is not None else None)
+    fig.update_yaxes(visible=False, range=[bx[2], bx[3]] if up is not None else None)
     ev = ui.chart(fig, 460, legend=False, key="dr_map", select=True)
     pts = (ev.selection.points if ev and getattr(ev, "selection", None) else []) if ev else []
     if pts:
@@ -67,6 +91,30 @@ with right:
         fig = go.Figure([ui.bar(D.month_names(), m0.values, "现状", ui.BLUE), ui.bar(D.month_names(), m3.values, "全部措施", ui.AQUA)])
         fig.update_layout(barmode="group", bargap=0.3)
         ui.chart(fig, 300, unit="购电，兆瓦时", key="dr_month")
+        st.markdown("**与上一年对比**")
+        mn = D.month_names()
+        this = {"购电 兆瓦时": m0.values,
+                "用水 立方米": D.monthly(D.daily(case, R0, site, "用水 m3")).values,
+                "碳排放 吨": (D.monthly(D.daily(case, R0, site, "范围2 t")) + D.monthly(D.daily(case, R0, site, "燃气 t"))).values}
+        kk = (key[0], site)
+        base_tbl = pd.DataFrame({"月份": mn, **{f"上年{k}": [None] * 12 for k in this}})
+        if st.session_state.get("_yoy_key") != kk:
+            st.session_state["_yoy_key"], st.session_state["_yoy_tbl"] = kk, base_tbl
+        with st.expander("填入上一年的月度实测值（可从 Excel 粘贴）"):
+            st.session_state["_yoy_tbl"] = st.data_editor(st.session_state["_yoy_tbl"], hide_index=True, width="stretch", num_rows="fixed",
+                                                          disabled=["月份"], key=f"dr_yoy_{site}")
+        prev = st.session_state["_yoy_tbl"]
+        which = st.segmented_control("对比指标", list(this), default="购电 兆瓦时", key="dr_yoy_m") or "购电 兆瓦时"
+        pv = pd.to_numeric(prev[f"上年{which}"], errors="coerce")
+        if pv.notna().sum() == 0:
+            st.info("还没有上一年的数据。填入上面的表后，这里会画出两年的月度对比和同比变化。本年一栏是模型按典型日推算的现状，不是实测。")
+        else:
+            fig = go.Figure([ui.bar(mn, pv.values, "上一年（实测）", ui.BLUE), ui.bar(mn, this[which], "本年（模型推算现状）", ui.ORANGE)])
+            fig.update_layout(barmode="group", bargap=0.3)
+            ui.chart(fig, 280, unit=which, key="dr_yoy")
+            tp, tn = float(pv.sum()), float(sum(v for v, p in zip(this[which], pv) if pd.notna(p)))
+            ui.metrics([dict(label="有数据月份合计：上年", value=f"{tp:,.0f}", plain=True), dict(label="本年（同月份）", value=f"{tn:,.0f}", plain=True),
+                        dict(label="同比变化", value=f"{(tn / tp - 1):+.1%}" if tp else "—", plain=True)])
     else:
         rows = [("购电 兆瓦时", tot0.at[site, "购电 MWh"], tot3.at[site, "购电 MWh"]), ("用水 万立方米", tot0.at[site, "用水 万m3"], tot3.at[site, "用水 万m3"]),
                 ("碳排放 吨", tot0.at[site, "碳排放 t"], tot3.at[site, "碳排放 t"])]

@@ -93,7 +93,7 @@ html:has(.mini){font-size:min(calc(100vw/84),calc(100vh/32))}
 <canvas id="scene" aria-label="园区三维示意图"></canvas>
 <header>
   <div><h1>__TITLE__</h1><p class="mute">__BRAND__</p></div>
-  <div class="right"><p id="badge"></p><p><button id="auto"></button>　<button id="full">全屏</button></p></div>
+  <div class="right"><p id="badge"></p><p><button id="auto"></button>　<button id="spin"></button>　<button id="full">全屏</button></p></div>
 </header>
 <section id="hero">
   <h2>单位能耗碳排放</h2>
@@ -125,7 +125,7 @@ const D=JSON.parse(document.getElementById("data").textContent),$=s=>document.qu
 const C={grid:"#3987e5",pv:"#c98500",bess:"#199e70",steam:"#ff8f5a",water:"#4cc9e8",green:"#4fe0b5",co2:"#ff9d7a"};
 const fmt=(v,d=0)=>v==null?"—":Number(v).toLocaleString("zh-CN",{minimumFractionDigits:d,maximumFractionDigits:d});
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let stage=0,auto=!calm,hour=9,day=D.days[0].id,playing=!calm,picked=null,stageAt=performance.now();
+let spin=!calm,stage=0,auto=!calm,hour=9,day=D.days[0].id,playing=!calm,picked=null,stageAt=performance.now();
 const ent=D.sites.filter(s=>!s.wwtp),byId=Object.fromEntries(D.sites.map(s=>[s.id,s]));
 const E=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -184,6 +184,7 @@ function cash(){if(!F)return;const w=cc.clientWidth,h=cc.clientHeight,r=devicePi
   if(F.payback!=null&&F.payback<=m){const px=X(F.payback);cg.fillStyle="#fff";cg.beginPath();cg.arc(px,Y(0),.28*u,0,6.283);cg.fill();
     cg.font=`${1.02*u}px "Microsoft YaHei UI",sans-serif`;cg.textAlign=px>w*.7?"right":"left";cg.fillText("回本 "+fmt(F.payback,1)+" 年",px+(px>w*.7?-.5:.5)*u,Y(0)-.5*u)}
   cg.fillStyle="#8fa3b3";cg.font=`${1.02*u}px Bahnschrift,sans-serif`;cg.textAlign="left";cg.fillText("第 0 年",0,h-.2*u);cg.textAlign="right";cg.fillText("第 "+n+" 年",w,h-.2*u)}
+const spinTxt=()=>$("#spin").textContent=spin?"画面静止":"画面旋转";spinTxt();$("#spin").onclick=()=>{spin=!spin;spinTxt();need=true};
 $("#auto").onclick=()=>{auto=!auto;playing=auto||playing;setStage(stage)};
 $("#full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
 addEventListener("keydown",e=>{if(e.target.matches("select"))return;const i=+e.key-1;if(i>=0&&i<D.stages.length){auto=false;setStage(i)}
@@ -356,6 +357,7 @@ function scene(){cam();g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H);
   B.forEach((b,i)=>{const m=Math.round(tot*share[i]/ss);smoke(b,n,Math.min(puffs.length,n+m));n+=m});
   /* 光伏电流 */g.globalCompositeOperation="lighter";if(k1>.6&&s>.03)B.forEach(b=>{if(!(b.s.pv||b.s.pv0))return;const v=at(b.s.id,"光伏自用",hour)/((b.s.pv||0)+(b.s.pv0||0));for(let i=0;i<9;i++){const t=(i/9+T*.16)%1;dot(pr(b.p[0]+((i*.37)%1-.5)*1.6,b.p[1]+((i*.61)%1-.5),2.5-1.6*t),"#ffc24d",1.7,Math.sin(Math.PI*t)*Math.min(1,v*2))}});
   g.globalCompositeOperation="source-over";
+  column();
   /* 标签 */g.textAlign="center";labels=[];
   B.forEach(b=>{const q=pr(b.p[0],b.p[1],0),y=q[1]+(b.s.wwtp?4.6:5.6)*U;g.font=`600 ${1.4*U}px "Microsoft YaHei UI","Microsoft YaHei",sans-serif`;
     const kw=b.s.wwtp?"":fmt((at(b.s.id,"购电",hour)+at(b.s.id,"光伏自用",hour)+at(b.s.id,"储能放电",hour))/1e3,1)+" MW",w=g.measureText(b.s.name).width;
@@ -365,6 +367,21 @@ function scene(){cam();g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H);
     if(kw){g.fillStyle="#a9bcc9";g.font=`${1.4*U}px Bahnschrift,"Segoe UI",sans-serif`;g.fillText(kw,q[0]-tw/2+.8*U+w+.6*U,y+.22*U)}
     labels.push([b.s.id,q[0],y,tw/2,pr(b.p[0],b.p[1],.5)])})}
 let labels=[];
+/* 点击楼栋后，在楼顶升起一根柱子：高度按该楼碳排放占最大楼栋的比例，旁边标数值 */
+function column(){const b=B.find(b=>b.s.id===picked);if(!b||b.s.wwtp)return;
+  const i=stage?1:0,val=s=>s.co2[i],mx=Math.max(1,...B.filter(x=>!x.s.wwtp).map(x=>val(x.s))),v=val(b.s),r=v/mx;
+  const bx=(Array.isArray(b.g)?b.g:[b.g]).flatMap(p=>p.box||[]),top=bx.reduce((a,m)=>m[4]>a[4]?m:a,bx[0]),x=b.p[0]+top[0],y=b.p[1]+top[1],w=.5,z0=top[4]+.15,Hm=5,H=Hm*Math.max(r,.04);
+  const c=[[x-w,y-w],[x+w,y-w],[x+w,y+w],[x-w,y+w]];
+  /* 满格参考框（最大楼栋的高度） */
+  g.save();g.strokeStyle="rgba(255,255,255,.28)";g.setLineDash([4,4]);g.lineWidth=1;
+  c.forEach(q=>{const a=pr(...q,z0),e=pr(...q,z0+Hm);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(e[0],e[1]);g.stroke()});g.restore();
+  const lo=c.map(q=>pr(...q,z0)),hi=c.map(q=>pr(...q,z0+H));
+  for(let k=0;k<4;k++){const j=(k+1)%4,n=[c[j][1]-c[k][1],c[k][0]-c[j][0]];if(n[0]*sY+n[1]*cY>=0)continue;
+    const l=.55+.45*Math.abs(n[0])/Math.hypot(...n),f=g.createLinearGradient(0,hi[k][1],0,lo[k][1]);
+    f.addColorStop(0,`rgba(${255*l|0},${150*l|0},${70*l|0},.98)`);f.addColorStop(1,`rgba(${190*l|0},${80*l|0},${40*l|0},.9)`);poly([lo[k],lo[j],hi[j],hi[k]],f,"#fff",1)}
+  poly(hi,"rgba(255,190,120,.98)","#fff",1.2);
+  const t=pr(x,y,z0+H);g.save();g.textAlign="center";g.fillStyle="#fff";g.font=`700 ${1.6*U}px "Microsoft YaHei UI","Microsoft YaHei",sans-serif`;
+  g.fillText(fmt(v)+" 吨/年",t[0],t[1]-1.1*U);g.fillStyle="#ffc896";g.font=`${1.25*U}px "Microsoft YaHei UI","Microsoft YaHei",sans-serif`;g.fillText("碳排放，占最大楼栋 "+fmt(r*100)+"%",t[0],t[1]-3.4*U);g.restore()}
 function card(){const c=$("#card"),s=picked&&byId[picked];if(!s||s.wwtp){c.style.display="none";return}const i=stage?1:0,
   r=[["产量",s.product],["外购电",fmt(s.grid[i])+" MWh/年"],["天然气",stage===3?"部分改用电":fmt(s.gas[i],0)+" 万m³/年"],["自来水",fmt(s.water[i],1)+" 万m³/年"]];
   if(stage)r.push(["屋顶光伏",fmt(s.pv)+" kWp"],["储能",fmt(s.bess)+" kWh"],["余热热泵",fmt(s.hp)+" kW"]);
@@ -378,11 +395,11 @@ let last=performance.now(),chartAt=0,need=true,lastScene=0;const draw=()=>{need=
 function tick(now){const dt=Math.min(.05,(now-last)/1e3);last=now;const p=Math.min(1,(now-stageAt)/1100),e=1-(1-p)**3,s=D.stages[stage];
   anim.x=from.x+(s.x-from.x)*e;anim.co2=from.co2+(s.co2-from.co2)*e;
   const goal=stage?1:0,moving=Math.abs(goal-k1)>.002||p<1;k1+=(goal-k1)*(calm?1:Math.min(1,dt*2.2));
-  if(playing&&!dn){hour=(hour+dt*1.1)%24}if(!calm){T+=dt;if(!dn)yaw+=dt*.018}
+  if(playing&&!dn){hour=(hour+dt*1.1)%24}if(!calm){T+=dt;if(spin&&!dn)yaw+=dt*.018}
   if(auto&&now-stageAt>13000)setStage((stage+1)%D.stages.length);
   if((!calm||need||moving||playing)&&(need||moving||now-lastScene>30)){lastScene=now;$("#x").textContent=anim.x.toFixed(2);$("#co2v").textContent=fmt(anim.co2);scene();if(now-chartAt>60||need){chart();head();cash();if(picked)card();chartAt=now}need=false}
   requestAnimationFrame(tick)}
-const q=new URLSearchParams(location.search);if(q.has("stage")){auto=false;stage=+q.get("stage")}if(q.has("hour")){hour=+q.get("hour");playing=false}if(q.has("pick"))picked=q.get("pick");
+const q=new URLSearchParams(location.search);if(q.has("stage")){auto=false;stage=+q.get("stage")}if(q.has("hour")){hour=+q.get("hour");playing=false}if(q.get("spin")==="0"){spin=false;spinTxt()}if(q.has("pick"))picked=q.get("pick");
 k1=stage?1:0;addEventListener("resize",size);size();setStage(stage);requestAnimationFrame(tick);
 </script>
 </body>

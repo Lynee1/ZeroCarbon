@@ -34,7 +34,7 @@ with c1:
 with c2:
     st.markdown("**已保存的结果**")
     if recs:
-        TASK = {"scenarios": "四个情景", "alloc": "成本分摊", "tornado": "敏感性", "pareto": "成本—碳排放", "bill": "电费", "green": "绿电", "surplus": "余电", "flex": "充电与冷库"}
+        TASK = {"scenarios": "四个情景", "alloc": "内部交易分摊", "tornado": "敏感性", "pareto": "成本—碳排放", "bill": "电费", "green": "绿电", "surplus": "余电", "flex": "充电与冷库"}
         r = pd.DataFrame(recs)
         r["任务"] = r["task"].map(lambda t: TASK.get(t, t))
         r["种类"] = r["kind"].map({"pre": "预先算好", "last": "最近一次"})

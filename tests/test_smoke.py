@@ -274,7 +274,7 @@ def test_sensitivity(case):
 
 
 TITLES = {"portfolio": "设施总览", "flex": "充电与冷库", "bill": "电费怎么省", "green": "绿电怎么配", "boundaries": "碳排放归谁", "surplus": "余电怎么用", "zerocarbon": "零碳园区核算", "screen": "项目总览", "baseline": "用能用水现状", "plan": "投资方案", "finance": "投资收益测算", "pathway": "减碳节水路径",
-          "robustness": "风险与敏感性", "calc": "实时测算", "ghg": "温室气体盘查", "actions": "行动看板", "sharing": "成本分摊", "settlement": "收益结算", "data": "数据管理", "evidence": "证据链", "drill": "楼栋下钻", "response": "可调资源与响应"}
+          "robustness": "风险与敏感性", "carbon_sens": "降碳方案敏感性分析", "calc": "实时测算", "ghg": "温室气体盘查", "actions": "行动看板", "sharing": "平台内部交易系统", "settlement": "收益结算", "data": "数据安全与管理", "evidence": "证据链", "drill": "楼栋下钻", "response": "可调资源与响应"}
 
 
 def _app():
@@ -638,7 +638,7 @@ def test_actions_cover_plan_and_closure(case, two):
     inv = plan["capex"] if False else sum(v for v in plan["capex_by_tech"].values() if v > 1)
     assert df["编号"].is_unique and list(df.columns) == A.COLS
     assert df["投资 万元"].sum() * 1e4 == pytest.approx(inv, rel=1e-6)
-    assert df["分摊年节约 万元"].sum() == pytest.approx((base["cash_cost"] - plan["cash_cost"]) / 1e4, rel=1e-6)
+    assert df["分摊年回报 万元"].sum() == pytest.approx((base["cash_cost"] - plan["cash_cost"]) / 1e4, rel=1e-6)
     assert (df["状态"] == "待审批").all()
     assert A.closure(100, 95, 0.7)["verdict"] == "通过" and A.closure(100, 85, 0.7)["verdict"] == "关注"
     assert A.closure(100, 50, 0.7)["provider"] == pytest.approx(35.0)
@@ -706,3 +706,26 @@ def test_gwp_basis_flows_into_accounting(case, two):
         assert abs(r2["emis"] - (base["emis"] - base["emis_ch4"] + t_ch4 * g)) < 1e-6
         seen[b] = g
     assert seen["AR4"] < seen["AR6"] < seen["AR5"] and ghg.rebase({"x": base}, case, "AR6")["x"]["emis"] > 0
+
+
+def test_code_version_ignores_line_endings(tmp_path):
+    """Windows（CRLF）和 Linux（LF）上的代码版本必须一致，否则线上读不到随仓库带去的预处理结果。"""
+    from pathlib import Path
+    from parkopt import store
+    a = store.code_version()
+    for sub in ("src/parkopt", "data/reference"):
+        (tmp_path / sub).mkdir(parents=True)
+    for f in (store.ROOT / "src" / "parkopt").glob("*.py"):
+        (tmp_path / "src/parkopt" / f.name).write_bytes(f.read_bytes().replace(b"\r\n", b"\n"))
+    for n in ("zero_carbon.csv", "accounting_items.csv", "prices_costs.csv"):
+        src = store.ROOT / "data" / "reference" / n
+        (tmp_path / "data/reference" / n).write_bytes(src.read_bytes().replace(b"\r\n", b"\n"))
+    old = store.ROOT
+    try:
+        store.ROOT = Path(tmp_path)
+        store._VER.clear()
+        b = store.code_version()
+    finally:
+        store.ROOT = old
+        store._VER.clear()
+    assert a == b

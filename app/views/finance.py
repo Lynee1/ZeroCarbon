@@ -5,7 +5,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import ui
-from parkopt.finance import emc_breakeven, evaluate, policy_effects
+from parkopt.finance import emc_breakeven, evaluate, irr, payback, policy_effects
+from parkopt.zerocarbon import roadmap
 
 case, key = ui.ctx()
 ui.header("投资收益测算", "算上税、贷款和补贴以后，投资方实际能拿到多少")
@@ -92,16 +93,65 @@ if emc:
         st.warning("按这组条件，服务方达不到要求的收益率。可以延长合同或提高分成。")
 
 flow = r["flow"]
+st.markdown("#### 碳信用收益（估算）")
+st.caption("把本方案的碳减排折成信用收入。默认“全部减排都能登记”，是**上限情景**：国家方法学目前只覆盖公共建筑围护结构和暖通空调能效提升，"
+           "光伏、绿电、储能都不在内，真能登记的会少得多。数字仅供估算，不是可签发的信用。")
+_ref = pd.read_csv(ui.ROOT / "data" / "reference" / "emission_factors_carbon_prices.csv", encoding="utf-8-sig").set_index("param_id")["value"]
+_p0 = float(_ref.get("price_ccer_2025_avg", 70.76))
+_k = f"{mode}_{key[0][:8]}"
+cc = st.columns(4)
+price = cc[0].number_input("信用价格（元/吨）", 0.0, 1000.0, _p0, 5.0, key=f"cr_price_{_k}", help="默认：CCER 2025 年成交均价（生态环境部）。")
+elig = cc[1].slider("可登记的减排比例", 0, 100, 100, 5, format="%d%%", key=f"cr_elig_{_k}", help="100% 是上限情景。") / 100
+mon = cc[2].number_input("监测核证成本（万元/年）", 0.0, 10000.0, 0.0, 1.0, key=f"cr_mon_{_k}", help="审定、核查、监测、登记费用；暂无可靠数字，默认 0，请自行填写。")
+own = cc[3].slider("归项目方的比例", 0, 100, 100, 5, format="%d%%", key=f"cr_own_{_k}", help="合同约定，没有规则自动给平台。") / 100
+scope = st.segmented_control("减排范围", ["全路径", "方案内措施"], default="全路径", key=f"cr_scope_{_k}",
+                             help="全路径：节能回用、换绿电、用热电气化三步的全部减碳（和大屏、减碳节水路径页一致）。方案内措施：只算本页投资方案里的设备带来的减碳（模型口径）。") or "全路径"
+if scope == "全路径":
+    _rt = roadmap(case, res[ui.S0], res[ui.S3])["table"].reset_index(drop=True)
+    e0, e1 = float(_rt.at[0, "碳排放 t"]), float(_rt.at[3, "碳排放 t"])
+    extra = (float(_rt.at[2, "年成本变化 元"]) + float(_rt.at[3, "年成本变化 元"])) / wan
+    st.caption(f"全路径里的换绿电和用热电气化，每年还要多花（或少花）{extra:,.0f} 万元，这笔钱不在下面的现金流里，看信用收益时请一起考虑。")
+else:
+    e0, e1 = float(res[ui.S0]["emis"]), float(res[name]["emis"])
+cut = max(e0 - e1, 0.0)
+credit_pre = (cut * elig * price / wan - mon) * own                 # 万元/年，税前
+credit_post = credit_pre * (1 - inp.cit_rate)                       # 万元/年，按所得税率扣税
+eq0 = [float(v) for v in flow["资本金净现金流"]]
+eq1 = [v + (credit_post * wan if i > 0 else 0.0) for i, v in enumerate(eq0)]
+pb0, pb1 = payback(eq0), payback(eq1)
+ui.metrics([
+    dict(label="减排前（现状）碳排放 t/年", value=f"{e0:,.0f}", plain=True),
+    dict(label="减排后碳排放 t/年", value=f"{e1:,.0f}", plain=True, delta=f"-{(cut / e0 if e0 else 0):.0%}"),
+    dict(label="年碳信用收益（税前，万元）", value=f"{credit_pre:,.1f}", plain=True),
+    dict(label="占年真实节约", value=f"{credit_pre / (r['saving_net'] / wan):.1%}" if r["saving_net"] else "—", plain=True),
+])
+ui.metrics([
+    dict(label="资本金收益率：不含信用", value=ui.rate(irr(eq0)), plain=True),
+    dict(label="资本金收益率：含信用", value=ui.rate(irr(eq1)), plain=True),
+    dict(label="税后回收期：不含信用", value=ui.years(pb0).replace(" 年", ""), plain=True),
+    dict(label="税后回收期：含信用", value=ui.years(pb1).replace(" 年", ""), plain=True),
+])
+
 st.markdown("#### 投资方的现金流")
-fig = go.Figure([
-    ui.bar(flow["年"], flow["资本金净现金流"] / wan, "当年净现金流", ui.BLUE),
-    go.Scatter(x=flow["年"], y=flow["累计"] / wan, name="累计", mode="lines+markers", line=dict(color=ui.ORANGE, width=2),
-               marker=dict(size=8, line=dict(color=ui.SURFACE, width=2)), hovertemplate="%{y:,.0f} 万元")])
-fig.update_traces(hovertemplate="%{y:,.0f} 万元", selector=dict(type="bar"))
+yrs = flow["年"]
+credit_year = [0.0 if y == 0 else credit_post for y in yrs]
+cum0 = pd.Series(eq0).cumsum() / wan
+cum1 = pd.Series(eq1).cumsum() / wan
+from plotly.subplots import make_subplots
+fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.65, 0.35], vertical_spacing=0.1)
+fig.add_trace(ui.bar(yrs, flow["资本金净现金流"] / wan, "当年净现金流（不含信用）", ui.BLUE), row=1, col=1)
+fig.add_trace(go.Scatter(x=yrs, y=cum0, name="累计（不含碳信用）", mode="lines+markers", line=dict(color=ui.ORANGE, width=2),
+                         marker=dict(size=7, line=dict(color=ui.SURFACE, width=2))), row=1, col=1)
+fig.add_trace(go.Scatter(x=yrs, y=cum1, name="累计（含碳信用）", mode="lines+markers", line=dict(color=ui.AQUA, width=2),
+                         marker=dict(size=7, line=dict(color=ui.SURFACE, width=2))), row=1, col=1)
+fig.add_trace(ui.bar(yrs, credit_year, "每年碳信用收益（税后）", ui.YELLOW), row=2, col=1)
+fig.update_traces(hovertemplate="%{y:,.0f} 万元")
 fig.update_layout(hovermode="x unified", bargap=0.4)
-fig.update_xaxes(dtick=1 if r["years"] <= 12 else 2, title="年（0 为投资年）")
-fig.add_hline(y=0, line=dict(color=ui.AXIS, width=1))
-ui.chart(fig, 360, unit="万元，扣除贷款本息和所得税后", key="fin_flow")
+fig.update_xaxes(dtick=1 if r["years"] <= 12 else 2, title="年（0 为投资年）", row=2, col=1)
+fig.update_yaxes(title_text="累计现金流，万元", row=1, col=1)
+fig.update_yaxes(title_text="碳信用，万元/年", row=2, col=1)
+fig.add_hline(y=0, line=dict(color=ui.AXIS, width=1), row=1, col=1)
+ui.chart(fig, 560, unit="上图：扣除贷款本息和所得税后；下图：碳信用税后收入（两个量级不同，所以分成上下两幅，共用横轴）", key="fin_flow")
 with st.expander("逐年明细（万元）"):
     show = flow.copy()
     show[[x for x in show if x != "年"]] /= wan

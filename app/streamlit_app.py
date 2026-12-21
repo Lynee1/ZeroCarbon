@@ -37,13 +37,14 @@ page = st.navigation({
         st.Page(V / "surplus.py", title="余电怎么用", icon=":material/battery_charging_full:"),
         st.Page(V / "pathway.py", title="减碳节水路径", icon=":material/trending_down:"),
         st.Page(V / "robustness.py", title="风险与敏感性", icon=":material/tune:"),
+        st.Page(V / "carbon_sens.py", title="降碳方案敏感性分析", icon=":material/stacked_line_chart:"),
     ],
     "落地与结算": [
         st.Page(V / "actions.py", title="行动看板", icon=":material/task_alt:"),
-        st.Page(V / "sharing.py", title="成本分摊", icon=":material/handshake:"),
+        st.Page(V / "sharing.py", title="平台内部交易系统", icon=":material/handshake:"),
         st.Page(V / "settlement.py", title="收益结算", icon=":material/receipt_long:"),
     ],
-    "设置": [st.Page(V / "data.py", title="数据管理", icon=":material/database:"),
+    "设置": [st.Page(V / "data.py", title="数据安全与管理", icon=":material/database:"),
            st.Page(V / "evidence.py", title="证据链", icon=":material/fact_check:")],
 }, expanded=True)
 
@@ -55,7 +56,7 @@ with st.sidebar:
     path = st.selectbox("项目", files, key="case_file",
                         format_func=lambda p: ("示范 · " if p.parent.name == "cases" else "") + ui.display_name(p.stem))
     up = st.file_uploader("上传项目数据", type="xlsx", key="case_upload",
-                          help="用“数据管理”页的模板填写。文件只在内存中处理，不会写入服务器磁盘。")
+                          help="用“数据安全与管理”页的模板填写。文件只在内存中处理，不会写入服务器磁盘。")
     basis = st.segmented_control("全球增温潜势（GWP）版本", ["AR4", "AR5", "AR6"], default="AR6", key="gwp_basis",
                                  help="IPCC 第几次评估报告的 100 年 GWP。切换后，核算、路线图、建议和温室气体盘查里的甲烷等气体都按所选版本重算。") or "AR6"
     with st.expander("高级设置"):
@@ -71,7 +72,7 @@ try:
     blocking = [m for m in case.validate() if "可信度" not in m]
 except Exception as e:  # 用户文件可能有任何格式问题，统一给出可读提示
     st.error(f"读不了这份数据：{e}")
-    st.info("请用“数据管理”页提供的模板填写，保留所有工作表和列名。移除上传的文件即可回到原来的项目。")
+    st.info("请用“数据安全与管理”页提供的模板填写，保留所有工作表和列名。移除上传的文件即可回到原来的项目。")
     st.stop()
 
 from parkopt import ghg
@@ -81,7 +82,7 @@ st.session_state["_basis"] = basis
 st.session_state["_project"] = ui.display_name(case.name)
 st.session_state["_demo"] = up is None and path.parent.name == "cases"
 st.session_state["_persist"] = up is None            # 上传的数据不写服务器磁盘，结果也只留在本次会话
-if blocking and page.title != "数据管理":
+if blocking and page.title != "数据安全与管理":
     st.error("数据有问题，修正后才能计算：\n\n" + "\n".join(f"- {m}" for m in blocking))
     st.stop()
 page.run()

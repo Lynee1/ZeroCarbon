@@ -17,13 +17,16 @@ SRC = Path(__file__).resolve().parents[1]
 DST = SRC.parent / "park-wec-opt-github"
 EXCLUDE_DIRS = {".venv", "__pycache__", ".pytest_cache", "outputs", ".git", ".ipynb_checkpoints", ".streamlit_cache"}
 EXCLUDE_PATHS = {"data/private", "data/sources/files", "data/results", "data/runs", "data/readings"}      # 原文有版权，只同步登记表
-EXCLUDE_FILES = ["*.pyc", "~$*", "*.tmp", ".DS_Store", "secrets.toml"]
+EXCLUDE_FILES = ["*.pyc", "~$*", "*.tmp", ".DS_Store", "secrets.toml", "start.bat"]
+KEEP_RESULTS = "*.pre.pkl.gz"      # data/results 里只带预处理结果（示范案例的默认结果，含成本分摊）；“上次求解”的结果是本机使用记录，不同步
 
 
 def wanted(rel: Path) -> bool:
     parts = rel.parts
     if any(p in EXCLUDE_DIRS for p in parts):
         return False
+    if rel.as_posix().startswith("data/results"):
+        return fnmatch.fnmatch(rel.name, KEEP_RESULTS)
     if any(rel.as_posix().startswith(x) for x in EXCLUDE_PATHS):
         return False
     return not any(fnmatch.fnmatch(rel.name, pat) for pat in EXCLUDE_FILES)

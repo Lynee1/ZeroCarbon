@@ -40,7 +40,7 @@ def code_version() -> str:
                 d = pd.read_csv(p, encoding="utf-8-sig").set_index("param_id")
                 h.update(str(d.at["gec_price_2026", "value"]).encode())
             else:
-                h.update(p.read_bytes())
+                h.update(p.read_bytes().replace(b"\r\n", b"\n"))      # 换行符不算改动：Windows 和 Linux 上哈希必须一致
         _VER.update(sig=sig, ver=h.hexdigest()[:16])
     return _VER["ver"]
 

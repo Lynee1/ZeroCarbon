@@ -48,7 +48,7 @@ for c, s in zip(cols, A.STATUS):
 ui.metrics([
     dict(label="总投资（万元）", value=f"{b['invest']:,.0f}", plain=True),
     dict(label="已放行投资（万元）", value=f"{b['released']:,.0f}", delta=f"占 {b['released'] / b['invest']:.0%}" if b["invest"] else None, plain=True),
-    dict(label="已投运的分摊年节约（万元）", value=f"{b['live_saving']:,.0f}", plain=True),
+    dict(label="已投运的分摊年回报（万元）", value=f"{b['live_saving']:,.0f}", plain=True),
     dict(label="已投运的分摊减碳（t/年）", value=f"{b['live_cut']:,.0f}", plain=True),
 ])
 st.progress(sum(b["counts"][s] * (i + 1) for i, s in enumerate(A.STATUS)) / (len(df) * len(A.STATUS)), text="整体进度（每条按所处阶段计）")
@@ -58,7 +58,8 @@ st.caption("在表里直接改“状态”“审批人”“日期”“备注�
 ed = st.data_editor(df, hide_index=True, width="stretch", key=f"act_ed_{key[0]}", disabled=[c for c in A.COLS if c not in ("状态", "审批人", "日期", "备注")],
                     column_config={"状态": st.column_config.SelectboxColumn(options=A.STATUS, required=True),
                                    "投资 万元": st.column_config.NumberColumn(format="%.0f"),
-                                   "分摊年节约 万元": st.column_config.NumberColumn(format="%.1f"),
+                                   "分摊年回报 万元": st.column_config.NumberColumn(format="%.1f"),
+                                   "设施全生命周期总价 万元": st.column_config.NumberColumn(format="%.0f", help="年回报按 20 年、案例折现率折成现值后的合计"),
                                    "分摊减碳 t/年": st.column_config.NumberColumn(format="%.0f")})
 if not ed.equals(df):
     st.session_state[SK] = ed
@@ -71,12 +72,12 @@ live = ed[ed["状态"].isin(A.STATUS[3:])]
 if live.empty:
     st.info("还没有“已投运”的条目。投运以后，在这里填实测的年节约，和预计对比、算分成。")
 else:
-    exp = float(live["分摊年节约 万元"].sum())
+    exp = float(live["分摊年回报 万元"].sum())
     c = st.columns(3)
     meas = c[0].number_input("实测年节约（万元）", 0.0, 1e6, 0.0, 10.0, key="act_meas",
                              help="用电表、气表按“收益结算”页的方法核定，不要拿账单直接减。")
     share = c[1].slider("服务方分成", 0, 100, round(case.info("emc_share", 0.7) * 100), format="%d%%", key="act_share") / 100
-    c[2].metric("预计年节约（万元）", f"{exp:,.0f}", help="已投运条目的分摊年节约合计")
+    c[2].metric("预计年节约（万元）", f"{exp:,.0f}", help="已投运条目的分摊年回报合计")
     if meas > 0:
         z = A.closure(exp, meas, share)
         ui.metrics([dict(label="达成率", value="—" if z["rate"] is None else f"{z['rate']:.0%}", plain=True),

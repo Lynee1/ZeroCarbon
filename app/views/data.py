@@ -6,7 +6,15 @@ import ui
 from parkopt.params import ParamStore
 
 case, _ = ui.ctx()
-ui.header("数据管理", "当前项目用了哪些数据，每个数字从哪里来、可不可靠")
+ui.header("数据安全与管理", "当前项目用了哪些数据，每个数字从哪里来、可不可靠，以及这些数据怎么被保护")
+with st.expander("数据安全说明", expanded=False):
+    st.markdown("""
+- **上传的数据只在服务器内存里处理，不写磁盘**；关闭页面或会话结束后即丢弃。上传项目的计算结果也只留在本次会话。
+- **示范案例和本机案例**的默认结果存在服务器的结果库，里面只有计算结果，没有上传的原始数据。
+- **真实企业数据**放在 `data/private/`，不进 Git，不会随代码上传到 GitHub。
+- **参考资料原文**有版权，只保存在本机，仓库里只放登记表（网址、校验码）。
+- 页面没有登录功能；对外部署时，请用访问控制限制谁能打开，并避免上传真实企业数据到公开网址。
+- 每个结果都记录案例文件的校验码和代码版本，可在“证据链”页核对结果是否被改动。""")
 q = case.quality_summary()
 n = q["rows"].sum()
 errors = [m for m in case.validate() if "可信度" not in m]

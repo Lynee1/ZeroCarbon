@@ -70,6 +70,8 @@ def payload(case, base: dict, plan: dict, title: str, demo: bool, inputs: Financ
     caps = plan["capacities"].to_dict("records")
     cap = lambda tech, s: round(sum(c["容量"] for c in caps if c["技术"] == tech and c["位置"] == s))
     led = {n: r["ledger"].set_index("企业") for n, r in (("b", base), ("p", plan))}
+    from parkopt import drill
+    tb, tp = (drill.site_totals(case, r).set_index("site") for r in (base, plan))
     sites = []
     for x in case.sites.itertuples():
         s = str(x.site_id)
@@ -79,7 +81,8 @@ def payload(case, base: dict, plan: dict, title: str, demo: bool, inputs: Financ
         if s != case.wwtp:
             row.update(product=f"{x.product} {x.annual_output:,.0f} {x.output_unit}/年", pv=cap("屋顶光伏", s), bess=cap("储能", s), hp=cap("余热热泵", s),
                        grid=[round(led[k].loc[s, "购电 MWh"]) for k in "bp"], gas=[round(led[k].loc[s, "天然气 万Nm3"], 1) for k in "bp"],
-                       water=[round(led[k].loc[s, "自来水 万m3"], 1) for k in "bp"])
+                       water=[round(led[k].loc[s, "自来水 万m3"], 1) for k in "bp"],
+                       co2=[round(float(t.loc[s, "碳排放 t"])) if s in t.index else 0 for t in (tb, tp)])
         sites.append(row)
     links = []
     for c in caps:

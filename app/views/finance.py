@@ -10,6 +10,8 @@ from parkopt.zerocarbon import roadmap
 
 case, key = ui.ctx()
 ui.header("减碳方案测算", "算上税、贷款和补贴以后，投资方实际能拿到多少")
+st.caption("**本页口径**：税后——含所得税、增值税、贷款、补助和三免三减半；模式 B（第三方）只按“年真实节约 × 分成比例 × 合同年限”简化，不拆光伏和储能，也不管并网比例限制。"
+           "六个核算模块、并网准入比例、绿证和碳信用的归属、园区和项目两本账，见“运营模式对比”页（那里是税前的简化口径）。两页的第三方收益率不会相同。")
 res = ui.scenarios()
 
 c = st.columns([3, 2], vertical_alignment="bottom")
@@ -17,8 +19,6 @@ mode = c[0].segmented_control("谁来投资", list(ui.MODES), format_func=ui.MOD
 name = c[1].selectbox("减碳方案", [ui.S3, ui.S2, ui.S1], format_func=ui.SHORT.get, key="fin_scenario")
 emc = mode == "emc"
 d = ui.finance_inputs(mode)          # 上次在本页设过的值；没设过就用案例数据
-if emc and ui.stored(f"fin_{mode}") is None:
-    d = replace(d, emc_share=0.4)                          # 第三方默认分成 40%（案例数据里是 80%，按您的要求调低）
 
 
 def wid(field: str, value):

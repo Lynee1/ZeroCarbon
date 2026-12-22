@@ -11,11 +11,25 @@ st.markdown("### 第三方机构同时管理多个园区：怎么联合建设")
 st.caption("选几个由同一家第三方机构管理的园区或设施，比较五种联合建设方案。各设施的投资和节约来自预先算好的“全部措施”结果；"
            "采购降价、储能共享、聚合增收这几个比例是**假设值**，没有可靠的行业数据，请按询价和实测调整。")
 from pathlib import Path
-from parkopt import portfolio as _pf
+from parkopt import SCENARIOS as _SC, store as _store
+
+
+def _joint_row(path, cp):
+    """一个设施“全部措施”相对现状的投资、年节约、光伏自发自用情况，来自预处理结果；没有就返回 None。（写在页面里，不依赖会被缓存的旧模块）"""
+    hit = _store.load(_store.file_digest(path), cp, "scenarios")
+    if not hit:
+        return None
+    names = list(_SC)
+    a_, b_ = hit[0][names[0]], hit[0][names[-1]]
+    fl = b_.get("pv_flow") or {}
+    return {"capex": b_["capex"] / 1e4, "saving": (a_["cash_cost"] - b_["cash_cost"]) / 1e4, "storage": float(b_["capex_by_tech"].get("储能", 0.0)) / 1e4,
+            "gen": float(fl.get("发电", 0.0)), "own": float(fl.get("当时自用", 0.0) + fl.get("存入储能", 0.0)), "use": float(b_.get("use_MWh") or 0.0)}
+
+
 _cp = st.session_state.get("_key", (None, None))[1]
 _cands = {}
 for _p in ui.case_files():
-    _r = _pf.joint_row(_p, _cp)
+    _r = _joint_row(_p, _cp)
     if _r:
         _cands[ui.display_name(_p.stem)] = _r
 _pick = st.multiselect("选择园区或设施", list(_cands), default=list(_cands)[:4], key="jt_pick")

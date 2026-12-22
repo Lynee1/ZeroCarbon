@@ -26,7 +26,7 @@ from parkopt.portfolio import quick_stats  # noqa: E402
 BRAND = tomllib.loads((ROOT / "config" / "brand.toml").read_text(encoding="utf-8"))
 TEMPLATE = ROOT / "data" / "templates" / "园区数据填报模板.xlsx"
 S0, S1, S2, S3 = SCENARIOS
-MODES = {"owner": "企业自己投", "emc": "节能服务公司投（合同能源管理）"}
+MODES = {"owner": "模式 A：园区自主投资与运营", "emc": "模式 B：第三方投资与运营"}
 SHORT = {S0: "现状", S1: "厂内节能", S2: "加水回用", S3: "全部措施"}
 
 # 色盲友好的固定配色；颜色跟着含义走，不随筛选变化

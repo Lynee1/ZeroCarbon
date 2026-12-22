@@ -7,6 +7,7 @@
 <style>
 /* 1rem = 1920×1080 下的 16px，随屏幕等比缩放 */
 html{font-size:min(calc(100vw/120),calc(100vh/67.5));background:#060b11}
+html:has(body.drill){font-size:min(calc(100vw/94),calc(100vh/56))}
 *{box-sizing:border-box;margin:0}
 body{height:100vh;overflow:hidden;color:#eaf2f8;font:400 1rem/1.5 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
   background:radial-gradient(90% 80% at 50% 46%,#0e2c46 0,#081626 55%,#050b14 100%)}
@@ -87,6 +88,15 @@ html:has(.mini){font-size:min(calc(100vw/84),calc(100vh/32))}
 .mini #steps{left:1.8rem;bottom:1.2rem;width:19rem}.mini #steps button{padding:.3rem 0}
 .mini #fin{display:none}
 @media (max-aspect-ratio:13/10){#right,#chips,#legend{display:none}#day{left:29rem;right:3rem}}
+#dpanel{display:none}
+.drill #hero,.drill #lp,.drill #right,.drill #legend,.drill #chips,.drill #day,.drill #steps,.drill #colhint,.drill #note,.drill #auto,.drill #spin,.drill #badge{display:none!important}
+.drill header{top:1.2rem}.drill header h1{font-size:1.6rem;color:#10202e}.drill header p{color:#35506a}
+.drill #dpanel{display:block;position:fixed;right:1.4rem;top:1rem;bottom:1rem;width:31rem;padding:1rem 1.2rem;overflow:auto;border:1px solid #c98a1b;background:rgba(7,11,17,.84);border-radius:.4rem;pointer-events:auto}
+#dpanel h3{font-size:1.5rem;color:#f0a830;font-weight:600;margin-bottom:.1rem}.dsub{font-size:1.02rem;color:#9fb2c0;margin-bottom:.5rem}
+.dtop{display:flex;justify-content:space-between;margin:.3rem 0 .6rem}.dtg button{border:1px solid #c98a1b;color:#f0a830;padding:.15rem .8rem;font-size:1.02rem;background:none}.dtg button.on{background:#f0a830;color:#10151c}
+.dbox{border:1px solid rgba(201,138,27,.55);border-radius:.3rem;padding:.55rem .7rem;margin-bottom:.7rem}.dbox h4{font-size:1.12rem;color:#f0a830;font-weight:600;margin-bottom:.15rem}
+.dunit{font-size:.95rem;color:#8fa3b2;margin-bottom:.2rem}.dbox canvas{width:100%;height:9rem;display:block}
+.dr{display:flex;justify-content:space-between;padding:.28rem 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:1.08rem}.dr.off{opacity:.45}.dr b{font-weight:600}
 </style>
 </head>
 <body class="__MODE__">
@@ -118,6 +128,14 @@ html:has(.mini){font-size:min(calc(100vw/84),calc(100vh/32))}
 </section>
 <nav id="steps" aria-label="零碳路径"><p id="note" class="mute"></p></nav>
 <section id="day"><div id="dayhead"></div><canvas id="chart" aria-label="典型日各时刻供电功率"></canvas></section>
+<aside id="dpanel">
+  <h3 id="dname"></h3><div class="dsub" id="dsub"></div>
+  <div class="dtop"><span class="dtg" id="dsc"><button data-s="0" class="on">现状</button><button data-s="1">全部措施</button></span><span class="dtg" id="dmo"><button data-m="m" class="on">月</button><button data-m="y">年</button></span></div>
+  <div class="dbox"><h4>电耗趋势 Electricity Trends</h4><div class="dunit">单位：MWh　<i style="color:#f0a830">■</i>现状　<i style="color:#35d0a5">■</i>全部措施</div><canvas id="d1"></canvas></div>
+  <div class="dbox"><h4>设备与能耗 Equipment</h4><div id="deq"></div></div>
+  <div class="dbox"><h4>碳排趋势 Carbon Trends</h4><div class="dunit">单位：吨二氧化碳</div><canvas id="d3"></canvas><div class="dsub" id="dcut"></div></div>
+  <p class="mute" style="font-size:.95rem;margin:.4rem 0 0">月度由典型日推算，不是实测。点左侧楼栋切换，拖动可旋转。</p>
+</aside>
 <div id="card"></div>
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -218,14 +236,14 @@ let scrub=false;const setH=e=>{const b=ch.getBoundingClientRect();hour=Math.max(
 ch.onpointerdown=e=>{scrub=true;playing=false;ch.setPointerCapture(e.pointerId);setH(e)};ch.onpointermove=e=>scrub&&setH(e);ch.onpointerup=ch.onpointercancel=()=>scrub=false;
 
 /* ---------- 三维场景 ---------- */
-const mini=document.body.classList.contains("mini"),cv=$("#scene"),g=cv.getContext("2d");let W,H,R,U,yaw=-.35,pitch=.52,vel=0;
-const span=Math.max(...D.sites.map(s=>Math.hypot(s.x,s.y)),1),K=7.4/span,Z=mini?1:1.12;
+const drill=document.body.classList.contains("drill"),mini=document.body.classList.contains("mini"),cv=$("#scene"),g=cv.getContext("2d");let W,H,R,U,yaw=-.35,pitch=.52,vel=0;
+const span=Math.max(...D.sites.map(s=>Math.hypot(s.x,s.y)),1),K=7.4/span,Z=mini?1:drill?1.75:1.12;
 const P0=s=>[s.x*K,s.y*K];
 function size(){R=Math.min(devicePixelRatio||1,1.25);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;U=mini?Math.min(W/96,H/36):Math.min(W/120,H/67.5);draw()}
 let cY,sY,cP,sP;
 function cam(){cY=Math.cos(yaw);sY=Math.sin(yaw);cP=Math.cos(pitch);sP=Math.sin(pitch)}
 function pr(x,y,z){const a=x*cY-y*sY,b=x*sY+y*cY,d=b*cP-z*sP+26,v=b*sP+z*cP,f=95*U*Z/d;
-  return [W*(mini?.6:.515)+a*f,H*(mini?.52:.5)-v*f,d]}
+  return [W*(mini?.6:drill?.37:.515)+a*f,H*(mini?.52:.5)-v*f,d]}
 const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 let soft;function puff(p,r,a){if(!soft){soft=document.createElement("canvas");soft.width=soft.height=64;const q=soft.getContext("2d"),f=q.createRadialGradient(32,32,0,32,32,32);f.addColorStop(0,"rgba(214,170,158,.55)");f.addColorStop(.45,"rgba(196,140,128,.22)");f.addColorStop(1,"rgba(180,120,110,0)");q.fillStyle=f;q.fillRect(0,0,64,64)}
   g.globalAlpha=a;const q=r*U/4;g.drawImage(soft,p[0]-q,p[1]-q,2*q,2*q);g.globalAlpha=1}
@@ -335,7 +353,51 @@ let T=0;
 /* 碳排放粒子：数量与全年碳排放成正比 */
 const puffs=Array.from({length:260},(_,i)=>({r:(i*.618)%1,q:(i*.414)%1,o:(i*.732)%1,b:i}));
 function smoke(b,n0,n1){for(let i=n0;i<n1;i++){const u=puffs[i],t=(u.o+T*.055)%1,z=1+t*5.2,w=.25+t*1.5;puff(pr(b.p[0]+(u.r-.5)*w*2+Math.sin(T*.5+i)*.12,b.p[1]+(u.q-.5)*w*2,z),5+t*10,.42*Math.sin(Math.PI*t)**.8)}}
-function scene(){cam();g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H);
+/* ===== 下钻页的“具象”校园三维：白天、草坪、道路、带窗的楼、树，不用霓虹光效 ===== */
+const WALL=[["宿舍","#c98b74"],["体育","#b4c0cc"],["食堂","#e0c28f"],["图书","#d8d2c2"],["实验","#d3d6da"],["教学","#dcd7cf"],["能源","#aeb9c4"]],
+  wallOf=s=>(WALL.find(w=>s.name.includes(w[0]))||[0,"#d9d6d0"])[1];
+const shade=(h,k)=>{const n=parseInt(h.slice(1),16);return `rgb(${Math.min(255,(n>>16)*k)|0},${Math.min(255,(n>>8&255)*k)|0},${Math.min(255,(n&255)*k)|0})`};
+let TREES=null;
+function sceneDrill(){cam();g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H);labels=[];
+  const sk=g.createLinearGradient(0,0,0,H);sk.addColorStop(0,"#8fb8d8");sk.addColorStop(.5,"#c9dfec");sk.addColorStop(1,"#dfeadb");g.fillStyle=sk;g.fillRect(0,0,W,H);
+  const xs=B.map(b=>b.p[0]),ys=B.map(b=>b.p[1]),mg=3.2,x0=Math.min(...xs)-mg,x1=Math.max(...xs)+mg,y0=Math.min(...ys)-mg,y1=Math.max(...ys)+mg,mid=(y0+y1)/2;
+  poly([pr(x0-6,y0-6,0),pr(x1+6,y0-6,0),pr(x1+6,y1+6,0),pr(x0-6,y1+6,0)],"#9cc38a");
+  poly([pr(x0,y0,0),pr(x1,y0,0),pr(x1,y1,0),pr(x0,y1,0)],"#86b66f","#5f8f4d",1.5);
+  const road=(a,b,w=.34)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l*w,ny=dx/l*w;poly([pr(a[0]+nx,a[1]+ny,.01),pr(b[0]+nx,b[1]+ny,.01),pr(b[0]-nx,b[1]-ny,.01),pr(a[0]-nx,a[1]-ny,.01)],"#6b727c");
+    g.save();g.setLineDash([6,8]);line(pr(a[0],a[1],.02),pr(b[0],b[1],.02),"rgba(255,255,255,.55)",1);g.restore()};
+  const rx0=x0+1,rx1=x1-1,ry0=y0+1,ry1=y1-1;
+  road([rx0,ry0],[rx1,ry0]);road([rx1,ry0],[rx1,ry1]);road([rx1,ry1],[rx0,ry1]);road([rx0,ry1],[rx0,ry0]);road([rx0,mid],[rx1,mid]);
+  B.forEach(b=>road(b.p,[b.p[0],mid],.2));
+  if(!TREES){TREES=[];let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+    for(let i=0;i<260;i++){const x=x0+rnd()*(x1-x0),y=y0+rnd()*(y1-y0);
+      if(Math.abs(y-mid)<.8||Math.abs(x-rx0)<.7||Math.abs(x-rx1)<.7||Math.abs(y-ry0)<.7||Math.abs(y-ry1)<.7)continue;
+      if(B.some(b=>Math.abs(x-b.p[0])<2.0&&Math.abs(y-b.p[1])<1.7))continue;TREES.push([x,y,.5+rnd()*.45])}}
+  const items=[];
+  TREES.forEach(t=>{const q=pr(t[0],t[1],0);items.push([q[2],()=>{const f=95*U*Z/q[2],top=pr(t[0],t[1],t[2]*1.4);
+    g.fillStyle="rgba(0,0,0,.18)";g.beginPath();g.ellipse(q[0]+f*.12,q[1],f*.34*t[2],f*.1*t[2],0,0,6.283);g.fill();
+    line(q,pr(t[0],t[1],t[2]*.7),"#6b4f35",Math.max(1,f*.05));
+    g.fillStyle="#3f8a4b";g.beginPath();g.arc(top[0],top[1],f*.34*t[2]*1.25,0,6.283);g.fill();g.fillStyle="#58a85f";g.beginPath();g.arc(top[0]-f*.07,top[1]-f*.08,f*.22*t[2]*1.25,0,6.283);g.fill()}])});
+  B.forEach(b=>{const base=wallOf(b.s),hot=picked===b.s.id;
+    (b.g.box||[]).forEach(m=>{let [x,y,w,d,h,pv]=m;x+=b.p[0];y+=b.p[1];w/=2;d/=2;const q0=pr(x,y,0);
+      items.push([q0[2],()=>{const c=[[x-w,y-d],[x+w,y-d],[x+w,y+d],[x-w,y+d]],lo=c.map(q=>pr(...q,0)),hi=c.map(q=>pr(...q,h));
+        poly(c.map(q=>pr(q[0]+h*.5,q[1]-h*.28,0)),"rgba(30,40,30,.22)");
+        for(let i=0;i<4;i++){const j=(i+1)%4,n=[c[j][1]-c[i][1],c[i][0]-c[j][0]];if(n[0]*sY+n[1]*cY>=0)continue;
+          const l=.62+.38*Math.abs(n[0])/Math.hypot(...n);poly([lo[i],lo[j],hi[j],hi[i]],shade(base,l),hot?"#ffcf5a":"rgba(60,70,80,.55)",hot?2.4:1);
+          const len=Math.hypot(...n),nf=Math.max(2,Math.round(h/.34)),nw=Math.max(2,Math.round(len*3.4)),at=(t,z)=>pr(c[i][0]+(c[j][0]-c[i][0])*t,c[i][1]+(c[j][1]-c[i][1])*t,z);
+          for(let a=0;a<nf;a++)for(let k=0;k<nw;k++){const t0=(k+.2)/nw,t1=(k+.78)/nw,z0=h*(a+.3)/nf,z1=h*(a+.75)/nf;if(a===0&&h>.6&&k%3===1)continue;
+            poly([at(t0,z0),at(t1,z0),at(t1,z1),at(t0,z1)],`rgba(${70+30*l|0},${112+30*l|0},${150+30*l|0},.92)`)}}
+        poly(hi,shade(base,1.12),hot?"#ffcf5a":"rgba(60,70,80,.7)",hot?2.4:1.2);
+        const cov=Math.min(1,((b.s.pv0||0)+(stage?1:0)*(b.s.pv||0))/Math.max(1,b.s.roof*.15));
+        if(pv&&cov>.02){const nx=Math.max(2,Math.round(w*4)),ny=Math.max(2,Math.round(d*3));
+          for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){if((i+j)/(nx+ny)>cov)continue;const a=x-w+.08+(2*w-.16)*i/nx,e=x-w+.08+(2*w-.16)*(i+.88)/nx,o=y-d+.08+(2*d-.16)*j/ny,u=y-d+.08+(2*d-.16)*(j+.85)/ny;
+            poly([pr(a,o,h+.02),pr(e,o,h+.02),pr(e,u,h+.05),pr(a,u,h+.05)],"#2a5a9a","rgba(190,220,255,.55)",.6)}}}])});
+    const q=pr(b.p[0],b.p[1],0),y=q[1]+(b.s.wwtp?3.6:4.4)*U,nm=b.s.name;
+    items.push([q[2]-5,()=>{g.font=`600 ${1.35*U}px "Microsoft YaHei UI","Microsoft YaHei",sans-serif`;const tw=g.measureText(nm).width+1.6*U;
+      g.fillStyle=hot?"#ffcf5a":"rgba(18,28,38,.82)";g.beginPath();g.roundRect(q[0]-tw/2,y-1.2*U,tw,2.0*U,.4*U);g.fill();g.fillStyle=hot?"#10151c":"#fff";g.textAlign="center";g.fillText(nm,q[0],y+.22*U);
+      labels.push([b.s.id,q[0],y,tw/2,pr(b.p[0],b.p[1],.5)])}])});
+  items.sort((a,b)=>b[0]-a[0]).forEach(i=>i[1]())}
+
+function scene(){if(drill){sceneDrill();return}cam();g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H);
   const s=sun();/* 地面网格 */
   for(let i=-16;i<=16;i+=1){for(const v of [0,1]){const f=1-Math.abs(i)/17,a=v?pr(i,-16*f**.3,0):pr(-16*f**.3,i,0),b=v?pr(i,16*f**.3,0):pr(16*f**.3,i,0);const q=g.createLinearGradient(a[0],a[1],b[0],b[1]),c=.10*f*(i%4?.5:1.25);q.addColorStop(0,"rgba(120,190,215,0)");q.addColorStop(.5,`rgba(120,190,215,${c})`);q.addColorStop(1,"rgba(120,190,215,0)");line(a,b,q,1)}}
   const glow=pr(0,0,0),rg=g.createRadialGradient(glow[0],glow[1],0,glow[0],glow[1],42*U);rg.addColorStop(0,`rgba(${50+60*s|0},${120+30*s|0},150,${.08+.07*s})`);rg.addColorStop(1,"rgba(50,120,150,0)");g.fillStyle=rg;g.fillRect(0,0,W,H);
@@ -382,16 +444,17 @@ function column(){if(!colsOn)return;
     poly(hi,"rgba(255,190,120,.98)",hot?"#fff":null,1);
     const t=pr(x,y,z0+H);g.save();g.textAlign="center";g.fillStyle="#fff";g.font=`600 ${1.15*U}px Bahnschrift,"Segoe UI",sans-serif`;g.fillText(fmt(v),t[0],t[1]-.7*U);g.restore()});
   $("#colhint").style.display="block"}
-function card(){const c=$("#card"),s=picked&&byId[picked];if(!s||s.wwtp){c.style.display="none";return}const i=stage?1:0,
+let card=function(){const c=$("#card"),s=picked&&byId[picked];if(!s||s.wwtp){c.style.display="none";return}const i=stage?1:0,
   r=[["产量",s.product],["外购电",fmt(s.grid[i])+" MWh/年"],["天然气",stage===3?"部分改用电":fmt(s.gas[i],0)+" 万m³/年"],["自来水",fmt(s.water[i],1)+" 万m³/年"]];
   if(stage)r.push(["屋顶光伏",fmt(s.pv)+" kWp"],["储能",fmt(s.bess)+" kWh"],["余热热泵",fmt(s.hp)+" kW"]);
   c.innerHTML=`<h3>${E(s.name)}</h3><table>${r.map(a=>`<tr><td class="mute">${a[0]}</td><td>${E(a[1])}</td></tr>`).join("")}</table>`;c.style.display="block";
   const l=labels.find(l=>l[0]===picked);if(l){const w=c.offsetWidth,h=c.offsetHeight;c.style.left=Math.min(W-w-23*U,Math.max(29*U,l[1]+l[3]+U))+"px";c.style.top=Math.min(H-h-17*U,Math.max(7*U,l[2]-U))+"px"}}
 let dn=null;cv.onpointerdown=e=>{if(spin){spin=false;spinTxt()}dn=[e.clientX,e.clientY,yaw,pitch,0];cv.setPointerCapture(e.pointerId);cv.classList.add("drag")};
 cv.onpointermove=e=>{if(!dn)return;const x=e.clientX-dn[0],y=e.clientY-dn[1];if(Math.hypot(x,y)>4)dn[4]=1;yaw=dn[2]+x*.005;pitch=Math.max(.22,Math.min(1.1,dn[3]+y*.004));draw()};
-cv.onpointerup=e=>{cv.classList.remove("drag");if(dn&&!dn[4]){const h=labels.map(l=>[l[0],Math.min(Math.hypot(e.clientX-l[4][0],e.clientY-l[4][1]),Math.hypot(e.clientX-l[1],e.clientY-l[2]))]).sort((a,b)=>a[1]-b[1])[0];picked=h&&h[1]<5*U&&h[0]!==picked?h[0]:null;colsOn=!colsOn;card();draw()}dn=null};
+cv.onpointerup=e=>{cv.classList.remove("drag");if(dn&&!dn[4]){const h=labels.map(l=>[l[0],Math.min(Math.hypot(e.clientX-l[4][0],e.clientY-l[4][1]),Math.hypot(e.clientX-l[1],e.clientY-l[2]))]).sort((a,b)=>a[1]-b[1])[0];picked=h&&h[1]<5*U&&h[0]!==picked?h[0]:null;if(!drill)colsOn=!colsOn;card();draw()}dn=null};
 /* ---------- 主循环 ---------- */
 let last=performance.now(),chartAt=0,need=true,lastScene=0;const draw=()=>{need=true};
+card=card;
 function tick(now){const dt=Math.min(.05,(now-last)/1e3);last=now;const p=Math.min(1,(now-stageAt)/1100),e=1-(1-p)**3,s=D.stages[stage];
   anim.x=from.x+(s.x-from.x)*e;anim.co2=from.co2+(s.co2-from.co2)*e;
   const goal=stage?1:0,moving=Math.abs(goal-k1)>.002||p<1;k1+=(goal-k1)*(calm?1:Math.min(1,dt*2.2));
@@ -399,7 +462,39 @@ function tick(now){const dt=Math.min(.05,(now-last)/1e3);last=now;const p=Math.m
   if(auto&&now-stageAt>13000)setStage((stage+1)%D.stages.length);
   if((!calm||need||moving||playing)&&(need||moving||now-lastScene>30)){lastScene=now;$("#x").textContent=anim.x.toFixed(2);$("#co2v").textContent=fmt(anim.co2);scene();if(now-chartAt>60||need){chart();head();cash();if(picked)card();chartAt=now}need=false}
   requestAnimationFrame(tick)}
-const q=new URLSearchParams(location.search);if(q.has("stage")){auto=false;stage=+q.get("stage")}if(q.has("hour")){hour=+q.get("hour");playing=false}if(q.get("spin")==="0"){spin=false;spinTxt()}if(q.has("pick"))picked=q.get("pick");if(q.get("cols")==="1")colsOn=true;
+/* ===== 楼栋下钻模式：左边三维校园，右边选中楼栋的三块图（参考智慧能源大屏的版式） ===== */
+let dmode="m",dscn=0;
+const MON=["1","2","3","4","5","6","7","8","9","10","11","12"],AMB="#f0a830",TEAL="#35d0a5";
+function dcanvas(c){const r=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!==w*r||c.height!==h*r){c.width=w*r;c.height=h*r}const q=c.getContext("2d");q.setTransform(r,0,0,r,0,0);q.clearRect(0,0,w,h);return [q,w,h]}
+function dline(c,ser,unit){const [q,w,h]=dcanvas(c),L=34,B=18,T=8,mx=Math.max(1,...ser.flatMap(s=>s.v))*1.12;
+  q.font="11px Bahnschrift,sans-serif";q.fillStyle="#8fa3b2";q.strokeStyle="rgba(240,168,48,.16)";q.lineWidth=1;
+  for(let i=0;i<=3;i++){const y=T+(h-T-B)*(1-i/3);q.beginPath();q.moveTo(L,y);q.lineTo(w-4,y);q.stroke();q.textAlign="right";q.fillText(fmt(mx*i/3),L-4,y+4)}
+  q.textAlign="center";MON.forEach((m,i)=>q.fillText(m,L+(w-L-8)*(i+.5)/12,h-4));
+  ser.forEach(s=>{q.beginPath();s.v.forEach((v,i)=>{const x=L+(w-L-8)*(i+.5)/12,y=T+(h-T-B)*(1-v/mx);i?q.lineTo(x,y):q.moveTo(x,y)});q.strokeStyle=s.c;q.lineWidth=2.2;q.stroke();
+    q.lineTo(L+(w-L-8)*11.5/12,h-B);q.lineTo(L+(w-L-8)*.5/12,h-B);q.closePath();q.fillStyle=s.c+"26";q.fill()})}
+function dbar(c,ser){const [q,w,h]=dcanvas(c),L=34,B=18,T=8,mx=Math.max(1,...ser.flatMap(s=>s.v))*1.12;
+  q.font="11px Bahnschrift,sans-serif";q.fillStyle="#8fa3b2";q.strokeStyle="rgba(240,168,48,.16)";q.lineWidth=1;
+  for(let i=0;i<=3;i++){const y=T+(h-T-B)*(1-i/3);q.beginPath();q.moveTo(L,y);q.lineTo(w-4,y);q.stroke();q.textAlign="right";q.fillText(fmt(mx*i/3),L-4,y+4)}
+  const n=ser[0].v.length,cw=(w-L-8)/n,bw=Math.max(3,cw*.34);q.textAlign="center";
+  for(let i=0;i<n;i++){q.fillStyle="#8fa3b2";q.fillText(ser[0].lab?ser[0].lab[i]:MON[i],L+cw*(i+.5),h-4);
+    ser.forEach((s,k)=>{const v=s.v[i],y=T+(h-T-B)*(1-v/mx),x=L+cw*(i+.5)+(k-.5)*(bw+1)-bw/2;q.fillStyle=s.c;q.fillRect(x,y,bw,h-B-y)})}}
+function drillPanel(){const s=picked&&byId[picked];if(!s||s.wwtp)return;
+  const sum=a=>a.reduce((x,y)=>x+y,0),i=dscn;
+  $("#dname").textContent=s.name;$("#dsub").textContent=s.product+"　｜　"+(dscn?"全部措施":"现状");
+  $("#dsc").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.s===dscn));
+  $("#dmo").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===dmode));
+  const e=[s.mel[0],s.mel[1]],c=[s.mco[0],s.mco[1]];
+  if(dmode==="m"){dline($("#d1"),[{v:e[0],c:AMB},{v:e[1],c:TEAL}]);dbar($("#d3"),[{v:c[0],c:AMB},{v:c[1],c:TEAL}])}
+  else{dbar($("#d1"),[{v:[sum(e[0])],c:AMB,lab:["全年"]},{v:[sum(e[1])],c:TEAL}]);dbar($("#d3"),[{v:[sum(c[0])],c:AMB,lab:["全年"]},{v:[sum(c[1])],c:TEAL}])}
+  const rows=[["屋顶光伏",fmt(s.pv)+" kWp",s.pv>0],["储能",fmt(s.bess)+" kWh",s.bess>0],["余热热泵",fmt(s.hp)+" kW",s.hp>0],
+    ["外购电",fmt(s.grid[i])+" MWh/年",1],["天然气",fmt(s.gas[i],0)+" 万m³/年",1],["自来水",fmt(s.water[i],1)+" 万m³/年",1],["碳排放",fmt(s.co2[i])+" 吨/年",1]];
+  $("#deq").innerHTML=rows.map(r=>`<div class="dr${r[2]?"":" off"}"><span>${r[0]}</span><b>${E(r[1])}</b></div>`).join("");
+  const d0=sum(c[0]),d1=sum(c[1]);$("#dcut").textContent=d0>0?`措施后碳排放 ${fmt(d1)} 吨，比现状少 ${fmt(d0-d1)} 吨（${fmt((1-d1/d0)*100)}%）`:""}
+if(drill){document.addEventListener("click",e=>{const b=e.target.closest("#dsc button,#dmo button");if(!b)return;if(b.dataset.s!==undefined)dscn=+b.dataset.s,setStage(dscn?3:0);else dmode=b.dataset.m;drillPanel()});
+  const top=[...ent].sort((a,b)=>b.co2[0]-a.co2[0])[0];if(top&&!picked)picked=top.id;
+  const _card=card;card=function(){drillPanel();$("#card").style.display="none"};}
+
+const q=new URLSearchParams(location.search);if(q.has("stage")){auto=false;stage=+q.get("stage")}if(q.has("hour")){hour=+q.get("hour");playing=false}if(q.get("spin")==="0"){spin=false;spinTxt()}if(q.has("pick"))picked=q.get("pick");if(q.get("cols")==="1")colsOn=true;if(drill){auto=false;spin=false;spinTxt();playing=false}
 k1=stage?1:0;addEventListener("resize",size);size();setStage(stage);requestAnimationFrame(tick);
 </script>
 </body>

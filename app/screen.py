@@ -82,7 +82,9 @@ def payload(case, base: dict, plan: dict, title: str, demo: bool, inputs: Financ
             row.update(product=f"{x.product} {x.annual_output:,.0f} {x.output_unit}/年", pv=cap("屋顶光伏", s), bess=cap("储能", s), hp=cap("余热热泵", s),
                        grid=[round(led[k].loc[s, "购电 MWh"]) for k in "bp"], gas=[round(led[k].loc[s, "天然气 万Nm3"], 1) for k in "bp"],
                        water=[round(led[k].loc[s, "自来水 万m3"], 1) for k in "bp"],
-                       co2=[round(float(t.loc[s, "碳排放 t"])) if s in t.index else 0 for t in (tb, tp)])
+                       co2=[round(float(t.loc[s, "碳排放 t"])) if s in t.index else 0 for t in (tb, tp)],
+                       mel=[[round(float(v), 1) for v in drill.monthly(drill.daily(case, r, s, "购电 kWh")).values / 1000] for r in (base, plan)],
+                       mco=[[round(float(v), 2) for v in (drill.monthly(drill.daily(case, r, s, "范围2 t")) + drill.monthly(drill.daily(case, r, s, "燃气 t"))).values] for r in (base, plan)])
         sites.append(row)
     links = []
     for c in caps:
@@ -121,8 +123,8 @@ def payload(case, base: dict, plan: dict, title: str, demo: bool, inputs: Financ
     }
 
 
-def build(case, base: dict, plan: dict, title: str, demo: bool, brand: str = "", inputs: FinanceInputs | None = None, mini: bool = False) -> str:
+def build(case, base: dict, plan: dict, title: str, demo: bool, brand: str = "", inputs: FinanceInputs | None = None, mini: bool = False, mode: str = "") -> str:
     """mini=True：只留三维场景、核心数字和四个阶段，嵌在首页用。"""
     data = json.dumps(payload(case, base, plan, title, demo, inputs), ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
     html = TEMPLATE.read_text(encoding="utf-8")
-    return html.replace("__TITLE__", escape(title)).replace("__BRAND__", escape(brand)).replace("__MODE__", "mini" if mini else "").replace("__DATA__", data)
+    return html.replace("__TITLE__", escape(title)).replace("__BRAND__", escape(brand)).replace("__MODE__", "mini" if mini else mode).replace("__DATA__", data)

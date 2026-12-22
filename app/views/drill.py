@@ -16,6 +16,16 @@ tot = D.site_totals(case, R).set_index("site")
 tot0, tot3 = D.site_totals(case, R0).set_index("site"), D.site_totals(case, R3).set_index("site")
 sites = list(tot.index)
 
+@st.cache_data(show_spinner="正在生成三维校园…", max_entries=8)
+def _drill_html(_case, _res, key, title, demo, brand):
+    from screen import TEMPLATE, build
+    return build(_case, _res[ui.S0], _res[ui.S3], title, demo, brand, mode="drill")
+
+
+_t = st.session_state["_project"]
+st.markdown("**三维校园**　:gray[点楼栋，右边显示它的电耗、设备和碳排放；拖动旋转；上方可切换现状和全部措施]")
+st.iframe(_drill_html(case, res, (key, st.session_state.get("_basis"), __import__("screen").TEMPLATE.stat().st_mtime_ns), _t, ui.is_demo(), ui.BRAND["name"]), height=760)
+st.divider()
 left, right = st.columns([5, 4], gap="large")
 with left:
     st.markdown("**园区平面图**　:gray[圆越大，碳排放越多；点一下选中楼栋]")
